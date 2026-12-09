@@ -1,0 +1,76 @@
+{
+  "start_utc": "2026-12-09T03:36:01.428647+00:00",
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "runtime_workers": 4,
+  "skip_build": false,
+  "verifier_sha256": "47d9ec93f051ac420e98d90d2cbaadf984183d172f9ec2422d724e23e1650b30",
+  "checks": [
+    {
+      "name": "LeanVersion",
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "--version"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "seconds": 0.96,
+      "required_markers_present": true
+    },
+    {
+      "name": "StrictBuild",
+      "command": [
+        "lake",
+        "--wfail",
+        "build",
+        "EqualSumsRandomSets"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "seconds": 2.71,
+      "required_markers_present": true
+    },
+    {
+      "name": "FinalAudit",
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-DwarningAsError=true",
+        "tools/FinalAudit.lean"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "seconds": 6.45,
+      "required_markers_present": true
+    }
+  ],
+  "git_head": null,
+  "sources": {
+    "module_count": 101,
+    "total_source_bytes": 35226322,
+    "total_source_lines": 59933,
+    "inventory_sha256": "fcccb2f91197763c5af75569903f48c847d6e100814603d27ddc1d721f4c4526",
+    "lakefile_toml_sha256": "a91d4e5d21fee6e6c325a5cd85af60ba527a7911cfd7de776184a898b3d04ade",
+    "lake_manifest_sha256": "d2141c46da18fa657ddae6346328b529ab8bd8d5deb02685a6598e9cb9275525",
+    "final_audit_sha256": "6584ea1ca29821ca602b864df89b51994ff75c84868af2adcd7b7dab982bc3b2",
+    "toolchain": "leanprover/lean4:v4.33.1",
+    "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "forbidden_token_hits": 0
+  },
+  "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "audited_modules": 101,
+  "audited_declarations": 9627,
+  "headline_closed_theorems_checked": 22,
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "final_source_integrity": "passed",
+  "finished_utc": "2026-12-09T03:36:42.319994+00:00",
+  "exit_code": 0,
+  "status": "passed"
+}

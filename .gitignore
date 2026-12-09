@@ -1,0 +1,43 @@
+# Lake dependencies, compiled libraries, native code and caches
+/.lake/
+/build/
+/dist/
+*.olean
+*.olean.*
+*.ilean
+*.ilean.*
+*.ir
+*.ir.*
+*.trace
+*.trace.*
+*.hash
+*.o
+*.a
+*.so
+*.dll
+*.dylib
+*.c
+
+# LaTeX build intermediates
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.toc
+paper/*.fls
+paper/*.fdb_latexmk
+paper/*.synctex.gz
+
+# Local verification output and editor state
+*.log
+*.tmp
+*.bak
+*~
+/.vscode/
+/.idea/
+.DS_Store
+Thumbs.db
+__pycache__/
+*.py[cod]
+/.venv/
+.env
+.env.*

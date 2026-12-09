@@ -1,0 +1,987 @@
+{
+  "entrypoint": "EqualSumsRandomSets",
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "module_count": 101,
+  "total_source_bytes": 35226322,
+  "total_source_lines": 59933,
+  "source_files": {
+    "EqualSumsRandomSets.lean": {
+      "module": "EqualSumsRandomSets",
+      "bytes": 13339,
+      "lines": 271,
+      "sha256": "83679bf8cf8004567c4ca14223ee6fca5a64fee69133231005f9665b1692c15e",
+      "project_imports": [
+        "EqualSumsRandomSets.ClippedBinCounterexample",
+        "EqualSumsRandomSets.LatticeAmplification",
+        "EqualSumsRandomSets.RenewalPathCerts",
+        "EqualSumsRandomSets.RenewalForestCerts",
+        "EqualSumsRandomSets.EmpiricalPivotLemma",
+        "EqualSumsRandomSets.TypicalObjects"
+      ]
+    },
+    "EqualSumsRandomSets/BinaryScalarProducts.lean": {
+      "module": "EqualSumsRandomSets.BinaryScalarProducts",
+      "bytes": 96946,
+      "lines": 1619,
+      "sha256": "ac390201a46e357cc6988a093bdbec7e5d6ad5601a73f39920055f58a0571727",
+      "project_imports": [
+        "EqualSumsRandomSets.BinaryScalarProductsCore"
+      ]
+    },
+    "EqualSumsRandomSets/BinaryScalarProductsCore.lean": {
+      "module": "EqualSumsRandomSets.BinaryScalarProductsCore",
+      "bytes": 119353,
+      "lines": 2043,
+      "sha256": "cde7c433eb0c842d8a043ac864f78a5fd67c8df8ec9491d2124069cb7d716ca1",
+      "project_imports": []
+    },
+    "EqualSumsRandomSets/BooleanAffineForms.lean": {
+      "module": "EqualSumsRandomSets.BooleanAffineForms",
+      "bytes": 96925,
+      "lines": 1616,
+      "sha256": "3acd55802a1fc60065ac0ac0489fe93bacf77e19e9afc28677c551f1a40ece52",
+      "project_imports": [
+        "EqualSumsRandomSets.BinaryScalarProducts",
+        "EqualSumsRandomSets.FinEntropyTools",
+        "EqualSumsRandomSets.LogBounds"
+      ]
+    },
+    "EqualSumsRandomSets/ClippedBinCounterexample.lean": {
+      "module": "EqualSumsRandomSets.ClippedBinCounterexample",
+      "bytes": 21142,
+      "lines": 399,
+      "sha256": "247b6e4bda49e35fb2c59d30f35cf0714b545801a890a5f30c954797e8771d9b",
+      "project_imports": [
+        "EqualSumsRandomSets.RandomModel",
+        "EqualSumsRandomSets.FlagDefs",
+        "EqualSumsRandomSets.LogBounds"
+      ]
+    },
+    "EqualSumsRandomSets/CompleteBinCondMoment.lean": {
+      "module": "EqualSumsRandomSets.CompleteBinCondMoment",
+      "bytes": 56632,
+      "lines": 945,
+      "sha256": "37de7fa9ac05a0849d0be8dfd4419ec009699783027e11c22825f94a771b7c41",
+      "project_imports": [
+        "EqualSumsRandomSets.CompleteBinConfigs"
+      ]
+    },
+    "EqualSumsRandomSets/CompleteBinConfigs.lean": {
+      "module": "EqualSumsRandomSets.CompleteBinConfigs",
+      "bytes": 37571,
+      "lines": 690,
+      "sha256": "a1ff7c6de5cac3cd6b4debd84dffaf768ff38cff3f84abf092c05f56201ff8e9",
+      "project_imports": [
+        "EqualSumsRandomSets.CompleteBinSetup"
+      ]
+    },
+    "EqualSumsRandomSets/CompleteBinMoment.lean": {
+      "module": "EqualSumsRandomSets.CompleteBinMoment",
+      "bytes": 49135,
+      "lines": 822,
+      "sha256": "75f496188adb0e5a820cfe8d83d72192e03aad9ec4651df6f9e194c42cf43ce6",
+      "project_imports": [
+        "EqualSumsRandomSets.CompleteBinCondMoment"
+      ]
+    },
+    "EqualSumsRandomSets/CompleteBinSetup.lean": {
+      "module": "EqualSumsRandomSets.CompleteBinSetup",
+      "bytes": 56296,
+      "lines": 1109,
+      "sha256": "ddda5ecdf22dc35c16651f457a76b868426505fd40b5fbaa4b7d125c2c53abea",
+      "project_imports": [
+        "EqualSumsRandomSets.CompleteBinTools",
+        "EqualSumsRandomSets.FlagDefs"
+      ]
+    },
+    "EqualSumsRandomSets/CompleteBinTools.lean": {
+      "module": "EqualSumsRandomSets.CompleteBinTools",
+      "bytes": 29037,
+      "lines": 527,
+      "sha256": "ee9638bf038ce220982189f15ba321132bb467d1ab65e83a40c0a033e707c07b",
+      "project_imports": [
+        "EqualSumsRandomSets.RandomModel",
+        "EqualSumsRandomSets.FlagDefs"
+      ]
+    },
+    "EqualSumsRandomSets/EmpiricalPivotBridge.lean": {
+      "module": "EqualSumsRandomSets.EmpiricalPivotBridge",
+      "bytes": 133896,
+      "lines": 2097,
+      "sha256": "82c46d219419c481b7afe36fc568843410361dded905d9e6f9d655ddc1db9da1",
+      "project_imports": [
+        "EqualSumsRandomSets.EmpiricalPivotCore",
+        "EqualSumsRandomSets.PrefixTreeBounds"
+      ]
+    },
+    "EqualSumsRandomSets/EmpiricalPivotCore.lean": {
+      "module": "EqualSumsRandomSets.EmpiricalPivotCore",
+      "bytes": 150802,
+      "lines": 2378,
+      "sha256": "8a03d187c9a432bcff0679788d3a3c389cd9b838976cc4903d21d3ea66a30299",
+      "project_imports": [
+        "EqualSumsRandomSets.PrefixTreeCore"
+      ]
+    },
+    "EqualSumsRandomSets/EmpiricalPivotLemma.lean": {
+      "module": "EqualSumsRandomSets.EmpiricalPivotLemma",
+      "bytes": 60844,
+      "lines": 1073,
+      "sha256": "2afb2496a8560a8d300641ff205d1f125e162b7f5027736a93c61a7261575a3a",
+      "project_imports": [
+        "EqualSumsRandomSets.EmpiricalPivotBridge",
+        "EqualSumsRandomSets.PrimeEstimates",
+        "EqualSumsRandomSets.RandomModel",
+        "EqualSumsRandomSets.RenewalPathCerts"
+      ]
+    },
+    "EqualSumsRandomSets/FGKConstant.lean": {
+      "module": "EqualSumsRandomSets.FGKConstant",
+      "bytes": 50258,
+      "lines": 997,
+      "sha256": "72c780c141421dd638311587634c285c3ce1a46a848cdeefb8211fdd3924860c",
+      "project_imports": [
+        "EqualSumsRandomSets.LogBounds"
+      ]
+    },
+    "EqualSumsRandomSets/FinEntropyTools.lean": {
+      "module": "EqualSumsRandomSets.FinEntropyTools",
+      "bytes": 34081,
+      "lines": 634,
+      "sha256": "26969bc276d81d14c1fde66ab649faa9077e082a64af0b1228534bb1da8dcf55",
+      "project_imports": [
+        "EqualSumsRandomSets.FlagDefs"
+      ]
+    },
+    "EqualSumsRandomSets/FlagDefs.lean": {
+      "module": "EqualSumsRandomSets.FlagDefs",
+      "bytes": 19054,
+      "lines": 408,
+      "sha256": "9b3e8cb6b4dff9256daff8ac939fb775fa1089332fa06b5c6caff2041f19149a",
+      "project_imports": []
+    },
+    "EqualSumsRandomSets/LatticeAmplification.lean": {
+      "module": "EqualSumsRandomSets.LatticeAmplification",
+      "bytes": 56544,
+      "lines": 893,
+      "sha256": "f50292ccf6da7c79f2d5891bd3c3a7d967cd72a1b7effe565ff4fdf192317b1d",
+      "project_imports": [
+        "EqualSumsRandomSets.LatticeWindows"
+      ]
+    },
+    "EqualSumsRandomSets/LatticeCoords.lean": {
+      "module": "EqualSumsRandomSets.LatticeCoords",
+      "bytes": 44540,
+      "lines": 788,
+      "sha256": "071551380683d36020b1664ec840bcab4900b83cafdc8a4a232c4e7efc20e692",
+      "project_imports": [
+        "EqualSumsRandomSets.StrictEntropySummation"
+      ]
+    },
+    "EqualSumsRandomSets/LatticeWindows.lean": {
+      "module": "EqualSumsRandomSets.LatticeWindows",
+      "bytes": 32576,
+      "lines": 557,
+      "sha256": "3570c2f170161a62a83dd7720d1907830eda1a40fcfd299475fba5d0e80beee5",
+      "project_imports": [
+        "EqualSumsRandomSets.LatticeCoords"
+      ]
+    },
+    "EqualSumsRandomSets/LimitExistence.lean": {
+      "module": "EqualSumsRandomSets.LimitExistence",
+      "bytes": 26639,
+      "lines": 487,
+      "sha256": "42e090b305699eda20992cfcc29e6ec289c275c640659c3b53e31100b2e18e86",
+      "project_imports": [
+        "EqualSumsRandomSets.RandomModel"
+      ]
+    },
+    "EqualSumsRandomSets/LogBounds.lean": {
+      "module": "EqualSumsRandomSets.LogBounds",
+      "bytes": 12800,
+      "lines": 260,
+      "sha256": "c6f3ab30beb00e77d047ba4642e550201e2cf263bfa80f690ff9ce3ae29dab83",
+      "project_imports": []
+    },
+    "EqualSumsRandomSets/PrefixTreeBounds.lean": {
+      "module": "EqualSumsRandomSets.PrefixTreeBounds",
+      "bytes": 1838,
+      "lines": 37,
+      "sha256": "7508863cdbaae0a8cc520566377aaaeabf90012495a8827c47a100b20c8d5963",
+      "project_imports": [
+        "EqualSumsRandomSets.PrefixTreeCore",
+        "EqualSumsRandomSets.UpperCertLowRank.Master"
+      ]
+    },
+    "EqualSumsRandomSets/PrefixTreeCore.lean": {
+      "module": "EqualSumsRandomSets.PrefixTreeCore",
+      "bytes": 116410,
+      "lines": 2022,
+      "sha256": "d1feaa192c8416ba3d8493ec6e9bbd3fd0c93310423cdc103dba8cc512755dc7",
+      "project_imports": [
+        "EqualSumsRandomSets.UpperCertShapes.ShapesMaster",
+        "EqualSumsRandomSets.UpperCertTransfer.TransferMaster",
+        "EqualSumsRandomSets.UpperCertLowRank.VarCore",
+        "EqualSumsRandomSets.LimitExistence",
+        "EqualSumsRandomSets.RenewalForestCerts"
+      ]
+    },
+    "EqualSumsRandomSets/PrimeEstimates.lean": {
+      "module": "EqualSumsRandomSets.PrimeEstimates",
+      "bytes": 155180,
+      "lines": 2491,
+      "sha256": "8b4f00921ed34918f4d57b830db3f849b8a7abbe3d4a463fd27ca6c5ad6345ad",
+      "project_imports": []
+    },
+    "EqualSumsRandomSets/ProductLaw.lean": {
+      "module": "EqualSumsRandomSets.ProductLaw",
+      "bytes": 22897,
+      "lines": 451,
+      "sha256": "1fb5b69a465a060432b8d2c59d14fce5e16afb5f02068c5dd232a40dd573f391",
+      "project_imports": [
+        "EqualSumsRandomSets.RenewalPathCore"
+      ]
+    },
+    "EqualSumsRandomSets/RandomModel.lean": {
+      "module": "EqualSumsRandomSets.RandomModel",
+      "bytes": 20955,
+      "lines": 446,
+      "sha256": "3a1026bf249e3ea43233a83bae855250c83c0fde12f832bc01dff6ab4f3034f3",
+      "project_imports": []
+    },
+    "EqualSumsRandomSets/RenewalForestCerts.lean": {
+      "module": "EqualSumsRandomSets.RenewalForestCerts",
+      "bytes": 65356,
+      "lines": 1186,
+      "sha256": "bf7b66ca6ce1fa9a9bd1d24150995c0d1e8358cebad2f0f52dfde209a95651ec",
+      "project_imports": [
+        "EqualSumsRandomSets.RenewalForestFlag",
+        "EqualSumsRandomSets.RenewalPathCerts",
+        "EqualSumsRandomSets.FGKConstant"
+      ]
+    },
+    "EqualSumsRandomSets/RenewalForestCore.lean": {
+      "module": "EqualSumsRandomSets.RenewalForestCore",
+      "bytes": 41122,
+      "lines": 818,
+      "sha256": "d289c8b42d4dd6e4efb81cc1213e3a6fe36501e127bcb0aaf90704f8365da886",
+      "project_imports": [
+        "EqualSumsRandomSets.SubflagElimination"
+      ]
+    },
+    "EqualSumsRandomSets/RenewalForestFlag.lean": {
+      "module": "EqualSumsRandomSets.RenewalForestFlag",
+      "bytes": 77565,
+      "lines": 1382,
+      "sha256": "4b891cfec10dcfd0da65d6e103ee3388daa96967ff448d6a43b49a5a15b84aa9",
+      "project_imports": [
+        "EqualSumsRandomSets.RenewalForestRecurrence"
+      ]
+    },
+    "EqualSumsRandomSets/RenewalForestLaw.lean": {
+      "module": "EqualSumsRandomSets.RenewalForestLaw",
+      "bytes": 37841,
+      "lines": 761,
+      "sha256": "878df5c8cc25414553a78e45ce7f2706e487150c4c80f7d477a1b61860e148d2",
+      "project_imports": [
+        "EqualSumsRandomSets.RenewalForestCore",
+        "EqualSumsRandomSets.ProductLaw"
+      ]
+    },
+    "EqualSumsRandomSets/RenewalForestRecurrence.lean": {
+      "module": "EqualSumsRandomSets.RenewalForestRecurrence",
+      "bytes": 61354,
+      "lines": 1038,
+      "sha256": "44188ed20d49b9fb7be5dae4b4fd63f8cf8c92060691fdaa010db0dc19851580",
+      "project_imports": [
+        "EqualSumsRandomSets.RenewalForestLaw"
+      ]
+    },
+    "EqualSumsRandomSets/RenewalPathCerts.lean": {
+      "module": "EqualSumsRandomSets.RenewalPathCerts",
+      "bytes": 43544,
+      "lines": 805,
+      "sha256": "d7a2f9b5b61a83948db991cdff3f6699939f3f987eeba9624d7f338b9fe4a944",
+      "project_imports": [
+        "EqualSumsRandomSets.RenewalPathFlag",
+        "EqualSumsRandomSets.LogBounds",
+        "EqualSumsRandomSets.FGKConstant",
+        "EqualSumsRandomSets.LimitExistence"
+      ]
+    },
+    "EqualSumsRandomSets/RenewalPathCore.lean": {
+      "module": "EqualSumsRandomSets.RenewalPathCore",
+      "bytes": 46717,
+      "lines": 969,
+      "sha256": "f654b644a1bfcc2d0b807765aa914483762bb5c0223999f627320ece82a97206",
+      "project_imports": [
+        "EqualSumsRandomSets.SubflagElimination"
+      ]
+    },
+    "EqualSumsRandomSets/RenewalPathFlag.lean": {
+      "module": "EqualSumsRandomSets.RenewalPathFlag",
+      "bytes": 70822,
+      "lines": 1287,
+      "sha256": "ef59e31cd4f9b9d62f49abe493cafb3a32534cd2b727023df4dc72f125d070c9",
+      "project_imports": [
+        "EqualSumsRandomSets.RenewalPathCore",
+        "EqualSumsRandomSets.LatticeAmplification"
+      ]
+    },
+    "EqualSumsRandomSets/StrictEntropyGap.lean": {
+      "module": "EqualSumsRandomSets.StrictEntropyGap",
+      "bytes": 91229,
+      "lines": 1602,
+      "sha256": "7ae580563a40f4943394437a98240648878a7261de5f59ff61c8a6d1072cc0b4",
+      "project_imports": [
+        "EqualSumsRandomSets.CompleteBinMoment"
+      ]
+    },
+    "EqualSumsRandomSets/StrictEntropySummation.lean": {
+      "module": "EqualSumsRandomSets.StrictEntropySummation",
+      "bytes": 77053,
+      "lines": 1246,
+      "sha256": "de00276bc36a25cbc5c158c8f269dd15ef195cb8763c26b15b779fcfd875110b",
+      "project_imports": [
+        "EqualSumsRandomSets.StrictEntropyGap"
+      ]
+    },
+    "EqualSumsRandomSets/SubflagElimination.lean": {
+      "module": "EqualSumsRandomSets.SubflagElimination",
+      "bytes": 56114,
+      "lines": 862,
+      "sha256": "7b35c6ea2eab7db51833b0ec12cb86afdaf4d8c27a7534f297a5770d8d5538b0",
+      "project_imports": [
+        "EqualSumsRandomSets.LatticeAmplification",
+        "EqualSumsRandomSets.FinEntropyTools"
+      ]
+    },
+    "EqualSumsRandomSets/TypicalIntegers.lean": {
+      "module": "EqualSumsRandomSets.TypicalIntegers",
+      "bytes": 114192,
+      "lines": 1795,
+      "sha256": "7c87102aa1fc917903c0817dc082cd21addfc8388fd26555cf2abeabcaad39eb",
+      "project_imports": [
+        "EqualSumsRandomSets.EmpiricalPivotLemma",
+        "EqualSumsRandomSets.RenewalForestCerts"
+      ]
+    },
+    "EqualSumsRandomSets/TypicalObjects.lean": {
+      "module": "EqualSumsRandomSets.TypicalObjects",
+      "bytes": 738,
+      "lines": 17,
+      "sha256": "aee9e2f4782f2a8075dda6a5f2a480baa15d8ddddde3608c6902fec7bd45405b",
+      "project_imports": [
+        "EqualSumsRandomSets.TypicalIntegers",
+        "EqualSumsRandomSets.TypicalPerms",
+        "EqualSumsRandomSets.TypicalPolys"
+      ]
+    },
+    "EqualSumsRandomSets/TypicalPerms.lean": {
+      "module": "EqualSumsRandomSets.TypicalPerms",
+      "bytes": 154825,
+      "lines": 2342,
+      "sha256": "e56de5e18841451c33b3bb532cdc50c3ce0de46409cbca87322b7d3b33d99d72",
+      "project_imports": [
+        "EqualSumsRandomSets.TypicalIntegers"
+      ]
+    },
+    "EqualSumsRandomSets/TypicalPolys.lean": {
+      "module": "EqualSumsRandomSets.TypicalPolys",
+      "bytes": 180875,
+      "lines": 2687,
+      "sha256": "2568c504b7899f7dbe50b52edbdfb0ec2c7047e153f4ebc350d53069ee2a129e",
+      "project_imports": [
+        "EqualSumsRandomSets.TypicalPerms"
+      ]
+    },
+    "EqualSumsRandomSets/UpperCertCore.lean": {
+      "module": "EqualSumsRandomSets.UpperCertCore",
+      "bytes": 68497,
+      "lines": 1249,
+      "sha256": "0be59035fe56aa165504f3cc5757ec47099bfaca0cf1e25d18d84181369f12f1",
+      "project_imports": [
+        "EqualSumsRandomSets.BooleanAffineForms",
+        "EqualSumsRandomSets.LogBounds"
+      ]
+    },
+    "EqualSumsRandomSets/UpperCertHighRank.lean": {
+      "module": "EqualSumsRandomSets.UpperCertHighRank",
+      "bytes": 68486,
+      "lines": 1079,
+      "sha256": "eb4e03227644c58d984ca8b74fc8681c12133df2d3ccc0397e064d6338602348",
+      "project_imports": [
+        "EqualSumsRandomSets.UpperCertTables"
+      ]
+    },
+    "EqualSumsRandomSets/UpperCertLowRank/Chunk123.lean": {
+      "module": "EqualSumsRandomSets.UpperCertLowRank.Chunk123",
+      "bytes": 78471,
+      "lines": 59,
+      "sha256": "93c33787b2d3d5ba908d76802d928fd0d2b88c42ce64399af5b4fb9a65db7aa2",
+      "project_imports": [
+        "EqualSumsRandomSets.UpperCertLowRank.VarCore"
+      ]
+    },
+    "EqualSumsRandomSets/UpperCertLowRank/Chunk4_0_0.lean": {
+      "module": "EqualSumsRandomSets.UpperCertLowRank.Chunk4_0_0",
+      "bytes": 356082,
+      "lines": 71,
+      "sha256": "8885a25c1b062cba1f112ca3808fd360aa5698725b03adf44f5d18ae783f6499",
+      "project_imports": [
+        "EqualSumsRandomSets.UpperCertLowRank.VarCore"
+      ]
+    },
+    "EqualSumsRandomSets/UpperCertLowRank/Chunk4_0_1.lean": {
+      "module": "EqualSumsRandomSets.UpperCertLowRank.Chunk4_0_1",
+      "bytes": 652545,
+      "lines": 112,
+      "sha256": "203a8552fd730b9ec73dd4f3175e52c7cbc56da4a452050dc34ec1d5479819d2",
+      "project_imports": [
+        "EqualSumsRandomSets.UpperCertLowRank.VarCore"
+      ]
+    },
+    "EqualSumsRandomSets/UpperCertLowRank/Chunk4_0_2.lean": {
+      "module": "EqualSumsRandomSets.UpperCertLowRank.Chunk4_0_2",
+      "bytes": 634162,
+      "lines": 112,
+      "sha256": "faffc822871e646a5b265ec5ca1017e6d0d026a75a34168683cb6e1511783f52",
+      "project_imports": [
+        "EqualSumsRandomSets.UpperCertLowRank.VarCore"
+      ]
+    },
+    "EqualSumsRandomSets/UpperCertLowRank/Chunk4_0_3.lean": {
+      "module": "EqualSumsRandomSets.UpperCertLowRank.Chunk4_0_3",
+      "bytes": 649589,
+      "lines": 112,
+      "sha256": "267fbe7f8ece70ada24188c75957f551df16ba21002909cf7dbe5af351534192",
+      "project_imports": [
+        "EqualSumsRandomSets.UpperCertLowRank.VarCore"
+      ]
+    },
+    "EqualSumsRandomSets/UpperCertLowRank/Chunk4_1_0.lean": {
+      "module": "EqualSumsRandomSets.UpperCertLowRank.Chunk4_1_0",
+      "bytes": 1183671,
+      "lines": 194,
+      "sha256": "3ffa543a89c0583fa5035eab32ff46131df45ee6010a97522e334aebe79f8a9e",
+      "project_imports": [
+        "EqualSumsRandomSets.UpperCertLowRank.VarCore"
+      ]
+    },
+    "EqualSumsRandomSets/UpperCertLowRank/Chunk4_1_1.lean": {
+      "module": "EqualSumsRandomSets.UpperCertLowRank.Chunk4_1_1",
+      "bytes": 1383890,
+      "lines": 197,
+      "sha256": "1be7e8eb3f69281b7968ce68853fa113f25ef15b7152f7fd50c5357dcab312df",
+      "project_imports": [
+        "EqualSumsRandomSets.UpperCertLowRank.VarCore"
+      ]
+    },
+    "EqualSumsRandomSets/UpperCertLowRank/Chunk4_1_2.lean": {
+      "module": "EqualSumsRandomSets.UpperCertLowRank.Chunk4_1_2",
+      "bytes": 1679233,
+      "lines": 200,
+      "sha256": "a850a9bab7b5f8de5b95ee9980e3ff831602945b7a8a9bbd0a614c34354267f7",
+      "project_imports": [
+        "EqualSumsRandomSets.UpperCertLowRank.VarCore"
+      ]
+    },
+    "EqualSumsRandomSets/UpperCertLowRank/Chunk4_1_3.lean": {
+      "module": "EqualSumsRandomSets.UpperCertLowRank.Chunk4_1_3",
+      "bytes": 1441852,
+      "lines": 197,
+      "sha256": "c5c1ff80be357c55ef6542cb16819a529a9728cf378c468494c25e74223a1601",
+      "project_imports": [
+        "EqualSumsRandomSets.UpperCertLowRank.VarCore"
+      ]
+    },
+    "EqualSumsRandomSets/UpperCertLowRank/Chunk4_2_0.lean": {
+      "module": "EqualSumsRandomSets.UpperCertLowRank.Chunk4_2_0",
+      "bytes": 1729364,
+      "lines": 200,
+      "sha256": "c2d7e8dbe314ceb10014a3a887ad1854f6addd273dcbaa2f3ea9f5389da4c0a2",
+      "project_imports": [
+        "EqualSumsRandomSets.UpperCertLowRank.VarCore"
+      ]
+    },
+    "EqualSumsRandomSets/UpperCertLowRank/Chunk4_2_1.lean": {
+      "module": "EqualSumsRandomSets.UpperCertLowRank.Chunk4_2_1",
+      "bytes": 599051,
+      "lines": 112,
+      "sha256": "56019321ffab8706f4e33e84c8db61315cd5945f2c374d2cf6426e8c0bf0b24e",
+      "project_imports": [
+        "EqualSumsRandomSets.UpperCertLowRank.VarCore"
+      ]
+    },
+    "EqualSumsRandomSets/UpperCertLowRank/Chunk4_2_2.lean": {
+      "module": "EqualSumsRandomSets.UpperCertLowRank.Chunk4_2_2",
+      "bytes": 859473,
+      "lines": 114,
+      "sha256": "0b5714aa59a84d7e233b39006b9ad7a16b2858749e5628e0ef40a770fb91c014",
+      "project_imports": [
+        "EqualSumsRandomSets.UpperCertLowRank.VarCore"
+      ]
+    },
+    "EqualSumsRandomSets/UpperCertLowRank/Chunk4_2_3.lean": {
+      "module": "EqualSumsRandomSets.UpperCertLowRank.Chunk4_2_3",
+      "bytes": 1312015,
+      "lines": 196,
+      "sha256": "6bf24b5107ab19cdc80d40eab4165f8288e9fa5a18acf9edbef4b4f961aef84d",
+      "project_imports": [
+        "EqualSumsRandomSets.UpperCertLowRank.VarCore"
+      ]
+    },
+    "EqualSumsRandomSets/UpperCertLowRank/Chunk4_3_0.lean": {
+      "module": "EqualSumsRandomSets.UpperCertLowRank.Chunk4_3_0",
+      "bytes": 2240560,
+      "lines": 205,
+      "sha256": "6bb4e681c26f91a6b7e6927c4d5f0e22ffa26bf3fb8f9e9ced4098a8547de446",
+      "project_imports": [
+        "EqualSumsRandomSets.UpperCertLowRank.VarCore"
+      ]
+    },
+    "EqualSumsRandomSets/UpperCertLowRank/Chunk4_3_1.lean": {
+      "module": "EqualSumsRandomSets.UpperCertLowRank.Chunk4_3_1",
+      "bytes": 629798,
+      "lines": 112,
+      "sha256": "0e87e5dda4484629bc4d7e0c8374d41c94e9f0f66ee40aa8ce976b8e5541f929",
+      "project_imports": [
+        "EqualSumsRandomSets.UpperCertLowRank.VarCore"
+      ]
+    },
+    "EqualSumsRandomSets/UpperCertLowRank/Chunk4_3_2.lean": {
+      "module": "EqualSumsRandomSets.UpperCertLowRank.Chunk4_3_2",
+      "bytes": 639597,
+      "lines": 112,
+      "sha256": "45962eaebfa48cfe2a23a18a1a598e08efb611208ff611d8e3e36ed9d779d3ce",
+      "project_imports": [
+        "EqualSumsRandomSets.UpperCertLowRank.VarCore"
+      ]
+    },
+    "EqualSumsRandomSets/UpperCertLowRank/Chunk4_3_3.lean": {
+      "module": "EqualSumsRandomSets.UpperCertLowRank.Chunk4_3_3",
+      "bytes": 1132751,
+      "lines": 114,
+      "sha256": "892b2043a6e1fb89d4a3e8ea1803eb5bee7510b69533ebd67f0382c6f05b4b6d",
+      "project_imports": [
+        "EqualSumsRandomSets.UpperCertLowRank.VarCore"
+      ]
+    },
+    "EqualSumsRandomSets/UpperCertLowRank/Chunk4_4_0.lean": {
+      "module": "EqualSumsRandomSets.UpperCertLowRank.Chunk4_4_0",
+      "bytes": 642184,
+      "lines": 112,
+      "sha256": "75d217094bc45f2af91f80e53ad028dca3a1f85bfa90957c0f894d38fc9e40d6",
+      "project_imports": [
+        "EqualSumsRandomSets.UpperCertLowRank.VarCore"
+      ]
+    },
+    "EqualSumsRandomSets/UpperCertLowRank/Chunk4_4_1.lean": {
+      "module": "EqualSumsRandomSets.UpperCertLowRank.Chunk4_4_1",
+      "bytes": 1217764,
+      "lines": 198,
+      "sha256": "126a5cdb4f7b607241e76c5afcb9bd99914979ef3de20e9be24033f454505669",
+      "project_imports": [
+        "EqualSumsRandomSets.UpperCertLowRank.VarCore"
+      ]
+    },
+    "EqualSumsRandomSets/UpperCertLowRank/Chunk4_4_2.lean": {
+      "module": "EqualSumsRandomSets.UpperCertLowRank.Chunk4_4_2",
+      "bytes": 423252,
+      "lines": 68,
+      "sha256": "93f263e232e329fdb42df9ad2134e01efa69839beeb509555256107e6c176624",
+      "project_imports": [
+        "EqualSumsRandomSets.UpperCertLowRank.VarCore"
+      ]
+    },
+    "EqualSumsRandomSets/UpperCertLowRank/Chunk4_4_3.lean": {
+      "module": "EqualSumsRandomSets.UpperCertLowRank.Chunk4_4_3",
+      "bytes": 946300,
+      "lines": 116,
+      "sha256": "fa84ac4d01c9325402aed398687797efb56b7db811b2e4a4392e9ea7eea27856",
+      "project_imports": [
+        "EqualSumsRandomSets.UpperCertLowRank.VarCore"
+      ]
+    },
+    "EqualSumsRandomSets/UpperCertLowRank/Chunk4_5_0.lean": {
+      "module": "EqualSumsRandomSets.UpperCertLowRank.Chunk4_5_0",
+      "bytes": 2394857,
+      "lines": 202,
+      "sha256": "d0d1b80578e8ead05d7ce5d7ef46d4b698aa8b7cfbbac9c36bd4653812db74c3",
+      "project_imports": [
+        "EqualSumsRandomSets.UpperCertLowRank.VarCore"
+      ]
+    },
+    "EqualSumsRandomSets/UpperCertLowRank/Chunk4_5_1.lean": {
+      "module": "EqualSumsRandomSets.UpperCertLowRank.Chunk4_5_1",
+      "bytes": 411305,
+      "lines": 68,
+      "sha256": "ae65556cc4ad6fbf19f948824d30af2492400065be10fa4fb0805b17deaa145d",
+      "project_imports": [
+        "EqualSumsRandomSets.UpperCertLowRank.VarCore"
+      ]
+    },
+    "EqualSumsRandomSets/UpperCertLowRank/Chunk4_5_2.lean": {
+      "module": "EqualSumsRandomSets.UpperCertLowRank.Chunk4_5_2",
+      "bytes": 490926,
+      "lines": 110,
+      "sha256": "fb137b3ce2b9e5794089d7ec816b0feaf3d9814cf414cc0d21c2fc93418a340a",
+      "project_imports": [
+        "EqualSumsRandomSets.UpperCertLowRank.VarCore"
+      ]
+    },
+    "EqualSumsRandomSets/UpperCertLowRank/Chunk4_5_3.lean": {
+      "module": "EqualSumsRandomSets.UpperCertLowRank.Chunk4_5_3",
+      "bytes": 2334021,
+      "lines": 201,
+      "sha256": "fa9ec6a8f215df1a3e0507b0828710a2ffde58fcff246d999397b6bf25362a02",
+      "project_imports": [
+        "EqualSumsRandomSets.UpperCertLowRank.VarCore"
+      ]
+    },
+    "EqualSumsRandomSets/UpperCertLowRank/Chunk4_6_0.lean": {
+      "module": "EqualSumsRandomSets.UpperCertLowRank.Chunk4_6_0",
+      "bytes": 448832,
+      "lines": 69,
+      "sha256": "6a294c353ad9ea4c590bca44c8a4db03638c554b587ac0289ab777e5b3f95d4f",
+      "project_imports": [
+        "EqualSumsRandomSets.UpperCertLowRank.VarCore"
+      ]
+    },
+    "EqualSumsRandomSets/UpperCertLowRank/Chunk4_6_1.lean": {
+      "module": "EqualSumsRandomSets.UpperCertLowRank.Chunk4_6_1",
+      "bytes": 251559,
+      "lines": 67,
+      "sha256": "c486379b1927a15b1dc500b08aa3b98ebd4276caa06d8bb20cf4aa437fa77407",
+      "project_imports": [
+        "EqualSumsRandomSets.UpperCertLowRank.VarCore"
+      ]
+    },
+    "EqualSumsRandomSets/UpperCertLowRank/Chunk4_6_2.lean": {
+      "module": "EqualSumsRandomSets.UpperCertLowRank.Chunk4_6_2",
+      "bytes": 281867,
+      "lines": 67,
+      "sha256": "f706b2e665002d2c94fa5a30d4f276adeb29bf0b6cbf442d6c12ad16ad3dfccf",
+      "project_imports": [
+        "EqualSumsRandomSets.UpperCertLowRank.VarCore"
+      ]
+    },
+    "EqualSumsRandomSets/UpperCertLowRank/Chunk4_6_3.lean": {
+      "module": "EqualSumsRandomSets.UpperCertLowRank.Chunk4_6_3",
+      "bytes": 740202,
+      "lines": 110,
+      "sha256": "ff7750f22f843032aafd0ca268be71c1284d76da0fc2f5a0f09a2f7c132f10f4",
+      "project_imports": [
+        "EqualSumsRandomSets.UpperCertLowRank.VarCore"
+      ]
+    },
+    "EqualSumsRandomSets/UpperCertLowRank/Chunk4_7_0.lean": {
+      "module": "EqualSumsRandomSets.UpperCertLowRank.Chunk4_7_0",
+      "bytes": 185216,
+      "lines": 42,
+      "sha256": "5a80bb315fcc57f914bedaf9778e6e9e79abeec4054e7f980efbfcb48605a4c4",
+      "project_imports": [
+        "EqualSumsRandomSets.UpperCertLowRank.VarCore"
+      ]
+    },
+    "EqualSumsRandomSets/UpperCertLowRank/Chunk4_7_1.lean": {
+      "module": "EqualSumsRandomSets.UpperCertLowRank.Chunk4_7_1",
+      "bytes": 1852362,
+      "lines": 197,
+      "sha256": "a2dd4f713da14866bc17a5af45f15b5522998558fd04c4a753d2c14f1f10b794",
+      "project_imports": [
+        "EqualSumsRandomSets.UpperCertLowRank.VarCore"
+      ]
+    },
+    "EqualSumsRandomSets/UpperCertLowRank/Chunk4_7_2.lean": {
+      "module": "EqualSumsRandomSets.UpperCertLowRank.Chunk4_7_2",
+      "bytes": 159893,
+      "lines": 42,
+      "sha256": "0f16aeef51718ef0ee4c116c3f89f77cb3a3befd10ecec02d4efbf2d160fb4f3",
+      "project_imports": [
+        "EqualSumsRandomSets.UpperCertLowRank.VarCore"
+      ]
+    },
+    "EqualSumsRandomSets/UpperCertLowRank/Chunk4_7_3.lean": {
+      "module": "EqualSumsRandomSets.UpperCertLowRank.Chunk4_7_3",
+      "bytes": 5835,
+      "lines": 27,
+      "sha256": "da5e2fcd619e6869c3de3c67640c2edb8097617e763e41462fdc88a18c417989",
+      "project_imports": [
+        "EqualSumsRandomSets.UpperCertLowRank.VarCore"
+      ]
+    },
+    "EqualSumsRandomSets/UpperCertLowRank/ExpTable.lean": {
+      "module": "EqualSumsRandomSets.UpperCertLowRank.ExpTable",
+      "bytes": 14015,
+      "lines": 89,
+      "sha256": "1ea2f6a636627a88a2f67682e80a226add95d96276ae1983d952ae41559cb7d7",
+      "project_imports": [
+        "EqualSumsRandomSets.UpperCertTables"
+      ]
+    },
+    "EqualSumsRandomSets/UpperCertLowRank/Master.lean": {
+      "module": "EqualSumsRandomSets.UpperCertLowRank.Master",
+      "bytes": 83882,
+      "lines": 1238,
+      "sha256": "0482911bb42ec5a8fade2b553b498768b90a2db990e626d7f0eabeb06581434c",
+      "project_imports": [
+        "EqualSumsRandomSets.UpperCertHighRank",
+        "EqualSumsRandomSets.UpperCertLowRank.Orbits",
+        "EqualSumsRandomSets.UpperCertLowRank.VarCore",
+        "EqualSumsRandomSets.UpperCertLowRank.Chunk123",
+        "EqualSumsRandomSets.UpperCertLowRank.Chunk4_0_0",
+        "EqualSumsRandomSets.UpperCertLowRank.Chunk4_0_1",
+        "EqualSumsRandomSets.UpperCertLowRank.Chunk4_0_2",
+        "EqualSumsRandomSets.UpperCertLowRank.Chunk4_0_3",
+        "EqualSumsRandomSets.UpperCertLowRank.Chunk4_1_0",
+        "EqualSumsRandomSets.UpperCertLowRank.Chunk4_1_1",
+        "EqualSumsRandomSets.UpperCertLowRank.Chunk4_1_2",
+        "EqualSumsRandomSets.UpperCertLowRank.Chunk4_1_3",
+        "EqualSumsRandomSets.UpperCertLowRank.Chunk4_2_0",
+        "EqualSumsRandomSets.UpperCertLowRank.Chunk4_2_1",
+        "EqualSumsRandomSets.UpperCertLowRank.Chunk4_2_2",
+        "EqualSumsRandomSets.UpperCertLowRank.Chunk4_2_3",
+        "EqualSumsRandomSets.UpperCertLowRank.Chunk4_3_0",
+        "EqualSumsRandomSets.UpperCertLowRank.Chunk4_3_1",
+        "EqualSumsRandomSets.UpperCertLowRank.Chunk4_3_2",
+        "EqualSumsRandomSets.UpperCertLowRank.Chunk4_3_3",
+        "EqualSumsRandomSets.UpperCertLowRank.Chunk4_4_0",
+        "EqualSumsRandomSets.UpperCertLowRank.Chunk4_4_1",
+        "EqualSumsRandomSets.UpperCertLowRank.Chunk4_4_2",
+        "EqualSumsRandomSets.UpperCertLowRank.Chunk4_4_3",
+        "EqualSumsRandomSets.UpperCertLowRank.Chunk4_5_0",
+        "EqualSumsRandomSets.UpperCertLowRank.Chunk4_5_1",
+        "EqualSumsRandomSets.UpperCertLowRank.Chunk4_5_2",
+        "EqualSumsRandomSets.UpperCertLowRank.Chunk4_5_3",
+        "EqualSumsRandomSets.UpperCertLowRank.Chunk4_6_0",
+        "EqualSumsRandomSets.UpperCertLowRank.Chunk4_6_1",
+        "EqualSumsRandomSets.UpperCertLowRank.Chunk4_6_2",
+        "EqualSumsRandomSets.UpperCertLowRank.Chunk4_6_3",
+        "EqualSumsRandomSets.UpperCertLowRank.Chunk4_7_0",
+        "EqualSumsRandomSets.UpperCertLowRank.Chunk4_7_1",
+        "EqualSumsRandomSets.UpperCertLowRank.Chunk4_7_2",
+        "EqualSumsRandomSets.UpperCertLowRank.Chunk4_7_3"
+      ]
+    },
+    "EqualSumsRandomSets/UpperCertLowRank/Orbits.lean": {
+      "module": "EqualSumsRandomSets.UpperCertLowRank.Orbits",
+      "bytes": 43523,
+      "lines": 841,
+      "sha256": "2ea255b68f3fc398ab99c49e1b94b5b206e5a14acf79f1bd8bc387dd1366f134",
+      "project_imports": [
+        "EqualSumsRandomSets.UpperCertLowRank.Orbits4Chunk0",
+        "EqualSumsRandomSets.UpperCertLowRank.Orbits4Chunk1",
+        "EqualSumsRandomSets.UpperCertLowRank.Orbits4Chunk2",
+        "EqualSumsRandomSets.UpperCertLowRank.Orbits4Chunk3"
+      ]
+    },
+    "EqualSumsRandomSets/UpperCertLowRank/Orbits4Chunk0.lean": {
+      "module": "EqualSumsRandomSets.UpperCertLowRank.Orbits4Chunk0",
+      "bytes": 11607,
+      "lines": 12,
+      "sha256": "b574d7fdefd7e474ce693768430fb172bbc9c9d098e220b2ac249b4f1ec19dbc",
+      "project_imports": [
+        "EqualSumsRandomSets.UpperCertLowRank.Orbits4Common"
+      ]
+    },
+    "EqualSumsRandomSets/UpperCertLowRank/Orbits4Chunk1.lean": {
+      "module": "EqualSumsRandomSets.UpperCertLowRank.Orbits4Chunk1",
+      "bytes": 14040,
+      "lines": 12,
+      "sha256": "229f1e223c2ab6dcbb0bb4453baf8a9c2228a2d15a0df6df8d2b6c6b85f44dbc",
+      "project_imports": [
+        "EqualSumsRandomSets.UpperCertLowRank.Orbits4Common"
+      ]
+    },
+    "EqualSumsRandomSets/UpperCertLowRank/Orbits4Chunk2.lean": {
+      "module": "EqualSumsRandomSets.UpperCertLowRank.Orbits4Chunk2",
+      "bytes": 6570,
+      "lines": 12,
+      "sha256": "d0e3790ef87e5b3aa4f75f2f115fbd82b8e72298fb552ed73c3633a574ea2d9f",
+      "project_imports": [
+        "EqualSumsRandomSets.UpperCertLowRank.Orbits4Common"
+      ]
+    },
+    "EqualSumsRandomSets/UpperCertLowRank/Orbits4Chunk3.lean": {
+      "module": "EqualSumsRandomSets.UpperCertLowRank.Orbits4Chunk3",
+      "bytes": 4483,
+      "lines": 12,
+      "sha256": "696db8283a2dbb49fda2f196f72986bb4e92f6d327177aec8555abd6a4462407",
+      "project_imports": [
+        "EqualSumsRandomSets.UpperCertLowRank.Orbits4Common"
+      ]
+    },
+    "EqualSumsRandomSets/UpperCertLowRank/Orbits4Common.lean": {
+      "module": "EqualSumsRandomSets.UpperCertLowRank.Orbits4Common",
+      "bytes": 3127,
+      "lines": 92,
+      "sha256": "504369f4fd841287e5fa44c33ed93065533ea931d28ea731bbae8aec8f192f9c",
+      "project_imports": [
+        "EqualSumsRandomSets.UpperCertLowRank.OrbitsData"
+      ]
+    },
+    "EqualSumsRandomSets/UpperCertLowRank/OrbitsData.lean": {
+      "module": "EqualSumsRandomSets.UpperCertLowRank.OrbitsData",
+      "bytes": 113609,
+      "lines": 632,
+      "sha256": "a42863dc831d9250d7a279f200ffcfbae83db0a33f13a25990059440c6089a17",
+      "project_imports": [
+        "EqualSumsRandomSets.UpperCertLowRank.ExpTable"
+      ]
+    },
+    "EqualSumsRandomSets/UpperCertLowRank/VarCore.lean": {
+      "module": "EqualSumsRandomSets.UpperCertLowRank.VarCore",
+      "bytes": 155808,
+      "lines": 2689,
+      "sha256": "7af608a69471e49e82741653a2508fe4376472963265a8b254553667f51477be",
+      "project_imports": [
+        "EqualSumsRandomSets.UpperCertLowRank.Orbits",
+        "EqualSumsRandomSets.UpperCertShapes.ShapesTables"
+      ]
+    },
+    "EqualSumsRandomSets/UpperCertShapes/ShapesMaster.lean": {
+      "module": "EqualSumsRandomSets.UpperCertShapes.ShapesMaster",
+      "bytes": 78051,
+      "lines": 436,
+      "sha256": "5643a91de87a614ac1d8131015c43d5a888bbb170bd141d3641f295522c81c99",
+      "project_imports": [
+        "EqualSumsRandomSets.UpperCertShapes.ShapesTables"
+      ]
+    },
+    "EqualSumsRandomSets/UpperCertShapes/ShapesTables.lean": {
+      "module": "EqualSumsRandomSets.UpperCertShapes.ShapesTables",
+      "bytes": 195853,
+      "lines": 335,
+      "sha256": "513dd9ac4278979e1853cb0a43608a70a4800d01aa5b6d05fd326da647195bbc",
+      "project_imports": [
+        "EqualSumsRandomSets.UpperCertLowRank.ExpTable"
+      ]
+    },
+    "EqualSumsRandomSets/UpperCertTables.lean": {
+      "module": "EqualSumsRandomSets.UpperCertTables",
+      "bytes": 25012,
+      "lines": 602,
+      "sha256": "f208d46ad34749b5677700d5e6fddb740c4df2584a1cd64443af09be1f4148e2",
+      "project_imports": [
+        "EqualSumsRandomSets.UpperCertCore"
+      ]
+    },
+    "EqualSumsRandomSets/UpperCertTransfer/Hist0.lean": {
+      "module": "EqualSumsRandomSets.UpperCertTransfer.Hist0",
+      "bytes": 116270,
+      "lines": 69,
+      "sha256": "a547ddaea5d6898d46dcca4b053c5fbac8ae302d5305c54e1a6eda726008ecf8",
+      "project_imports": [
+        "EqualSumsRandomSets.UpperCertTransfer.RatiosAll"
+      ]
+    },
+    "EqualSumsRandomSets/UpperCertTransfer/Hist1.lean": {
+      "module": "EqualSumsRandomSets.UpperCertTransfer.Hist1",
+      "bytes": 116394,
+      "lines": 69,
+      "sha256": "955727b1660b92c6f156e0a367ccd187b313bc973abe9e7ccd3e2ffccc32e95f",
+      "project_imports": [
+        "EqualSumsRandomSets.UpperCertTransfer.RatiosAll"
+      ]
+    },
+    "EqualSumsRandomSets/UpperCertTransfer/Hist2.lean": {
+      "module": "EqualSumsRandomSets.UpperCertTransfer.Hist2",
+      "bytes": 116355,
+      "lines": 69,
+      "sha256": "5c0f591a4484bb0a9f73742ddbd591d0c3c2f86da8f7194dc1fa29d83b8bb481",
+      "project_imports": [
+        "EqualSumsRandomSets.UpperCertTransfer.RatiosAll"
+      ]
+    },
+    "EqualSumsRandomSets/UpperCertTransfer/Hist3.lean": {
+      "module": "EqualSumsRandomSets.UpperCertTransfer.Hist3",
+      "bytes": 116819,
+      "lines": 69,
+      "sha256": "c261eaf367bb0bd241872a4a0ab5a7fadae3ed2bfa543eb7a97c560486063143",
+      "project_imports": [
+        "EqualSumsRandomSets.UpperCertTransfer.RatiosAll"
+      ]
+    },
+    "EqualSumsRandomSets/UpperCertTransfer/Ratios0.lean": {
+      "module": "EqualSumsRandomSets.UpperCertTransfer.Ratios0",
+      "bytes": 202102,
+      "lines": 41,
+      "sha256": "198133a529c5db33b8f13695c516c113200c02e5e68820f3bd64993a5172ecad",
+      "project_imports": [
+        "EqualSumsRandomSets.UpperCertTransfer.TransferCore"
+      ]
+    },
+    "EqualSumsRandomSets/UpperCertTransfer/Ratios1.lean": {
+      "module": "EqualSumsRandomSets.UpperCertTransfer.Ratios1",
+      "bytes": 202730,
+      "lines": 41,
+      "sha256": "f3bec1e9480f1e1a7f1adee6b99d4b385fd26f119f2a33535a1feb47647c0e4e",
+      "project_imports": [
+        "EqualSumsRandomSets.UpperCertTransfer.TransferCore"
+      ]
+    },
+    "EqualSumsRandomSets/UpperCertTransfer/Ratios2.lean": {
+      "module": "EqualSumsRandomSets.UpperCertTransfer.Ratios2",
+      "bytes": 201418,
+      "lines": 41,
+      "sha256": "4e10e9af482147c33c1747ca9bdfe0313cb41af912c97f23585b8b8874147874",
+      "project_imports": [
+        "EqualSumsRandomSets.UpperCertTransfer.TransferCore"
+      ]
+    },
+    "EqualSumsRandomSets/UpperCertTransfer/Ratios3.lean": {
+      "module": "EqualSumsRandomSets.UpperCertTransfer.Ratios3",
+      "bytes": 172488,
+      "lines": 41,
+      "sha256": "b0f50cec8388ad02b6aac0e8d05104f253b81d7fb229f3e35d8e58ae9445f714",
+      "project_imports": [
+        "EqualSumsRandomSets.UpperCertTransfer.TransferCore"
+      ]
+    },
+    "EqualSumsRandomSets/UpperCertTransfer/RatiosAll.lean": {
+      "module": "EqualSumsRandomSets.UpperCertTransfer.RatiosAll",
+      "bytes": 1616,
+      "lines": 36,
+      "sha256": "fc66484ea0267a7e24b99c93975ebb8196e5a68d019a483bb6e065634ee97037",
+      "project_imports": [
+        "EqualSumsRandomSets.UpperCertTransfer.Ratios0",
+        "EqualSumsRandomSets.UpperCertTransfer.Ratios1",
+        "EqualSumsRandomSets.UpperCertTransfer.Ratios2",
+        "EqualSumsRandomSets.UpperCertTransfer.Ratios3"
+      ]
+    },
+    "EqualSumsRandomSets/UpperCertTransfer/TransferCore.lean": {
+      "module": "EqualSumsRandomSets.UpperCertTransfer.TransferCore",
+      "bytes": 12040,
+      "lines": 173,
+      "sha256": "1adfe65713e197ff5df1ba13ba350aaf42d7c9f1b2a4913bb9f25cc81f484c9f",
+      "project_imports": [
+        "EqualSumsRandomSets.UpperCertTransfer.Weights",
+        "EqualSumsRandomSets.LogBounds"
+      ]
+    },
+    "EqualSumsRandomSets/UpperCertTransfer/TransferMaster.lean": {
+      "module": "EqualSumsRandomSets.UpperCertTransfer.TransferMaster",
+      "bytes": 45613,
+      "lines": 767,
+      "sha256": "cb7ab007feb4705aff7f1c00a98fb0143568736233dd01184934730b32174709",
+      "project_imports": [
+        "EqualSumsRandomSets.UpperCertTransfer.Hist0",
+        "EqualSumsRandomSets.UpperCertTransfer.Hist1",
+        "EqualSumsRandomSets.UpperCertTransfer.Hist2",
+        "EqualSumsRandomSets.UpperCertTransfer.Hist3"
+      ]
+    },
+    "EqualSumsRandomSets/UpperCertTransfer/Weights.lean": {
+      "module": "EqualSumsRandomSets.UpperCertTransfer.Weights",
+      "bytes": 412398,
+      "lines": 215,
+      "sha256": "2f95bb04d211b8af0ad848a860498a96682ffc521c9a0175221538c60cb3020a",
+      "project_imports": [
+        "EqualSumsRandomSets.UpperCertLowRank.ExpTable"
+      ]
+    }
+  }
+}
