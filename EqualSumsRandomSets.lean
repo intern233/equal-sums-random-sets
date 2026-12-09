@@ -44,6 +44,20 @@ def MainDisproofFGKConjecture1 : Prop :=
 theorem main_disproof_FGK_conjecture1 : MainDisproofFGKConjecture1 :=
   zeta_exists_and_disproves_FGK_conjecture1
 
+/-- Exact literal statement of Ford–Green–Koukoulopoulos (*Invent. Math.* 232 (2023),
+Conjecture 1, p. 1032): `ζ_- = η ∧ ζ_+ = η`. -/
+def FGKConjecture1 : Prop :=
+  zetaLower = fgkEta ∧ zetaUpper = fgkEta
+
+/-- Closed statement of the literal negation of FGK Conjecture 1. -/
+def MainNotFGKConjecture1 : Prop := ¬ FGKConjecture1
+
+theorem main_not_FGK_conjecture1 : MainNotFGKConjecture1 := by
+  intro ⟨hlo, _⟩
+  obtain ⟨ζ, hlim, _, _, hη⟩ := zeta_exists_and_disproves_FGK_conjecture1
+  have hliminf : zetaLower = ζ := hlim.liminf_eq
+  linarith
+
 /-- Closed statement that `fgkEta < zetaRatio k` eventually (via the 4-state path). -/
 def MainFourStateDisproof : Prop :=
   ∀ᶠ k : ℕ in atTop, fgkEta < zetaRatio k

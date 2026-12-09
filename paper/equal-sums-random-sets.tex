@@ -37,11 +37,14 @@
 \newcommand{\Fcal}{\mathcal{F}}
 \newcommand{\Gcal}{\mathcal{G}}
 \newcommand{\Hcal}{\mathcal{H}}
+\newcommand{\Mcal}{\mathcal{M}}
 \newcommand{\Pcal}{\mathcal{P}}
 \newcommand{\Scal}{\mathcal{S}}
 \newcommand{\Ucal}{\mathcal{U}}
 \newcommand{\rank}{\operatorname{rank}}
+\newcommand{\affrank}{\operatorname{affrank}}
 \newcommand{\supp}{\operatorname{supp}}
+\newcommand{\vol}{\operatorname{vol}}
 \newcommand{\cyc}{\mathrm{cyc}}
 \newcommand{\FGK}{\mathrm{FGK}}
 \newcommand{\DeltaH}{\Delta}
@@ -58,7 +61,7 @@
 \begin{document}
 
 \begin{abstract}
-Let $\AAset\subseteq\NN^+$ be the random set in which each integer $a\ge 2$ is included independently with probability $1/a$. For each integer $k\ge 2$, let $\beta_k\in[0,1]$ be the supremum of all $c\in(0,1)$ such that, with probability tending to $1$ as $D\to\infty$, the set $\AAset\cap[D^c,D]$ contains $k$ pairwise distinct finite subsets with equal sums. Ford, Green, and Koukoulopoulos proved in \textit{Invent. Math.} \textbf{232} (2023) that $\liminf_{k\to\infty}\frac{\log k}{\log(1/\beta_k)}\ge\eta=0.3533227727\ldots$ and conjectured that the limit exists and equals $\eta$.
+Let $\AAset\subseteq\NN^+$ be the random set in which each positive integer $a\ge 1$ is included independently with probability $1/a$. For each integer $k\ge 2$, let $\beta_k\in[0,1]$ be the supremum of all $c\in(0,1)$ such that, with probability tending to $1$ as $D\to\infty$, the set $\AAset\cap[D^c,D]$ contains $k$ pairwise distinct finite subsets with equal sums. Ford, Green, and Koukoulopoulos proved in \textit{Invent. Math.} \textbf{232} (2023) that $\zeta_-:=\liminf_{k\to\infty}\frac{\log k}{\log(1/\beta_k)}\ge\eta=0.3533227727\ldots$ and conjectured that $\zeta_+:=\limsup_{k\to\infty}\frac{\log k}{\log(1/\beta_k)}=\zeta_-=\eta$.
 
 We disprove this conjecture. First, we prove that the limit $\zeta=\lim_{k\to\infty}\frac{\log k}{\log(1/\beta_k)}$ exists and satisfies
 \[
@@ -75,10 +78,11 @@ together with the global unconditional upper bound $\beta_k\le k^{-500/193}$ for
 Hooley \cite{Hoo79} introduced the divisor concentration function
 \[
   \DeltaH(n) := \max_{d_0\mid n}\#\bigl\{d\mid n : d_0 \le d \le e\,d_0\bigr\}
+  = \max_{u\in\RR}\#\bigl\{d\mid n : e^u < d \le e^{u+1}\bigr\}
 \]
-(equivalently, $\max_{u\in\RR}\#\{d\mid n : e^u < d \le e^{u+1}\}$ up to endpoint convention) and demonstrated its fundamental applications to Diophantine approximation, Waring-type problems, and sieve theory; see also the monograph of Hall and Tenenbaum \cite{HT88}. Determining the normal order of $\DeltaH(n)$ for a typical integer $n\le X$ has been a central open problem in probabilistic number theory for over four decades.
+(see Lemma~\ref{lem:hooley-equiv} for the exact equality for all $n\ge 1$) and established its central role in Diophantine approximation, Waring-type problems, and sieve theory; see also the monograph of Hall and Tenenbaum \cite{HT88}. Determining the normal order of $\DeltaH(n)$ for a typical integer $n\le X$ has been an open problem in probabilistic number theory for more than four decades.
 
-In a landmark paper, Ford, Green, and Koukoulopoulos \cite{FGK23} linked the typical order of $\DeltaH(n)$ to an intrinsic threshold problem for equal subset sums in a random set of integers. Let $\AAset\subseteq\NN^+$ be the random set obtained by including each integer $a\ge 2$ independently with probability $1/a$. For each integer $k\ge 2$, define $\beta_k\in[0,1]$ as the supremum of all real numbers $c\in(0,1)$ such that
+In a landmark paper, Ford, Green, and Koukoulopoulos \cite{FGK23} linked the typical order of $\DeltaH(n)$ to an intrinsic threshold problem for equal subset sums in a random set of positive integers. Let $\AAset\subseteq\NN^+$ be the random set obtained by including each positive integer $a\ge 1$ independently with probability $1/a$. For each integer $k\ge 2$, define $\beta_k\in[0,1]$ as the supremum of all real numbers $c\in(0,1)$ such that
 \[
   \lim_{D\to\infty}\PP\bigl(\AAset\cap[D^c,D]\text{ contains }k\text{ pairwise distinct finite subsets with equal sums}\bigr)=1.
 \]
@@ -91,7 +95,7 @@ where throughout this paper $\log$ denotes the natural logarithm. Let $\rho\in(0
 \[
   \eta := \frac{\log 2}{\log(2/\rho)} = 0.3533227727\ldots.
 \]
-Using a variational criterion on nested rational subspaces (flag systems) and a doubling construction, Ford, Green, and Koukoulopoulos \cite[Corollary~1 and Theorem~3]{FGK23} showed that $\zeta_+\ge\zeta_-\ge\eta$ and that $\DeltaH(n)\ge (\log\log n)^{\eta-\varepsilon}$ for almost all $n$. On page~1032 of \cite{FGK23}, they stated the following conjecture.
+Using a variational criterion on nested rational subspaces (flag systems) and an inductive doubling construction, Ford, Green, and Koukoulopoulos \cite[Corollary~1 and Theorem~3]{FGK23} showed that $\zeta_+\ge\zeta_-\ge\eta$ and that $\DeltaH(n)\ge (\log\log n)^{\eta-\varepsilon}$ for almost all $n$. On page~1032 of \cite{FGK23}, they proposed the following conjecture.
 
 \begin{conj}[{\cite[Conjecture~1]{FGK23}}]\label{conj:fgk}
 With $\zeta_-$, $\zeta_+$, and $\eta$ defined as above, one has
@@ -100,7 +104,7 @@ With $\zeta_-$, $\zeta_+$, and $\eta$ defined as above, one has
 \]
 \end{conj}
 
-In this paper, we refute Conjecture~\ref{conj:fgk}, prove that the limit $\zeta=\zeta_-=\zeta_+$ exists, establish both sharper lower bounds and a global unconditional upper bound for $\beta_k$ and $\zeta$, exhibit and repair a boundary-bin flaw in the conditional collision estimate \cite[(5.24)]{FGK23}, and transfer the upper-bound exponent $193/500=0.386$ unconditionally to typical integers, uniform permutations, and monic polynomials over finite fields.
+In this paper, we refute Conjecture~\ref{conj:fgk}, prove that the common limit $\zeta=\zeta_-=\zeta_+$ exists, establish both sharper lower bounds and a global unconditional upper bound for $\beta_k$ and $\zeta$, identify and repair a boundary-bin flaw in the conditional collision estimate \cite[(5.24)]{FGK23}, and transfer the upper-bound exponent $193/500=0.386$ unconditionally to typical integers, uniform permutations, and monic polynomials over finite fields.
 
 \subsection*{Main results}
 
@@ -113,13 +117,13 @@ exists and satisfies
 \[
   \eta < \frac{3534}{10000} < \frac{3554943}{10^7} < \zeta \le \frac{193}{500} = 0.386.
 \]
-In particular, Conjecture~\ref{conj:fgk} is false. Moreover, for every integer $k\ge 2$,
+In particular, $\zeta_-=\zeta_+=\zeta\neq\eta$, so Conjecture~\ref{conj:fgk} is false. Moreover, for every integer $k\ge 2$,
 \[
   \beta_k \le k^{-500/193}.
 \]
 \end{thm}
 
-During the formal verification of the lower-bound criterion \cite[Theorem~7]{FGK23}, we identified a failure in the conditional collision inequality \cite[(5.24), p.~1075]{FGK23}: when a logarithmic bin $(D e^{-q-1}, D e^{-q}]$ is clipped from below by the stage endpoint $D^{c_{r+1}+\kappa}$, the conditional collision probability can remain bounded away from $0$ while the asserted upper bound tends to $0$. The next theorem records both this explicit counterexample and the complete-bin repair restoring the strict-entropy lower-bound theorem unconditionally.
+During the formal verification of the lower-bound criterion \cite[Theorem~7]{FGK23}, we discovered that the key conditional collision inequality \cite[(5.24), p.~1075]{FGK23} fails as stated when a logarithmic bin $(D e^{-q-1}, D e^{-q}]$ is clipped from below by the stage boundary $D^{c_{r+1}+\kappa}$. The next theorem records both this explicit counterexample and the complete-bin repair that restores the strict-entropy lower-bound theorem unconditionally.
 
 \begin{thm}\label{thm:clipped-repair}
 \leavevmode
@@ -128,7 +132,7 @@ During the formal verification of the lower-bound criterion \cite[Theorem~7]{FGK
 \[
   D e^{-q} - D^\alpha = 4.
 \]
-The clipped intersection $(D^\alpha, D e^{-q}]\cap\ZZ$ then consists of four consecutive integers $B=\{u,u+1,u+2,u+3\}$. For every integer $u\ge 2$, conditional on the event $E_3 = \{|\AAset\cap B|=3\}$, the arithmetic-progression collision event
+The clipped intersection $(D^\alpha, D e^{-q}]\cap\ZZ$ then consists of four consecutive integers $B=\{u,u+1,u+2,u+3\}$ with $u=\lfloor D^\alpha\rfloor+1$. For every integer $u\ge 2$, conditional on the event $E_3 = \{|\AAset\cap B|=3\}$, the arithmetic-progression collision event
 \[
   E_{\mathrm{coll}} = \bigl\{\AAset\cap B = \{u+1,u+2,u+3\}\text{ or } \AAset\cap B = \{u,u+1,u+2\}\bigr\}
 \]
@@ -149,7 +153,7 @@ Applying Theorem~\ref{thm:clipped-repair}(2) to two explicit families of renewal
 \begin{thm}\label{thm:lower-constructions}
 \leavevmode
 \begin{enumerate}
-\item \textup{(Four-state renewal path.)} Let $k_n$ be the number of length-$n$ paths in the four-state automaton on $\{0,1,2,3\}$ with transitions $0\to 1\to 2\to 3\to 0$ (label $0$) and $3\to 1$ (label $1$), so that $k_n\asymp \lambda^n$ where $\lambda>1$ solves $\lambda^4=\lambda+1$. Then for every $n\ge 1$,
+\item \textup{(Four-state renewal path.)} Let $k_n$ be the number of length-$n$ directed paths in the four-state automaton on $\{0,1,2,3\}$ with transitions $0\to 1\to 2\to 3\to 0$ (label $0$) and $3\to 1$ (label $1$), so that $k_n\asymp \lambda^n$ where $\lambda>1$ solves $\lambda^4=\lambda+1$. Then for every $n\ge 1$,
 \[
   \beta_{k_n} \ge \frac{1}{16^3}\cdot\frac{1}{50}\cdot\left(\frac{57}{100}\right)^{n-1}.
 \]
@@ -158,7 +162,7 @@ With $\lambda_0=122074/10^5<\lambda$, we have the strict rational separation
   \eta < \frac{3534}{10000} < \frac{3548}{10000} < \frac{\log(122074/10^5)}{\log(100/57)} \le \zeta_-.
 \]
 In particular, $\frac{\log k}{\log(1/\beta_k)}>\eta$ for all sufficiently large $k$, which independently refutes Conjecture~\ref{conj:fgk}.
-\item \textup{($(28,23)$ renewal forest.)} Let $K_T$ be the leaf count of the $(28,23)$ renewal forest of depth $T$ (Construction~\ref{cons:forest}), so that $K_T\asymp \lambda_{\mathrm{for}}^T$ where $\lambda_{\mathrm{for}}>1$ solves $\lambda_{\mathrm{for}}^{28}=\lambda_{\mathrm{for}}^5+1$. With $\tau=926149646268/10^{12}$, for every $T\ge 1$,
+\item \textup{($(28,23)$ renewal forest.)} Let $K_T$ be the leaf count of the $(28,23)$ rooted binary renewal forest of horizon $T$ (Construction~\ref{cons:forest}), so that $K_T\asymp \lambda_{\mathrm{for}}^T$ where $\lambda_{\mathrm{for}}>1$ solves $\lambda_{\mathrm{for}}^{28}=\lambda_{\mathrm{for}}^5+1$. With $\tau=926149646268/10^{12}$, for every $T\ge 1$,
 \[
   \beta_{K_T} \ge \frac{1}{16^{27}}\cdot\frac{1}{100}\cdot\tau^{T-1},
 \]
@@ -169,13 +173,13 @@ and with $\lambda_1=10276486495415/10^{13}<\lambda_{\mathrm{for}}$,
 \end{enumerate}
 \end{thm}
 
-Our proof of the upper bound $\beta_k\le k^{-500/193}$ does not assume the weak variational inequality of \cite{FGK23}; instead, it works directly on general Bernoulli atom models via a uniform empirical pivot lemma (Section~\ref{sec:pivot}). Consequently, the same exponent $\sigma=193/500=0.386$ transfers unconditionally to three classical discrete concentration statistics: Hooley's $\DeltaH(n)$ on integers, $\DeltaCyc(\pi)$ on permutations, and $\DeltaQ(f)$ on finite-field polynomials.
+Our proof of the upper bound $\beta_k\le k^{-500/193}$ bypasses the weak variational inequality of \cite{FGK23} entirely, operating directly on general Bernoulli atom models via a uniform empirical pivot lemma (Section~\ref{sec:pivot}). Consequently, the same exponent $\sigma=193/500=0.386$ transfers unconditionally to three classical discrete concentration statistics: Hooley's $\DeltaH(n)$ on integers, $\DeltaCyc(\pi)$ on permutations, and $\DeltaQ(f)$ on finite-field polynomials.
 
 For a permutation $\pi\in S_N$ on $\{1,\dots,N\}$, define
 \[
   \DeltaCyc(\pi) := \max_{0\le m\le N}\#\bigl\{A\subseteq\{1,\dots,N\} : \pi(A)=A,\ |A|=m\bigr\},
 \]
-the maximum number of $\pi$-invariant subsets of a fixed cardinality (equivalently, the maximum number of sub-collections of disjoint cycles of $\pi$ with a fixed total length). For any finite field $\FF_q$ and any monic polynomial $f\in\FF_q[X]$ of degree $N\ge 2$, define
+the maximum number of $\pi$-invariant subsets of a fixed cardinality (equivalently, the maximum number of sub-collections of disjoint cycles of $\pi$ whose lengths sum to a fixed integer $m$). For any finite field $\FF_q$ and any monic polynomial $f\in\FF_q[X]$ of degree $N\ge 2$, define
 \[
   \DeltaQ(f) := \max_{0\le m\le N}\#\bigl\{d\in\FF_q[X]\text{ monic} : d\mid f,\ \deg d = m\bigr\},
 \]
@@ -219,58 +223,83 @@ Assume \cite[Theorem~3]{FGK23} in the form that for every integer $k\ge 2$ and e
 
 \subsection*{Formal verification}
 
-The companion Lean~4 formalization \cite{ESRS26} builds on Mathlib \cite{TMC20} in Lean~4.33.1 (Mathlib commit \texttt{0df444a360eaa60ab8c11dca51a86af692955474}) and reduces every proved statement strictly to Lean's three standard axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}. Across all $101$ project modules ($59{,}933$ lines of Lean source, $9{,}627$ audited declarations), strict compilation (\texttt{lake --wfail build EqualSumsRandomSets}), an independent comment- and string-stripped lexical scan reporting $0$ occurrences of \texttt{sorry}, \texttt{admit}, \texttt{axiom}, \texttt{native\_decide}, \texttt{unsafe}, \texttt{opaque}, \texttt{partial}, \texttt{implemented\_by}, and \texttt{extern}, and the independent kernel completion gate \path{tools/FinalAudit.lean} all pass with exit code~$0$ and zero warnings. The entire verification is reproducible end-to-end via \path{tools/verify_release.py} and recorded in \path{docs/validation.json}.
+The companion Lean~4 formalization \cite{ESRS26} builds on Mathlib \cite{TMC20} in Lean~4.33.1 (Mathlib commit \texttt{0df444a360eaa60ab8c11dca51a86af692955474}) and reduces every proved statement strictly to Lean's three standard axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}. Across all $101$ project modules ($59{,}947$ lines of Lean source, $9{,}631$ audited declarations), strict compilation (\texttt{lake --wfail build EqualSumsRandomSets}), an independent comment- and string-stripped lexical scan reporting $0$ occurrences of \texttt{sorry}, \texttt{admit}, \texttt{axiom}, \texttt{native\_decide}, \texttt{unsafe}, \texttt{opaque}, \texttt{partial}, \texttt{implemented\_by}, and \texttt{extern}, and the independent kernel completion gate \path{tools/FinalAudit.lean} all pass with exit code~$0$ and zero warnings. The entire verification is reproducible end-to-end via \path{tools/verify_release.py} and recorded in \path{docs/validation.json}.
 
-All headline results of Theorems~\ref{thm:main}--\ref{thm:typical-objects} and Corollary~\ref{cor:hooley-lower} are checked as $22$ closed named propositions in \path{EqualSumsRandomSets.lean}:
+All headline results of Theorems~\ref{thm:main}--\ref{thm:typical-objects} and Corollary~\ref{cor:hooley-lower} are checked as $23$ closed named propositions in \path{EqualSumsRandomSets.lean}:
 \begin{itemize}
-\item Theorem~\ref{thm:main} is checked as \texttt{main\_\allowbreak disproof\_\allowbreak FGK\_\allowbreak conjecture1} (of closed type \texttt{Main\allowbreak Disproof\allowbreak FGK\allowbreak Conjecture1}) and \texttt{main\_\allowbreak beta\_\allowbreak upper\_\allowbreak bound} (of closed type \texttt{Main\allowbreak Beta\allowbreak Upper\allowbreak Bound}).
+\item Conjecture~\ref{conj:fgk} is stated literally as \texttt{FGKConjecture1} ($:=\,\texttt{zetaLower} = \texttt{fgkEta} \wedge \texttt{zetaUpper} = \texttt{fgkEta}$) and refuted directly as \texttt{main\_\allowbreak not\_\allowbreak FGK\_\allowbreak conjecture1} (of closed type \texttt{Main\allowbreak Not\allowbreak FGK\allowbreak Conjecture1}), while Theorem~\ref{thm:main} is checked as \texttt{main\_\allowbreak disproof\_\allowbreak FGK\_\allowbreak conjecture1} (of closed type \texttt{Main\allowbreak Disproof\allowbreak FGK\allowbreak Conjecture1}) and \texttt{main\_\allowbreak beta\_\allowbreak upper\_\allowbreak bound} (of closed type \texttt{Main\allowbreak Beta\allowbreak Upper\allowbreak Bound}).
 \item Theorem~\ref{thm:clipped-repair} is checked as \texttt{main\_\allowbreak clipped\_\allowbreak bin\_\allowbreak counterexample} and \texttt{main\_\allowbreak complete\_\allowbreak bin\_\allowbreak strict\_\allowbreak entropy}, deriving $c_{r+1}\le\beta_k$ directly from the raw Bernoulli product measure \path{fgkMeasure}.
 \item Theorem~\ref{thm:lower-constructions} is checked via \path{main_fourState_disproof}, \texttt{main\_\allowbreak fourState\_\allowbreak beta\_\allowbreak lower\_\allowbreak bound}, \texttt{main\_\allowbreak fourState\_\allowbreak exponent\_\allowbreak separation}, \texttt{main\_\allowbreak forest28\_\allowbreak beta\_\allowbreak lower\_\allowbreak bound}, and \texttt{main\_\allowbreak forest28\_\allowbreak exponent\_\allowbreak separation}. Every rational logarithm inequality, entropy lower bound, and finite recurrence check is verified by the Lean kernel via \texttt{decide} and elementary arithmetic (with zero use of \texttt{native\_decide}).
 \item Theorem~\ref{thm:typical-objects} is checked unconditionally across all $12$ closed statements (\texttt{main\_\allowbreak hooley\allowbreak Delta\_*}, \texttt{main\_\allowbreak perm\allowbreak Cycle\allowbreak Delta\_*}, and universe-polymorphic \texttt{main\_\allowbreak poly\allowbreak Divisor\allowbreak Delta\_*}). All analytic and combinatorial inputs---including Mertens' theorems, the Selberg sieve rough-integer bound, smooth-integer exponential decay, Cauchy's cycle formula, and the finite-field irreducible polynomial counting identity---are proved internally from Mathlib rather than imported as hypotheses from \cite{For25} or \cite{AT94}.
 \item Corollary~\ref{cor:hooley-lower} is checked as \texttt{main\_\allowbreak hooleyDelta\_\allowbreak lower\_\allowbreak conditional} with its premise \path{FGKTheorem3Hyp} explicit. As a negative control, \path{tools/FinalAudit.lean} programmatically verifies that \texttt{main\_\allowbreak hooleyDelta\_\allowbreak lower\_\allowbreak conditional} is rejected if tested against the unproved unconditional proposition \texttt{Main\allowbreak HooleyDelta\allowbreak Lower\allowbreak Unconditional}.
 \end{itemize}
-Appendix~\ref{app:lean} lists the Lean counterparts of all numbered statements across Sections~\ref{sec:intro}--\ref{sec:typical}.
+All finite numerical and combinatorial certificates referenced in Sections~\ref{sec:model}, \ref{sec:lower}, and~\ref{sec:upper-cert} are encoded directly inside the Lean files and checked by the Lean kernel without external programs. Appendix~\ref{app:lean} lists the Lean counterparts of every numbered statement in Sections~\ref{sec:intro}--\ref{sec:typical}.
 
 \subsection*{Sketch of the proof}
 
-The argument rests on four modular components.
+The proof rests on four independent pillars that assemble into Theorem~\ref{thm:main}.
 
 \begin{enumerate}
-\item \emph{Existence of $\zeta$ (Section~\ref{sec:model}).} For $a<\beta_k$ and $b<\beta_l$, the windows $(D^a,D]$ and $[D^{ab},D^a]$ are disjoint and hence independent under $\PP_{\FGK}$; excluding the single integer endpoint $\lfloor D^a\rfloor$ from the upper window changes the event probability by at most $D^{-a}\to 0$. Pairwise unions of $k$ equal-sum subsets in the upper window and $l$ in the lower window yield $kl$ distinct equal-sum subsets in $[D^{ab},D]$, proving supermultiplicativity $\beta_{kl}\ge\beta_k\beta_l$. Combined with antitonicity $\beta_l\le\beta_k$ ($k\le l$) and nondegeneracy $0<\beta_k<1$ for $k\ge 2$, Fekete's lemma proves that $\zeta=\lim_{k\to\infty}\frac{\log k}{\log(1/\beta_k)}$ exists.
+\item \emph{Existence of $\zeta$ (Section~\ref{sec:model}).} For $0<a<\beta_k$ and $0<b<\beta_l$, the half-open window $(D^a,D]$ and the closed window $[D^{ab},D^a]$ are disjoint and hence independent under $\PP_{\FGK}$; replacing $[D^a,D]$ by $(D^a,D]$ changes the equal-sum event probability by at most $D^{-a}\to 0$. Pairwise unions of $k$ equal-sum subsets in $(D^a,D]$ and $l$ in $[D^{ab},D^a]$ produce $kl$ distinct equal-sum subsets in $[D^{ab},D]$, yielding supermultiplicativity $\beta_{kl}\ge\beta_k\beta_l$. Combined with antitonicity $\beta_l\le\beta_k$ ($k\le l$) and nondegeneracy $0<\beta_k<1$ for $k\ge 2$, Fekete-type interpolation proves that $\zeta=\lim_{k\to\infty}\frac{\log k}{\log(1/\beta_k)}=\sup_{k\ge 2}\frac{\log k}{\log(1/\beta_k)}$ exists.
 
-\item \emph{Clipped-bin counterexample and complete-bin repair (Section~\ref{sec:complete-bin}).} Choosing $D>e^{q/(1-\alpha)}$ with $De^{-q}-D^\alpha=4$ by the intermediate value theorem produces a clipped bin of four consecutive integers $\{u,u+1,u+2,u+3\}$. Conditional on selecting $3$ points, omitting $m$ carries weight proportional to $m-1$, so the two arithmetic progressions have exact conditional probability $\frac{(u-1)+(u+2)}{(u-1)+u+(u+1)+(u+2)}=\frac{1}{2}$. Discarding the at most two partially covered logarithmic bins per stage restores complete bins $J_b=(D_b/e,D_b]$ of size $N_b\gg D^{c_{r+1}+\kappa}$. On the high-probability good-count event $G=\{H_b\le N_b/2\ \forall b\}$, removing $q_b$ linearly independent pivot columns in bin $b$ multiplies the conditional probability by at most $(C h_b/Y_b)^{q_b}$. Combining this moment bound with a strict-entropy gap, full-support mixing, Taylor coset summation, and lattice-window amplification yields $\beta_k\ge c_{r+1}$.
+\item \emph{Clipped-bin counterexample and complete-bin repair (Section~\ref{sec:complete-bin}).} Choosing $D>e^{q/(1-\alpha)}$ with $De^{-q}-D^\alpha=4$ by the intermediate value theorem produces a clipped bin of four consecutive integers $\{u,u+1,u+2,u+3\}$. Conditional on selecting $3$ points, omitting $m$ carries weight proportional to $m-1$, so the two arithmetic progressions have exact conditional probability $\frac{(u-1)+(u+2)}{(u-1)+u+(u+1)+(u+2)}=\frac{1}{2}$. Discarding the at most two partially covered logarithmic bins per stage restores complete bins $J_b=(D e^{-b-1},D e^{-b}]$ of size $N_b\gg D^{c_{r+1}+h}$. On the high-probability good-count event $G=\{H_b\le N_b/2\ \forall b\}$, double-counting $(h_b-1)$-subsets controls $Z_{h_b-q_b}/Z_{h_b}$ and removes $q_b$ linearly independent pivot columns at cost $(C_0 h_b/Y_b)^{q_b}$. Combining this with a strict-entropy gap, full-support convex mixing, Taylor coset summation, and lattice-window amplification yields $\beta_k\ge c_{r+1}$.
 
-\item \emph{Renewal-path and renewal-forest lower bounds (Section~\ref{sec:lower}).} For a unit-step flag $V_0\subsetneq\cdots\subsetneq V_r$, any rational subflag $W_0\subseteq\cdots\subseteq W_r$ (including oblique subspaces) is encoded by the monotone indicators $d_{j,i}=\dim(W_j\cap V_i)-\dim(W_j\cap V_{i-1})\in\{0,1\}$. Summation by parts reduces the strict entropy inequality to a one-dimensional renewal budget on each coordinate's first retention stage. Generating Boolean functions backward on the four-state automaton ($0\to 1\to 2\to 3\to 0$, $3\to 1$) via $(S_0,S_1,S_2,S_3)\mapsto(S_1,S_2,S_3,S_0\cap(S_1-a))$ with $p=37/100$ certifies $\tau=57/100$ by horizon $L_0=11$ and gives $\zeta\ge\log\lambda/\log(100/57)>0.3548>\eta$. Passing to a $(28,23)$ renewal forest with sibling-coupled gates across $6$ piecewise buckets certifies $\tau=926149646268/10^{12}$ by horizon $H_0=112$ and raises the lower bound above $0.3554943$.
+\item \emph{Renewal-path and renewal-forest lower bounds (Section~\ref{sec:lower}).} For a unit-step flag $V_0\subsetneq\cdots\subsetneq V_r$, any rational subflag $W_0\subseteq\cdots\subseteq W_r$ (including arbitrary oblique subspaces) is encoded by the monotone indicators $d_{j,i}=\dim(W_j\cap V_i)-\dim(W_j\cap V_{i-1})\in\{0,1\}$. The chain rule and data-processing inequality followed by summation by parts reduce~\eqref{eq:strict-entropy} over all rational subflags to one-dimensional renewal budgets on each coordinate's first retention stage. Generating Boolean functions backward on the four-state automaton ($0\to 1\to 2\to 3\to 0$, $3\to 1$) via $(S_0,S_1,S_2,S_3)\mapsto(S_1,S_2,S_3,S_0\cap(S_1-a))$ with $p=37/100$ yields an $11$-row rational certificate for $\tau=57/100$ and $\zeta_-\ge\log\lambda/\log(100/57)>0.3548>\eta$. Passing to a $(28,23)$ rooted binary renewal forest with long delay $28$, short delay $23$, and sibling-coupled gates across $6$ piecewise buckets certifies $\tau=926149646268/10^{12}$ by horizon $H_0=112$ and raises the lower bound above $0.3554943$.
 
-\item \emph{Depth-$6$ prefix-tree contraction, uniform empirical pivot lemma, and typical-object transfers (Sections~\ref{sec:upper-cert}--\ref{sec:typical}).} Given any $k$ distinct subsets whose sums lie in a unit interval, contract their indicator vectors (ordered by decreasing atom scale) into a binary prefix tree. At each internal node $u$, selecting one representative from each boundary component at edge depth $\le 6$ (at most $M=128$ rows) yields $15$ nested projections (parent, $2$ children, $4$ grandchildren, $8$ great-grandchildren with weights $1,1,1,3/5$). Using binary scalar product bounds \cite{KW22}, exhaustive low-rank orbit certificates ($d\le 4$), high-rank simplex caps ($d\ge 5$), active-shape pruning, and a $16{,}384$-state transfer-matrix contraction at $\sigma=193/500$, every prefix tree with uniform local slack $\varepsilon=10^{-6}$ satisfies $\sum_u t_u^\sigma\le C t_{\mathrm{root}}^\sigma$. A uniform empirical pivot lemma proves this slack with exponential tail probability on general Bernoulli atom models, giving $(k-1)\beta_k^\sigma\le C$, hence $\beta_k\le k^{-500/193}$ by supermultiplicativity, and transferring all four upper bounds unconditionally to $\DeltaH(n)$, $\DeltaCyc(\pi)$, and $\DeltaQ(f)$.
+\item \emph{Depth-$6$ prefix-tree contraction, uniform empirical pivot lemma, and typical-object transfers (Sections~\ref{sec:upper-cert}--\ref{sec:typical}).} Given any $k$ distinct subsets whose sums lie in a unit interval, contract their indicator vectors (ordered by decreasing atom scale) into a binary prefix tree. At each internal node $u$, selecting one leaf representative from each active boundary component at edge depth $\le 6$ (at most $M=128$ rows) yields $15$ nested projections (parent, $2$ children, $4$ grandchildren, $8$ great-grandchildren with deficit weights $5,5,5,3$). Binary scalar product bounds \cite{KW22}, exhaustive low-rank orbit certificates ($d\le 4$), high-rank simplex caps ($d\ge 5$), active-shape pruning, and a $16{,}384$-state transfer-matrix contraction at $\sigma=193/500$ prove $\sum_u t_u^\sigma\le C_{\mathrm{tree}} t_{\mathrm{root}}^\sigma$ under uniform local slack $\varepsilon=10^{-6}$. A uniform empirical pivot lemma establishes this slack with exponential tail probability on general Bernoulli atom models, proving $(k-1)\beta_k^\sigma\le C_{\mathrm{tree}}$, boosting via supermultiplicativity to $\beta_k\le k^{-500/193}$, and transferring all four upper bounds unconditionally to $\DeltaH(n)$, $\DeltaCyc(\pi)$, and $\DeltaQ(f)$.
 \end{enumerate}
 
 \subsection*{Structure of the paper}
 
-Section~\ref{sec:model} defines the random model, establishes the upper bound on $\eta$, and proves existence of $\zeta$. Section~\ref{sec:complete-bin} proves Theorem~\ref{thm:clipped-repair}. Section~\ref{sec:lower} proves subflag elimination and Theorem~\ref{thm:lower-constructions}. Section~\ref{sec:upper-cert} constructs the depth-$6$ prefix-tree entropy certificates and transfer contraction. Section~\ref{sec:pivot} proves the uniform empirical pivot lemma and completes Theorem~\ref{thm:main}. Section~\ref{sec:typical} establishes the self-contained transfers to integers, permutations, and finite-field polynomials (Theorem~\ref{thm:typical-objects} and Corollary~\ref{cor:hooley-lower}). Appendix~\ref{app:lean} maps every statement to its Lean~4 declaration.
+Section~\ref{sec:model} defines the random model, proves the window equivalence and the sharp bound on $\eta$, and proves existence of $\zeta$. Section~\ref{sec:complete-bin} proves Theorem~\ref{thm:clipped-repair} in full detail, including the complete-bin moment bound, strict-entropy gap, moment summation, and lattice amplification. Section~\ref{sec:lower} proves general subflag elimination and Theorem~\ref{thm:lower-constructions}, giving the explicit $11$-row four-state certificate table and the $(28,23)$ forest recurrence equations and gate table. Section~\ref{sec:upper-cert} proves the depth-$6$ prefix-tree entropy framework and the $\sigma=193/500$ transfer contraction. Section~\ref{sec:pivot} proves the uniform empirical pivot lemma step by step and completes Theorem~\ref{thm:main}. Section~\ref{sec:typical} carries out the self-contained analytic and combinatorial transfers to integers, permutations, and finite-field polynomials (Theorem~\ref{thm:typical-objects} and Corollary~\ref{cor:hooley-lower}). Appendix~\ref{app:lean} aligns every numbered statement with its Lean~4 declarations.
 
 \section{The random model, the FGK constant, and existence of \texorpdfstring{$\zeta$}{zeta}}\label{sec:model}
 
-\subsection{Probability space and equal-sum thresholds}
+\subsection{Probability space, windows, and equal-sum thresholds}
 
-Let $\Omega=\{0,1\}^{\NN}$ be equipped with the product $\sigma$-algebra and the product probability measure $\PP_{\FGK}$ under which the coordinate indicators $\omega(a)$ ($a\in\NN$) are independent with $\PP_{\FGK}(\omega(a)=1)=1/a$ for $a\ge 2$ and $0$ for $a\in\{0,1\}$. Write $\AAset(\omega):=\{a\in\NN:\omega(a)=1\}$.
+Let $\Omega=\{0,1\}^{\NN}$ be equipped with the product $\sigma$-algebra and the infinite product probability measure $\PP_{\FGK}$ under which the coordinate bits $\omega(a)$ ($a\in\NN$) are independent with
+\[
+  \PP_{\FGK}(\omega(a)=1) = \begin{cases} 1/a & \text{if } a\ge 1,\\ 0 & \text{if } a=0. \end{cases}
+\]
+In particular, every positive integer $a\ge 1$ is included in the random set $\AAset(\omega):=\{a\in\NN:\omega(a)=1\}$ independently with probability $1/a$, matching \cite[p.~1028]{FGK23} verbatim.
 
 \begin{defn}\label{defn:beta}
-For $A\subseteq\NN$ and $k\ge 2$, we say that $A$ \emph{has $k$ equal sums} if there exist $k$ pairwise distinct finite subsets $B_1,\dots,B_k\subseteq A$ such that $\sum_{a\in B_1}a=\cdots=\sum_{a\in B_k}a$. For a real scale $D>1$ and $c\in(0,1)$, set $W_{c,D}:=\ZZ\cap[D^c,D]$ and
+For $A\subseteq\NN$ and $k\ge 2$, we say that $A$ \emph{has $k$ equal sums} if there exist $s\in\NN$ and $k$ pairwise distinct finite subsets $B_1,\dots,B_k\subseteq A$ such that $\sum_{a\in B_j}a=s$ for all $1\le j\le k$. For $D>1$ and $c\in(0,1)$, define the closed and half-open integer windows
 \[
-  E_{k,W_{c,D}} := \bigl\{\omega\in\Omega : \AAset(\omega)\cap W_{c,D}\text{ has }k\text{ equal sums}\bigr\}.
+  W_{c,D} := \bigl\{a\in\NN^+ : D^c \le a \le D\bigr\},\qquad
+  W'_{c,D} := \bigl\{a\in\NN^+ : D^c < a \le D\bigr\},
+\]
+and the corresponding cylinder events
+\[
+  E_{k,W} := \bigl\{\omega\in\Omega : \AAset(\omega)\cap W\text{ has }k\text{ equal sums}\bigr\}.
 \]
 We call $c\in(0,1)$ \emph{$k$-achievable} if $\lim_{D\to\infty}\PP_{\FGK}(E_{k,W_{c,D}})=1$. Define
 \[
   \beta_k := \sup\bigl(\{0\}\cup\{c\in(0,1) : c\text{ is }k\text{-achievable}\}\bigr) \in [0,1],
 \]
-and write $\zetaRatio(k):=\frac{\log k}{\log(1/\beta_k)}$ whenever $k\ge 2$ and $0<\beta_k<1$.
+and set $\zetaRatio(k):=\frac{\log k}{\log(1/\beta_k)}$, $\zeta_-:=\liminf_{k\to\infty}\zetaRatio(k)$, and $\zeta_+:=\limsup_{k\to\infty}\zetaRatio(k)$.
 \end{defn}
+
+\begin{lem}[Equivalence of closed and half-open windows]\label{lem:window-equiv}
+For every integer $k\ge 1$, every $D\ge 1$, and every $c>0$,
+\[
+  0 \le \PP_{\FGK}(E_{k,W_{c,D}}) - \PP_{\FGK}(E_{k,W'_{c,D}}) \le D^{-c}.
+\]
+Consequently, $\lim_{D\to\infty}\PP_{\FGK}(E_{k,W_{c,D}})=1$ if and only if $\lim_{D\to\infty}\PP_{\FGK}(E_{k,W'_{c,D}})=1$.
+\end{lem}
+
+\begin{proof}
+Since $W'_{c,D}\subseteq W_{c,D}$, monotonicity of $E_{k,W}$ in $W$ gives the lower bound $0$. If $D^c$ is not an integer, then $W_{c,D}=W'_{c,D}$ and the difference is $0\le D^{-c}$. If $D^c=m\in\NN^+$, then $W_{c,D}=W'_{c,D}\cup\{m\}$, so $E_{k,W_{c,D}}\subseteq E_{k,W'_{c,D}}\cup\{\omega : \omega(m)=1\}$. By subadditivity of $\PP_{\FGK}$,
+\[
+  \PP_{\FGK}(E_{k,W_{c,D}}) - \PP_{\FGK}(E_{k,W'_{c,D}}) \le \PP_{\FGK}(\omega(m)=1) = \frac{1}{m} = D^{-c}.
+\]
+Since $D^{-c}\to 0$ as $D\to\infty$ for $c>0$, the two limits coincide.
+\end{proof}
 
 \subsection{The Ford--Green--Koukoulopoulos constant \texorpdfstring{$\eta$}{eta}}
 
 \begin{defn}\label{defn:fgk-const}
-For $t\in[0,1/3]$, define the sequence $a_j(t)$ ($j\ge 1$) recursively by
+For $t\in[0,1/3]$, define the sequence $(a_j(t))_{j\ge 1}$ recursively by
 \[
   a_1(t) = 2,\qquad a_2(t) = 2 + 2^t,\qquad
   a_{j+3}(t) = a_{j+2}(t)^2 + a_{j+2}(t)^t - a_{j+1}(t)^{2t}\quad (j\ge 0).
@@ -282,10 +311,11 @@ Set $L_j(t):=2^{-j}\log a_{j+2}(t)$ for $j\ge 0$, $L(t):=\inf_{j\ge 0} L_j(t)$, 
 \end{defn}
 
 \begin{prop}\label{prop:fgk-eta}
-On $[0,1/3]$:
+On $[0,1/3]$, the following hold:
 \begin{enumerate}
-\item For each $t\in[0,1/3]$, $L_j(t)$ decreases monotonically to $L(t)$ as $j\to\infty$.
-\item The function $W$ is continuous and strictly increasing on $[0,1/3]$, with $W(0)<0$ and $W(9/32)>0$. Hence $W$ has a unique zero $\rho\in[0,1/3]$, and $0<\rho<9/32$.
+\item For every $t\in[0,1/3]$ and $j\ge 0$, $a_{j+2}(t)\le a_{j+1}(t)^2$ and $a_{j+3}(t)\le a_{j+2}(t)^2$. Hence $L_{j+1}(t)\le L_j(t)$, so $L_j(t)\downarrow L(t)$ as $j\to\infty$.
+\item $W(0)=1-\log 3 < 0$, and $W(9/32) \ge \frac{64}{55} - \frac{1}{2}\log a_3(9/32) > 5\times 10^{-6} > 0$.
+\item $W$ is continuous and strictly increasing on $[0,1/3]$, hence admits a unique zero $\rho\in[0,1/3]$, and $0<\rho<9/32$.
 \item Defining $\eta:=\frac{\log 2}{\log(2/\rho)}$, one has
 \[
   \eta < \frac{\log 2}{\log(64/9)} < \frac{3534}{10000}.
@@ -294,7 +324,20 @@ On $[0,1/3]$:
 \end{prop}
 
 \begin{proof}
-Since $a_{j+3}(t)\le a_{j+2}(t)^2 + a_{j+2}(t)^t - a_{j+1}(t)^{2t}$ and $a_{j+2}(t)\ge a_{j+1}(t)^2$, we have $a_{j+3}(t)\le a_{j+2}(t)^2$, so $L_{j+1}(t)\le L_j(t)$ for all $j\ge 0$. Differentiating termwise shows that $u_j(t):=\frac{d}{dt}L_j(t)$ converges uniformly to $L'(t)$ with $L'(t)$ bounded strictly below $\frac{d}{dt}(1-t/2)^{-1}=\frac{1}{2}(1-t/2)^{-2}$ on $[0,1/3]$, making $W$ strictly increasing and continuous. Evaluating $a_2(0)=3$ gives $L(0)\ge \log 3 - \text{tail} > 1$, so $W(0)<0$, while an explicit finite iterate at $t=9/32$ gives $L_j(9/32)<(1-9/64)^{-1}=64/55$, whence $W(9/32)>0$. Thus $0<\rho<9/32$, so $2/\rho>64/9$ and $\eta=\frac{\log 2}{\log(2/\rho)}<\frac{\log 2}{\log(64/9)}<\frac{3534}{10000}$.
+\emph{Part~(1).} For $j=0$ we have $a_2(t)=2+2^t\le 4=a_1(t)^2$ (since $t\le 1/3<1$). Inductively, if $a_{j+2}(t)\le a_{j+1}(t)^2$, then $a_{j+2}(t)^t \le a_{j+1}(t)^{2t}$ because $t\ge 0$, whence $a_{j+3}(t)=a_{j+2}(t)^2+a_{j+2}(t)^t-a_{j+1}(t)^{2t}\le a_{j+2}(t)^2$. Moreover, $a_{j+2}(t)\ge 3>1$ by induction. Taking logarithms of $a_{j+3}(t)\le a_{j+2}(t)^2$ and dividing by $2^{j+1}$ gives $L_{j+1}(t)\le L_j(t)$, so $L_j(t)$ decreases monotonically to $L(t)=\inf_{j\ge 0} L_j(t)$.
+
+\emph{Part~(2).} At $t=0$, we have $a_1(0)=2$, $a_2(0)=2+1=3$, and for every $j\ge 0$, $a_{j+3}(0)=a_{j+2}(0)^2 + 1 - 1 = a_{j+2}(0)^2$. By induction $a_{j+2}(0)=3^{2^j}$ for all $j\ge 0$, so $L_j(0)=\log 3$ for every $j\ge 0$. Thus $L(0)=\log 3 > 1$ (since $e<3$), whence $W(0)=1-\log 3 < 0$. At $t=9/32$, monotonicity from~(1) gives $L(9/32)\le L_1(9/32) = \frac{1}{2}\log a_3(9/32)$, where $a_2(9/32)=2+2^{9/32}$ and $a_3(9/32)=a_2(9/32)^2+a_2(9/32)^{9/32}-2^{9/16}$. Using explicit rational upper/lower enclosures for fractional powers and the $\operatorname{artanh}$ logarithm series, the Lean kernel verifies (\path{fgkW_nine_thirty_seconds_gt} in \path{FGKConstant.lean}) that
+\[
+  W(9/32) \ge \frac{1}{1-9/64} - \frac{1}{2}\log a_3(9/32) > \frac{5}{10^6} > 0.
+\]
+
+\emph{Part~(3).} Differentiating the recursion termwise yields
+\[
+  a'_{j+3} = \bigl(2 a_{j+2} + t a_{j+2}^{t-1}\bigr) a'_{j+2} + a_{j+2}^t\log a_{j+2} - 2 a_{j+1}^{2t}\log a_{j+1} - 2 t a_{j+1}^{2t-1} a'_{j+1}.
+\]
+Setting $u_j(t):=L'_j(t) = 2^{-j} a'_{j+2}(t)/a_{j+2}(t)$, explicit inductive upper and lower envelopes (\path{fgkULower} and \path{fgkUUpper} in \path{FGKConstant.lean}) prove that on $[0,1/3]$ the sequence $u_j(t)$ converges uniformly and satisfies $u_j(t) \le \frac{1}{2}(1-t/2)^{-2} - c_0$ for an explicit margin $c_0>0$. Integrating from $s$ to $t$ ($0\le s\le t\le 1/3$) and letting $j\to\infty$ yields $W(t)-W(s) \ge c_0(t-s)$ (\path{fgkW_strongly_increasing}) as well as continuity of $W$ on $[0,1/3]$ (\path{fgkW_continuousOn}). By the intermediate value theorem and strict monotonicity, $W$ has a unique zero $\rho\in[0,1/3]$, and $W(0)<0<W(9/32)$ forces $0<\rho<9/32$.
+
+\emph{Part~(4).} Since $0<\rho<9/32$, we have $2/\rho > 64/9 > 1$, so $\eta=\frac{\log 2}{\log(2/\rho)} < \frac{\log 2}{\log(64/9)}$. Rational $\operatorname{artanh}$ bounds for $\log 2$ and $\log(64/9)$ (\path{fgkEta_lt}) verify $\frac{\log 2}{\log(64/9)} < \frac{3534}{10000}$.
 \end{proof}
 
 \subsection{Monotonicity, supermultiplicativity, and existence of \texorpdfstring{$\zeta$}{zeta}}
@@ -308,273 +351,520 @@ For all integers $k,l\ge 1$:
 \end{prop}
 
 \begin{proof}
-Part~(1) is immediate because any $l$ distinct subsets with equal sums contain $k$ distinct subsets with equal sums. For part~(2), if $\beta_k=0$ or $\beta_l=0$ the claim is trivial. Otherwise let $0<a<\beta_k$ and $0<b<\beta_l$. For any $D>1$, consider the disjoint integer windows $W_1:=W_{a,D}\setminus\{\lfloor D^a\rfloor\}$ and $W_2:=W_{b,D^a}\subseteq[D^{ab},D^a]$. By independence of $\PP_{\FGK}$ on disjoint sets,
+Part~(1) is immediate because any $l$ distinct subsets with equal sums contain $k$ distinct subsets with equal sums, so every $l$-achievable $c$ is $k$-achievable.
+
+For part~(2), if $\beta_k=0$ or $\beta_l=0$ the claim is trivial because $\beta_{kl}\ge 0$. Otherwise fix any $0<a<\beta_k$ and $0<b<\beta_l$. By monotonicity of achievability in $c$, $a$ is $k$-achievable and $b$ is $l$-achievable. For any real $D>1$, consider the disjoint integer windows $W'_1:=W'_{a,D} = \NN^+\cap(D^a,D]$ and $W_2:=W_{b,D^a} = \NN^+\cap[D^{ab},D^a]$. Because $W'_1\cap W_2=\emptyset$, $\PP_{\FGK}$ makes the cylinder events $E_{k,W'_1}$ and $E_{l,W_2}$ independent:
 \[
-  \PP_{\FGK}(E_{k,W_1}\cap E_{l,W_2}) = \PP_{\FGK}(E_{k,W_1})\,\PP_{\FGK}(E_{l,W_2}).
+  \PP_{\FGK}(E_{k,W'_1}\cap E_{l,W_2}) = \PP_{\FGK}(E_{k,W'_1})\,\PP_{\FGK}(E_{l,W_2}).
 \]
-Excluding the single integer $\lfloor D^a\rfloor$ from $W_{a,D}$ changes the probability by at most $1/\lfloor D^a\rfloor\to 0$ as $D\to\infty$, so $\PP_{\FGK}(E_{k,W_1})\to 1$ and $\PP_{\FGK}(E_{l,W_2})\to 1$. Whenever $B_1,\dots,B_k\subseteq \AAset\cap W_1$ have equal sums and $C_1,\dots,C_l\subseteq \AAset\cap W_2$ have equal sums, the $kl$ unions $B_i\cup C_j\subseteq \AAset\cap W_{ab,D}$ are pairwise distinct (since $W_1\cap W_2=\emptyset$) and all share the same sum. Thus $ab$ is $kl$-achievable, so $ab\le\beta_{kl}$. Taking suprema over $a<\beta_k$ and $b<\beta_l$ gives $\beta_k\beta_l\le\beta_{kl}$.
+Whenever $\omega\in E_{k,W'_1}\cap E_{l,W_2}$, there exist $k$ distinct finite subsets $B_1,\dots,B_k\subseteq\AAset(\omega)\cap W'_1$ with common sum $s_1$ and $l$ distinct finite subsets $C_1,\dots,C_l\subseteq\AAset(\omega)\cap W_2$ with common sum $s_2$. Since $W'_1$ and $W_2$ are disjoint, the map $(B_i,C_j)\mapsto B_i\cup C_j$ is injective (recovering $B_i=(B_i\cup C_j)\cap W'_1$ and $C_j=(B_i\cup C_j)\cap W_2$), and every union $B_i\cup C_j\subseteq \AAset(\omega)\cap W_{ab,D}$ has sum $s_1+s_2$. Hence $E_{k,W'_1}\cap E_{l,W_2}\subseteq E_{kl,W_{ab,D}}$. As $D\to\infty$, Lemma~\ref{lem:window-equiv} gives $\PP_{\FGK}(E_{k,W'_1})\to 1$, while $D^a\to\infty$ gives $\PP_{\FGK}(E_{l,W_2})\to 1$. Thus $\PP_{\FGK}(E_{kl,W_{ab,D}})\to 1$, so $ab\le\beta_{kl}$. Taking suprema over $a<\beta_k$ and $b<\beta_l$ yields $\beta_k\beta_l\le\beta_{kl}$.
 \end{proof}
 
 \begin{thm}\label{thm:limit-exists}
-Assume that $0<\beta_k<1$ for every integer $k\ge 2$. Then the limit
+Assume that $0<\beta_k<1$ for every integer $k\ge 2$ and that the sequence $(\zetaRatio(k))_{k\ge 2}$ is bounded above. Then the limit
 \[
   \zeta := \lim_{k\to\infty}\frac{\log k}{\log(1/\beta_k)}
 \]
-exists in $[0,\infty]$, and equals $\sup_{k\ge 2}\frac{\log k}{\log(1/\beta_k)}$. Moreover, if $(k_n)_{n\ge 1}$ is any sequence of integers with $c_0\lambda^n\le k_n$ and $c_1\tau^n\le\beta_{k_n}$ for constants $\lambda>1$, $\tau\in(0,1)$, and $c_0,c_1>0$, then
+exists in $\RR$ and equals $\sup_{k\ge 2}\zetaRatio(k)$. Moreover, if $(k_n)_{n\ge 1}$ is any sequence of integers satisfying $c_0\lambda^n\le k_n$ and $c_1\tau^n\le\beta_{k_n}$ for constants $\lambda>1$, $\tau\in(0,1)$, and $c_0,c_1>0$, then
 \[
-  \frac{\log\lambda}{\log(1/\tau)} \le \zeta.
+  \frac{\log\lambda}{\log(1/\tau)} \le \zeta_- \le \zeta.
 \]
 \end{thm}
 
 \begin{proof}
-For $k\ge 2$, write $f(k):=\frac{\log k}{\log(1/\beta_k)}>0$ and $L:=\sup_{m\ge 2} f(m)$. Fix any $m\ge 2$ and $\varepsilon>0$. For every integer $k\ge m$, pick $j\ge 1$ with $m^j\le k < m^{j+1}$. By Proposition~\ref{prop:supermult}, $\beta_k \ge \beta_{m^{j+1}} \ge \beta_m^{j+1}$, so
+Set $L:=\sup_{m\ge 2}\zetaRatio(m)<\infty$. Fix any integer $m\ge 2$. For every integer $k\ge m$, let $j:=\lfloor\log k / \log m\rfloor\ge 1$, so that $m^j\le k < m^{j+1}$. By Proposition~\ref{prop:supermult}(1)--(2), $\beta_k\ge\beta_{m^{j+1}}\ge\beta_m^{j+1}$, and taking $\log(1/\cdot)$ yields
 \[
-  \log(1/\beta_k) \le (j+1)\log(1/\beta_m) \le \left(\frac{\log k}{\log m}+1\right)\log(1/\beta_m).
+  0 < \log(1/\beta_k) \le (j+1)\log(1/\beta_m) \le \left(\frac{\log k}{\log m}+1\right)\log(1/\beta_m).
 \]
 Dividing $\log k$ by both sides gives
 \[
-  f(k) \ge \frac{f(m)}{1 + \frac{\log m}{\log k}} \xrightarrow[k\to\infty]{} f(m).
+  \zetaRatio(k) = \frac{\log k}{\log(1/\beta_k)} \ge \frac{\zetaRatio(m)}{1 + \frac{\log m}{\log k}}.
 \]
-Hence $\liminf_{k\to\infty} f(k) \ge f(m)$ for every $m\ge 2$, so $\liminf_{k\to\infty} f(k)\ge L\ge\limsup_{k\to\infty} f(k)$. Thus $\lim_{k\to\infty} f(k)=L$ exists. For the sequence criterion, given any large $k$, choose $n$ with $k_{n-1}<k\le k_n$ (or directly apply $f(k_n)\le L$): since $k_n\ge c_0\lambda^n$ and $\beta_{k_n}\ge c_1\tau^n$, we have
+Letting $k\to\infty$, the right-hand side converges to $\zetaRatio(m)$, so $\liminf_{k\to\infty}\zetaRatio(k)\ge\zetaRatio(m)$ for every $m\ge 2$. Taking the supremum over $m\ge 2$ yields $L\le\zeta_-\le\zeta_+\le L$, proving $\lim_{k\to\infty}\zetaRatio(k)=L$.
+
+For the sequence criterion, since $k_n\ge c_0\lambda^n\to\infty$, we have $k_n\ge 2$ for all sufficiently large $n$. For such $n$, $\log k_n\ge n\log\lambda+\log c_0$ and $0<\log(1/\beta_{k_n})\le n\log(1/\tau)+\log(1/c_1)$, so
 \[
-  L \ge \liminf_{n\to\infty} f(k_n) \ge \liminf_{n\to\infty}\frac{n\log\lambda+\log c_0}{n\log(1/\tau)+\log(1/c_1)} = \frac{\log\lambda}{\log(1/\tau)}.\qedhere
+  \zetaRatio(k_n) \ge \frac{n\log\lambda+\log c_0}{n\log(1/\tau)+\log(1/c_1)} \xrightarrow[n\to\infty]{} \frac{\log\lambda}{\log(1/\tau)}.
 \]
+Since $\zeta = \lim_{k\to\infty}\zetaRatio(k) = \lim_{n\to\infty}\zetaRatio(k_n)$, it follows that $\frac{\log\lambda}{\log(1/\tau)}\le\zeta$. (Without assuming the limit exists, monotonic interpolation between $k_{n-1}$ and $k_n$ similarly gives $\frac{\log\lambda}{\log(1/\tau)}\le\zeta_-$, proved as \path{le_zetaLower_of_seq} in \path{LimitExistence.lean}.)
 \end{proof}
 
 \section{The clipped-bin counterexample and complete-bin moment repair}\label{sec:complete-bin}
 
 \subsection{Counterexample to \texorpdfstring{\cite[(5.24)]{FGK23}}{FGK (5.24)} on clipped bins}
 
-In \cite[Section~5]{FGK23}, the random set inside stage $j$ is partitioned into logarithmic bins $(D e^{-q-1}, D e^{-q}]$, and the inequality \cite[(5.24), p.~1075]{FGK23} asserts an upper bound of $O(e^{q_b}/Y_b)$ on the conditional probability of a linear collision given the bin totals. When a bin is clipped on the left by the stage boundary $D^\alpha$, however, its intersection with the stage can contain only four consecutive integers, causing the conditional collision probability to stay equal to $1/2$.
+In \cite[Section~5]{FGK23}, stage $j$ draws elements from $(D^{c_{j+1}+\kappa}, D^{c_j}/e]$ and partitions them into logarithmic bins $(D e^{-q-1}, D e^{-q}]$. For two Boolean label words $\theta,\theta'$ ordered by decreasing elements $a_1>\cdots>a_N$ with pivot ranks $\tau_1,\dots,\tau_s$, the linear collision equation \cite[(5.20)]{FGK23} asks for $\sum_t a_t(\theta'(t)-\theta(t))\in\langle\mathbf 1\rangle$, and \cite[(5.24), p.~1075]{FGK23} asserts an upper bound of $O(e^{\ell_b}/Y_b)$ on the conditional collision probability given the stage totals and pivot-bin counts $\ell_b$. When a logarithmic bin is clipped on the left by $D^\alpha$ ($\alpha=c_{r+1}+\kappa$), however, only four consecutive integers may survive inside the bin, invalidating \cite[(5.24)]{FGK23}.
 
 \begin{proof}[Proof of Theorem~\ref{thm:clipped-repair}\textup{(1)}]
-Fix $\alpha\in(0,1)$ and $q\in\NN$, and set $D_0:=e^{q/(1-\alpha)}$ and $f(D):=D e^{-q}-D^\alpha$ for $D\ge D_0$. Then $f(D_0)=0$ and $f(D)=D(e^{-q}-D^{-(1-\alpha)})\to+\infty$ as $D\to\infty$. Since $f$ is continuous on $[D_0,\infty)$, the intermediate value theorem yields $D>D_0$ with $f(D)=4$.
+Fix $\alpha\in(0,1)$ and $q\in\NN$, and set $D_0:=e^{q/(1-\alpha)}$ and $f(D):=D e^{-q}-D^\alpha$ for $D\ge D_0$. Since $D_0^{1-\alpha}=e^q$, we have $f(D_0)=0$. For $D\ge D_0$, rewrite $f(D)=D(e^{-q}-D^{-(1-\alpha)})$; as $D\to\infty$, $D^{-(1-\alpha)}\to 0$, so $f(D)\to+\infty$. By continuity of $f$ on $[D_0,\infty)$ and the intermediate value theorem, there exists $D>D_0$ with $f(D)=4$.
 
-Write $X:=D^\alpha\ge 1$ and $Y:=D e^{-q}=X+4$. The integers in $(X,X+4]$ are precisely the four consecutive integers $B=\{u,u+1,u+2,u+3\}$ where $u=\lfloor X\rfloor+1$. Suppose $u\ge 2$. For any $m\in B$, the event $\{\AAset\cap B = B\setminus\{m\}\}$ has probability
+Set $X:=D^\alpha\ge 1$ and $Y:=D e^{-q}=X+4$. Letting $u:=\lfloor X\rfloor+1$, we have $u-1\le X < u$, so $u+3\le X+4 < u+4$, and therefore $(X,X+4]\cap\ZZ = \{u,u+1,u+2,u+3\}=:B$. Suppose $u\ge 2$. Each subset $B\setminus\{m\}$ ($m\in B$) of cardinality $3$ occurs with exact probability
 \[
-  \PP_{\FGK}(\AAset\cap B = B\setminus\{m\})
+  \PP_{\FGK}\bigl(\AAset\cap B = B\setminus\{m\}\bigr)
   = \left(1-\frac{1}{m}\right)\prod_{a\in B\setminus\{m\}}\frac{1}{a}
   = (m-1)\prod_{a\in B}\frac{1}{a}.
 \]
-Therefore,
+Summing over the four choices of $m\in B$ gives
 \[
-  \PP_{\FGK}(E_3) = \bigl((u-1)+u+(u+1)+(u+2)\bigr)\prod_{a\in B}\frac{1}{a} = (4u+2)\prod_{a\in B}\frac{1}{a},
+  \PP_{\FGK}(E_3) = \bigl((u-1)+u+(u+1)+(u+2)\bigr)\prod_{a\in B}\frac{1}{a} = (4u+2)\prod_{a\in B}\frac{1}{a}.
 \]
-while the two three-term arithmetic progressions correspond to omitting $u$ or $u+3$:
+Take a nonconstant last-stage Boolean label $\omega$ and label differences $0-\omega$, $\omega-(1-\omega)$, $0-\omega$ in descending order, so modulo $\langle\mathbf 1\rangle$ the differences are $-\omega, 2\omega, -\omega$ and \cite[(5.20)]{FGK23} becomes the arithmetic-progression equation $a_1-2a_2+a_3=0$. Among the four $3$-element subsets of $B$, exactly the two endpoint omissions ($m=u$ and $m=u+3$) form an arithmetic progression, giving
 \[
   \PP_{\FGK}(E_{\mathrm{coll}}\cap E_3) = \bigl((u-1)+(u+2)\bigr)\prod_{a\in B}\frac{1}{a} = (2u+1)\prod_{a\in B}\frac{1}{a}.
 \]
-Dividing gives $\PP_{\FGK}(E_{\mathrm{coll}}\mid E_3) = \frac{2u+1}{4u+2} = \frac{1}{2}$, independent of $u$ and $q$.
+Dividing gives $\PP_{\FGK}(E_{\mathrm{coll}}\mid E_3) = \frac{2u+1}{4u+2} = \frac{1}{2}$ for every $u\ge 2$, while for large $q$ the size hypothesis $3\le\sqrt{Y}/100$ of \cite[(5.24)]{FGK23} holds and its right-hand side $O(e^3/Y)\to 0$. (A concrete strict flag system exhibiting this failure already occurs at $k=2$, $V_1=\QQ^2$, uniform law on $\{0,1\}^2$, and $(c_1,c_2)=(1,1/100)$, where the sole proper subflag has quotient entropy $\frac{3}{2}\log 2 > \frac{100}{99}$.)
 \end{proof}
 
-\subsection{Flag systems and the complete-bin strict-entropy theorem}
+\subsection{Flag systems and the complete-bin conditional moment bound}
 
 \begin{defn}\label{defn:flag-system}
 Let $k,r\ge 1$. A \emph{flag system} $S=(V_0,\dots,V_r; c_1,\dots,c_{r+1}; \mu_1,\dots,\mu_r)$ consists of:
 \begin{itemize}
-\item nested rational subspaces $\langle\mathbf 1\rangle = V_0 \subsetneq V_1 \subsetneq \cdots \subsetneq V_r \subseteq \QQ^k$, where $V_r$ separates all $k$ coordinates;
-\item real thresholds $1\ge c_1 \ge c_2 \ge \cdots \ge c_{r+1} \ge 0$ with widths $w_j:=c_j-c_{j+1}$;
+\item nested rational subspaces $\langle\mathbf 1\rangle = V_0 \subsetneq V_1 \subsetneq \cdots \subsetneq V_r \subseteq \QQ^k$, where $V_r$ separates all $k$ coordinates (for all $i\neq j$, there exists $v\in V_r$ with $v_i\neq v_j$);
+\item real thresholds $1\ge c_1 \ge c_2 \ge \cdots \ge c_{r+1} \ge 0$ with stage widths $w_j:=c_j-c_{j+1}$;
 \item probability distributions $\mu_j$ supported on $V_j\cap\{0,1\}^k$ for $1\le j\le r$.
 \end{itemize}
-For any subflag $U=(W_0,\dots,W_r)$ with $W_0=V_0$, $W_0\subseteq W_1\subseteq\cdots\subseteq W_r$, and $W_j\subseteq V_j$, let $H_{\mu_j}(W_j)$ denote the Shannon entropy (in nats) of the quotient law of $\mu_j$ modulo $W_j$, and define the \emph{flag energy}
+A \emph{subflag} $U=(W_0,\dots,W_r)$ of $S$ is a nested chain $V_0=W_0\subseteq W_1\subseteq\cdots\subseteq W_r$ with $W_j\subseteq V_j$ for all $j$; it is \emph{proper} if $W_j\subsetneq V_j$ for at least one $j\in\{1,\dots,r\}$. Let $H_{\mu_j}(W_j)$ denote the Shannon entropy (in nats) of the quotient distribution of $\mu_j$ on $\QQ^k/W_j$, and define the \emph{flag energy}
 \[
   \mathcal{E}(S,U) := \sum_{j=1}^r w_j H_{\mu_j}(W_j) + \sum_{j=1}^r c_j\dim(W_j/W_{j-1}).
 \]
-At the trivial subflag $W_j=V_0$, this equals the top energy $\mathcal{E}_{\mathrm{top}}(S):=\sum_{j=1}^r w_j H(\mu_j)$. The system $S$ satisfies the \emph{strict entropy condition} if $c_j>c_{j+1}$ for all $j$ and, for every proper subflag $U$ (i.e.\ $W_r\neq V_0$),
+At the \emph{top flag} $V=(V_0,\dots,V_r)$, we have $H_{\mu_j}(V_j)=0$ for all $j$, so the \emph{top energy} is
+\[
+  \mathcal{E}_{\mathrm{top}}(S) := \mathcal{E}(S,V) = \sum_{j=1}^r c_j\dim(V_j/V_{j-1}).
+\]
+The system $S$ satisfies the \emph{strict entropy condition} if $c_j>c_{j+1}$ for all $1\le j\le r$ and $\mathcal{E}(S,U) > \mathcal{E}_{\mathrm{top}}(S)$ for every proper subflag $U$ of $S$, i.e.
 \begin{equation}\label{eq:strict-entropy}
   \sum_{j=1}^r (c_j-c_{j+1}) H_{\mu_j}(W_j)
   > \sum_{j=1}^r c_j\bigl(\dim(V_j/V_{j-1}) - \dim(W_j/W_{j-1})\bigr).
 \end{equation}
-We say $S$ admits an \emph{integral adapted basis} of dimension $d=\dim(V_r/V_0)$ if there exist integer vectors $v_1,\dots,v_d\in\ZZ^k$ whose prefixes generate $V_j/V_0$ for each $j$ (so that the lattice of integer linear combinations of $\{v_1,\dots,v_d\}$ matches the flag filtration).
+We say that $S$ admits an \emph{integral adapted basis} of dimension $d=\dim(V_r/V_0)$ if there exist integer vectors $v_1,\dots,v_d\in\ZZ^k$ whose images modulo $V_0$ form a basis of $V_r/V_0$ adapted to the filtration $V_0\subsetneq\cdots\subsetneq V_r$ (so that every Boolean point in $V_j$ is an integer linear combination of $\mathbf 1$ and the basis vectors up to stage $j$).
 \end{defn}
 
-To repair \cite[(5.24)]{FGK23}, we discard the at most two partially covered logarithmic bins at the endpoints of each stage $(D^{c_{j+1}+h}, D^{c_j}]$ (for a small margin $h>0$), retaining only \emph{complete bins} $J_b=(D_b/e, D_b]\subseteq (D^{c_{j+1}+h}, D^{c_j}]$ with integer count $N_b:=|J_b\cap\ZZ|\gg D^{c_{r+1}+h}$.
+To repair \cite[(5.24)]{FGK23}, fix a small stage margin $h\in(0,\min_j w_j)$ and retain in each stage $j$ \emph{only complete logarithmic bins}
+\[
+  J_b := \bigl(D e^{-b-1},\, D e^{-b}\bigr] \subseteq \bigl(D^{c_{j+1}+h},\, D^{c_j}\bigr]\qquad (b\in\NN).
+\]
+At most two boundary bins are discarded per stage. Denote the set of all retained complete bins across all stages by $\BB=\BB(S,h,D)$, put $Y_b:=D e^{-b}$, $N_b:=|J_b\cap\ZZ|$, and $H_b:=|\AAset\cap J_b|$. Since $Y_b\ge D^{c_{r+1}+h}$, for large $D$ every retained bin satisfies $N_b\ge (1-e^{-1})Y_b - 1 \ge \frac{1}{2}Y_b$. Let $G:=\{\omega\in\Omega : H_b(\omega)\le N_b/2\text{ for all }b\in\BB\}$. Since $\EE[H_b]=\sum_{a\in J_b\cap\ZZ}1/a\le 2$, Markov's inequality on each bin and a union bound over the $|\BB|=O(\log D)$ bins show $\PP_{\FGK}(G^c)\to 0$ as $D\to\infty$.
 
 \begin{prop}[Complete-bin conditional moment bound]\label{prop:complete-bin-moment}
-Let $h>0$ and let $\BB(S,h,D)$ be the collection of complete logarithmic bins across stages $1,\dots,r$. Define the good-count event
+Fix $h\in(0,\min_j w_j)$ and $D$ sufficiently large so that $N_b\ge Y_b/2\ge 4$ for every $b\in\BB$. Let $(h_b)_{b\in\BB}$ be any tuple of integers with $0\le h_b\le N_b/2$, and let $\PP_{\bm h}$ denote $\PP_{\FGK}$ conditioned on the event $\{H_b=h_b\text{ for all }b\in\BB\}$. Fix any pair of Boolean label words $\theta,\theta'$ on the $\sum_b h_b$ sorted retained elements whose difference vectors $\theta'(t)-\theta(t)$ have $s$ linearly independent greedy pivot columns modulo $\langle\mathbf 1\rangle$, with $q_b$ of those pivot ranks falling in bin $b$. Then
 \[
-  G := \bigl\{\omega\in\Omega : |\AAset(\omega)\cap J_b| \le N_b/2\text{ for every }b\in\BB(S,h,D)\bigr\}.
+  \PP_{\bm h}\biggl(\sum_{t} a_t\bigl(\theta'(t)-\theta(t)\bigr)\in\langle\mathbf 1\rangle\biggr)
+  \le \prod_{b : q_b > 0}\left(\frac{C_0 h_b}{Y_b}\right)^{q_b}
 \]
-For any fixed configuration of bin counts $(h_b)_{b\in\BB}$ satisfying $h_b\le N_b/2$, conditional on $\{|\AAset\cap J_b|=h_b\ \forall b\}$, and for any pair of Boolean label words $\theta,\theta'$ with $q_b$ linearly independent pivot columns modulo $\langle\mathbf 1\rangle$ lying in bin $b$, the conditional probability that $\sum_{a} a(\theta'(a)-\theta(a))\in\langle\mathbf 1\rangle$ is bounded by
-\[
-  \prod_{b : q_b > 0} \left(\frac{C_0 h_b}{Y_b}\right)^{q_b}
-\]
-for an absolute constant $C_0>0$, where $Y_b=D_b$.
+for an absolute constant $C_0>0$.
 \end{prop}
 
-\begin{proof}[Sketch of proof]
-In each complete bin $J_b$ with count $h_b$, the conditional distribution assigns each $h_b$-subset $A_b\subseteq J_b\cap\ZZ$ probability $w(A_b)/Z_{h_b}$, where $w(A_b)=\prod_{a\in A_b}(a-1)^{-1}$ and $Z_m=\sum_{|A|=m}w(A)$. Removing the $q_b$ pivot positions leaves at most one solution to the linear system modulo $\langle\mathbf 1\rangle$, because the pivot columns are linearly independent modulo $\langle\mathbf 1\rangle$ and the sorted non-pivot values determine the remaining ranks. Each removed element in $J_b$ satisfies $(a-1)^{-1}\le e_1/Y_b$, while the elementary symmetric ratio satisfies $Z_{h_b-q_b}/Z_{h_b} \le (C h_b/N_b)^{q_b}\cdot (Y_b)^{q_b}$ whenever $h_b\le N_b/2$ (because every $(h_b-1)$-subset has at least $N_b-h_b+1\ge N_b/2$ extensions in $J_b\cap\ZZ$). Multiplying over independent bins gives the stated bound.
+\begin{proof}
+Because distinct bins $J_b$ are disjoint, the random subsets $A_b:=\AAset\cap J_b$ ($b\in\BB$) remain mutually independent under $\PP_{\bm h}$. Within a single complete bin $J_b$, every $h_b$-element subset $A\subseteq J_b\cap\ZZ$ has conditional probability
+\[
+  \PP_{\bm h}(A_b=A) = \frac{w(A)}{Z_{b,h_b}},\qquad
+  w(A):=\prod_{a\in A}\frac{1}{a-1},\qquad
+  Z_{b,m}:=\sum_{\substack{A\subseteq J_b\cap\ZZ\\ |A|=m}} w(A),
+\]
+since $\PP_{\FGK}(A_b=A) = \bigl(\prod_{a\in J_b\cap\ZZ}(1-1/a)\bigr)\prod_{a\in A}\frac{1/a}{1-1/a} = C_b\, w(A)$.
+
+We first bound the ratio $Z_{b,m-1}/Z_{b,m}$ for any $1\le m\le N_b/2$. Every $(m-1)$-element subset $A'\subseteq J_b\cap\ZZ$ can be extended to an $m$-element subset $A'\cup\{a\}$ in $N_b-(m-1)\ge N_b/2$ ways, each contributing weight $w(A'\cup\{a\})=w(A')(a-1)^{-1} \ge w(A') Y_b^{-1}$ (as $a\le Y_b\implies a-1<Y_b$). Each $m$-element subset $A$ arises from exactly $m$ pairs $(A',a)$, so double counting yields
+\[
+  m\, Z_{b,m} = \sum_{|A'|=m-1}\sum_{a\in (J_b\cap\ZZ)\setminus A'} \frac{w(A')}{a-1}
+  \ge \frac{N_b}{2\, Y_b}\, Z_{b,m-1}.
+\]
+Since $N_b\ge Y_b/2$, this gives $Z_{b,m-1}/Z_{b,m} \le 4 m$. Moreover, every element $a\in J_b\cap\ZZ$ satisfies $a>Y_b/e$, hence $a-1\ge Y_b/(2e)$ (for $Y_b\ge 4e$), so $(a-1)^{-1}\le 2e/Y_b$. Iterating $q_b$ times (using $m\le h_b$ at each step) gives
+\[
+  \frac{Z_{b,h_b-q_b}}{Z_{b,h_b}}\cdot \biggl(\max_{a\in J_b\cap\ZZ}\frac{1}{a-1}\biggr)^{q_b}
+  \le \left(\frac{8e\, h_b}{Y_b}\right)^{q_b}.
+\]
+
+Now consider any realization $(A_b)_{b\in\BB}$ satisfying $\sum_t a_t(\theta'(t)-\theta(t))\in\langle\mathbf 1\rangle$, and let $P_b\subseteq A_b$ ($|P_b|=q_b$) be the subset of pivot elements in bin $b$, with remainder $R_b:=A_b\setminus P_b$ of size $h_b-q_b$. Because the $s=\sum_b q_b$ pivot columns $\theta'(t)-\theta(t)$ are linearly independent modulo $\langle\mathbf 1\rangle$, once the remaining elements $(R_b)_{b\in\BB}$ are fixed, the vector equation $\sum_{t\text{ pivot}} a_t(\theta'(t)-\theta(t)) \equiv -\sum_{t\text{ non-pivot}} a_t(\theta'(t)-\theta(t)) \pmod{\langle\mathbf 1\rangle}$ has \emph{at most one} real solution for the tuple of pivot values $(a_t)_{t\text{ pivot}}$ (and their positions among the sorted elements of each bin $J_b$ are fixed by the given pivot ranks). Thus each remainder tuple $(R_b)_{b\in\BB}$ extends to at most one valid configuration $(A_b)_{b\in\BB}$, whose weight satisfies
+\[
+  \prod_{b\in\BB} w(A_b) = \prod_{b\in\BB} w(R_b) w(P_b)
+  \le \biggl(\prod_{b\in\BB} w(R_b)\biggr)\prod_{b : q_b>0}\biggl(\max_{a\in J_b\cap\ZZ}\frac{1}{a-1}\biggr)^{q_b}.
+\]
+Summing over all remainder tuples $(R_b)_{b\in\BB}$ and dividing by $\prod_b Z_{b,h_b}$ yields
+\[
+  \PP_{\bm h}\biggl(\sum_t a_t(\theta'(t)-\theta(t))\in\langle\mathbf 1\rangle\biggr)
+  \le \prod_{b : q_b>0} \frac{Z_{b,h_b-q_b}}{Z_{b,h_b}}\biggl(\max_{a\in J_b\cap\ZZ}\frac{1}{a-1}\biggr)^{q_b}
+  \le \prod_{b : q_b>0}\left(\frac{C_0 h_b}{Y_b}\right)^{q_b}.\qedhere
+\]
 \end{proof}
 
-\begin{thm}[Strict-entropy gap, moment summation, and lattice amplification]\label{thm:repair-pipeline}
-Suppose $S$ satisfies the strict entropy condition~\eqref{eq:strict-entropy} and admits an integral adapted basis.
+\subsection{Strict-entropy gap, moment summation, and lattice amplification}
+
+We now complete the proof of Theorem~\ref{thm:clipped-repair}(2) in three explicit propositions mirroring \path{StrictEntropyGap.lean}, \path{StrictEntropySummation.lean}, and \path{LatticeAmplification.lean}.
+
+\begin{prop}[Strict-entropy gap and full-support mixing]\label{prop:gap-mixing}
+\leavevmode\par\noindent Let $S=(V_0,\dots,V_r; c_1,\dots,c_{r+1}; \mu_1,\dots,\mu_r)$ be a flag system satisfying~\eqref{eq:strict-entropy}.
 \begin{enumerate}
-\item \textup{(Gap and full-support mixing.)} There exists a strict gap $g>0$ such that $\mathcal{E}(S,U)\ge \mathcal{E}_{\mathrm{top}}(S)+g$ for every proper subflag $U$. Moreover, mixing each stage law $\mu_j$ with a sufficiently small multiple of the uniform distribution on $V_j\cap\{0,1\}^k$ preserves both~\eqref{eq:strict-entropy} and the adapted basis while giving full support on $V_j\cap\{0,1\}^k$.
-\item \textup{(Moment bound and distinct sum classes.)} For sufficiently small $h,\varepsilon>0$, there exist $C_0>0$ and $D_0>1$ such that for all $D\ge D_0$,
+\item There exists a uniform gap $g>0$ such that for every proper subflag $U=(W_0,\dots,W_r)$ of $S$,
 \[
-  \int_G \mathcal{M}_\varepsilon(\omega)\,d\PP_{\FGK}(\omega) \le C_0 D^{-\varepsilon\mathcal{E}_{\mathrm{top}}(S)},
+  \mathcal{E}(S,U) \ge \mathcal{E}_{\mathrm{top}}(S) + g.
 \]
-where $\mathcal{M}_\varepsilon$ is the $\varepsilon$-moment of the sum multiplicity over retained complete-bin words. By H\"older's inequality and Markov's inequality, for every $\delta>0$ there exists $c_{\mathrm{low}}>0$ such that with probability $\ge 1-\delta$, the retained complete-bin sample produces at least $c_{\mathrm{low}} D^{\mathcal{E}_{\mathrm{top}}(S)}$ distinct nondegenerate sum-difference classes modulo $\langle\mathbf 1\rangle$.
-\item \textup{(Lattice-window amplification.)} Reserving a thin top buffer of fresh integers and applying the slab-removal covering lemma across $m$ independent lattice-contraction steps drives the nondegenerate sum-difference vector to $0\pmod{\langle\mathbf 1\rangle}$ with probability tending to $1$ as $D\to\infty$. Consequently, every $c<c_{r+1}$ is $k$-achievable, proving Theorem~\ref{thm:clipped-repair}(2).
+\item Let $u_j$ be the uniform probability distribution on $V_j\cap\{0,1\}^k$. For sufficiently small $t\in(0,1)$, the mixed flag system $S^{(t)}$ with stage laws $\mu_j^{(t)}:=(1-t)\mu_j + t u_j$ (and identical subspaces $V_j$ and thresholds $c_j$) still satisfies~\eqref{eq:strict-entropy} and has strictly positive mass on every point of $V_j\cap\{0,1\}^k$.
 \end{enumerate}
-\end{thm}
+\end{prop}
+
+\begin{proof}
+\emph{Part~(1).} Given any proper subflag $U=(W_0,\dots,W_r)$ of $S$, define for each $0\le j\le r$ the subspace $\widetilde{W}_j := \mathrm{span}_{\QQ}\bigl(\{\mathbf 1\}\cup\{b_1-b_2\in W_j : b_1,b_2\in V_j\cap\{0,1\}^k\}\bigr)$. Then $V_0=\widetilde{W}_0\subseteq\widetilde{W}_1\subseteq\cdots\subseteq\widetilde{W}_r$ with $\widetilde{W}_j\subseteq W_j\subseteq V_j$, so $\widetilde{U}=(\widetilde{W}_0,\dots,\widetilde{W}_r)$ is still a \emph{proper} subflag of $S$ (since $W_j\subsetneq V_j$ implies $\widetilde{W}_j\subsetneq V_j$). For every $j$, two Boolean vectors $b_1,b_2\in V_j\cap\{0,1\}^k$ satisfy $b_1-b_2\in\widetilde{W}_j\iff b_1-b_2\in W_j$, so $\widetilde{W}_j$ induces the exact same coset partition on $V_j\cap\{0,1\}^k$ as $W_j$, giving $H_{\mu_j}(\widetilde{W}_j)=H_{\mu_j}(W_j)$. Moreover, by Abel summation (\path{abel_summation_fin} in \path{FlagDefs.lean}),
+\[
+  \sum_{j=1}^r c_j\dim(W_j/W_{j-1}) = \sum_{j=1}^r w_j\dim(W_j/V_0) + c_{r+1}\dim(W_r/V_0),
+\]
+where $w_j>0$ and $c_{r+1}\ge 0$. Since $\dim(\widetilde{W}_j/V_0)\le\dim(W_j/V_0)$ for every $j$, it follows that $\mathcal{E}(S,\widetilde{U})\le\mathcal{E}(S,U)$. Because every $\widetilde{W}_j$ is spanned by a subset of the finite set $\{\mathbf 1\}\cup\{-1,0,1\}^k$, there are only finitely many distinct proper subflags $\widetilde{U}$ of this form. Taking $g>0$ to be the minimum of $\mathcal{E}(S,\widetilde{U})-\mathcal{E}_{\mathrm{top}}(S)>0$ over this finite set proves~(1) (\path{exists_strict_entropy_gap}).
+
+\emph{Part~(2).} By concavity of Shannon entropy, $H_{\mu_j^{(t)}}(W_j) \ge (1-t)H_{\mu_j}(W_j) + t H_{u_j}(W_j) \ge (1-t)H_{\mu_j}(W_j)$ for every proper subflag $U=(W_0,\dots,W_r)$. Hence
+\[
+  \mathcal{E}(S^{(t)},U) - \mathcal{E}_{\mathrm{top}}(S^{(t)})
+  \ge \mathcal{E}(S,U) - \mathcal{E}_{\mathrm{top}}(S) - t\sum_{j=1}^r w_j H_{\mu_j}(W_j)
+  \ge g - t\sum_{j=1}^r w_j k\log 2.
+\]
+Choosing $t\in(0,1)$ smaller than $g/(1+\sum_j w_j k\log 2)$ preserves~\eqref{eq:strict-entropy} for all proper subflags while giving $\mu_j^{(t)}(b)\ge t/|V_j\cap\{0,1\}^k|>0$ for every $b\in V_j\cap\{0,1\}^k$ (\path{exists_fullSupport_strictEntropy}).
+\end{proof}
+
+\begin{prop}[Complete-bin $\varepsilon$-moment summation and distinct sum classes]\label{prop:moment-sum}
+Let $S$ satisfy~\eqref{eq:strict-entropy} with strict gap $g>0$ and full support on $V_j\cap\{0,1\}^k$ for all $j$. Choose $h,\varepsilon>0$ such that $h<\min_j w_j$, $r h k \le g/4$, $\varepsilon\le 1$, and $r 2^k\varepsilon \le g/4$.
+\begin{enumerate}
+\item There exist $C_0>0$ and $D_0>1$ such that for all $D\ge D_0$, letting $\mathcal{M}_\varepsilon(\omega)$ be the $\varepsilon$-moment of the sum-multiplicity functional on the retained complete-bin sample $\AAset'(\omega):=\bigcup_{b\in\BB}(\AAset(\omega)\cap J_b)$,
+\[
+  \int_G \mathcal{M}_\varepsilon(\omega)\,d\PP_{\FGK}(\omega) \le C_0 D^{-\varepsilon\mathcal{E}_{\mathrm{top}}(S)}.
+\]
+\item Consequently, for every $\delta>0$ there exist $c_{\mathrm{low}}>0$ and $D_1>1$ such that for all $D\ge D_1$, with $\PP_{\FGK}$-probability at least $1-\delta$, the retained complete-bin sample $\AAset'(\omega)$ generates at least $c_{\mathrm{low}} D^{\mathcal{E}_{\mathrm{top}}(S)}$ distinct nondegenerate sum-difference classes modulo $\langle\mathbf 1\rangle$ (meaning classes represented by words $\theta$ whose coordinates are pairwise distinct modulo $\langle\mathbf 1\rangle$).
+\end{enumerate}
+\end{prop}
+
+\begin{proof}
+\emph{Part~(1).} Fix bin counts $\bm h=(h_b)_{b\in\BB}$ with $h_b\le N_b/2$, and condition on $\{H_b=h_b\ \forall b\}$. Let $\mu_{\bm h}$ be the product law of independent stage-$\mu_j$ Boolean labels assigned to the $N=\sum_b h_b$ retained elements. For a given label word $\theta$, write $S(\theta):=\sum_t a_t\theta(t)\pmod{\langle\mathbf 1\rangle}$. By subadditivity of $x\mapsto x^\varepsilon$ ($\varepsilon\in(0,1]$) and Jensen's inequality over the locations $(a_t)$ inside the bins,
+\[
+  \EE_{\bm h}[\mathcal{M}_\varepsilon]
+  = \EE_{\bm h}\biggl[\sum_\theta \mu_{\bm h}(\theta)\Bigl(\sum_{\theta' : S(\theta')=S(\theta)}\mu_{\bm h}(\theta')\Bigr)^\varepsilon\biggr]
+\]
+is bounded by partitioning pairs $(\theta,\theta')$ according to the chain of subspaces $V_0=W_0\subsetneq W_1\subsetneq\cdots\subsetneq W_s\subseteq V_r$ spanned by the greedy pivot differences $\theta'(t)-\theta(t)$ and the nondecreasing tuple of pivot bins $\mathrm{pb}=(b_1,\dots,b_s)$ where each jump occurs. For a fixed compatible pair $(W,\mathrm{pb})$ with $q_b$ pivots in bin $b$, every non-pivot element in bin $b'$ lying in stage $j$ must have $\theta'(t)-\theta(t)\in W_{i(b')}$, where $i(b')=\#\{\ell:b_\ell<b'\}$. Summing $\mu_j(\theta')\mathbf{1}_{\theta'-\theta\in W_i}$ over $\theta'$ gives the coset mass $p_{j,i}(\theta)$, and taking the $\varepsilon$-moment yields $\prod_{b'\in\BB}\bigl(\sum_{C\in \QQ^k/W_{i(b')}} m_{j,i}(C)^{1+\varepsilon}\bigr)^{h_{b'}}$. Applying Proposition~\ref{prop:complete-bin-moment} to the indicator $\{S(\theta')=S(\theta)\}$ and integrating over the bin counts $H_b$ produces an exponent controlled by
+\[
+  \sum_{b\in\BB} \bigl(1 - \sum_C m_{j(b),i(b)}(C)^{1+\varepsilon}\bigr) + \varepsilon\sum_{\ell=1}^s \log Y_{b_\ell}.
+\]
+By the elementary Taylor lower bound $1 - \sum_C p_C^{1+\varepsilon} \ge \varepsilon H(p) - 2^k \varepsilon^2$ (\path{cosetMoment_taylor_lower}), the stage-width loss from discarding at most two clipped bins plus the $h$-margin is at most $r h k \le g/4$, while the Taylor error is at most $r 2^k \varepsilon\le g/4$. Comparing the resulting exponent against the subflag $U$ determined by the jump scales $\log Y_{b_\ell}/\log D$ (distinguishing saturated and unsaturated scales via \path{momentExponent_lower_unsaturated} and \path{momentExponent_lower_saturated} in \path{StrictEntropyGap.lean}), the strict gap $g$ yields an extra decay factor $D^{-\varepsilon g/2}$ on every proper subflag chain, absorbing the polynomial number $(O(\log D))^s$ of bin tuples $\mathrm{pb}$, while the saturated top chain ($W_s=V_r$, full rank at the top of each stage) contributes $D^{-\varepsilon\mathcal{E}_{\mathrm{top}}(S)}$. Summing over all chains yields $\int_G \mathcal{M}_\varepsilon\,d\PP_{\FGK}\le C_0 D^{-\varepsilon\mathcal{E}_{\mathrm{top}}(S)}$ (\path{strict_entropy_moment_bound}).
+
+\emph{Part~(2).} A label word $\theta$ is degenerate if two coordinates $i\neq j\in\{1,\dots,k\}$ agree everywhere on $\AAset'$; since $V_r$ separates all coordinates and $\mu_r$ has full support on $V_r\cap\{0,1\}^k$, the probability that $\theta$ is degenerate decays as a negative power of $D$, so the total degenerate mass has expectation $\to 0$ (\path{degenWordMass_integral_le}). On the complement, write $p_{\mathrm{nd}}(\omega)\ge 1/2$ for the nondegenerate word mass and $N_{\mathrm{nd}}(\omega)$ for the number of distinct nondegenerate sum classes modulo $\langle\mathbf 1\rangle$. By H\"older's inequality with exponents $(1+\varepsilon)/\varepsilon$ and $1+\varepsilon$,
+\[
+  p_{\mathrm{nd}}(\omega) = \sum_{x} \mu_{\mathrm{nd}}(x)
+  \le N_{\mathrm{nd}}(\omega)^{\frac{\varepsilon}{1+\varepsilon}}
+      \biggl(\sum_x \mu_{\mathrm{nd}}(x)^{1+\varepsilon}\biggr)^{\frac{1}{1+\varepsilon}}
+  \le N_{\mathrm{nd}}(\omega)^{\frac{\varepsilon}{1+\varepsilon}}\, \mathcal{M}_\varepsilon(\omega)^{\frac{1}{1+\varepsilon}}.
+\]
+Applying Markov's inequality to $\mathcal{M}_\varepsilon$ on $G$ (with $\PP_{\FGK}(G^c)\to 0$) shows that with probability $\ge 1-\delta$, $\mathcal{M}_\varepsilon(\omega)\le (2 C_0/\delta) D^{-\varepsilon\mathcal{E}_{\mathrm{top}}(S)}$ and $p_{\mathrm{nd}}(\omega)\ge 1/2$, whence $N_{\mathrm{nd}}(\omega)\ge c_{\mathrm{low}} D^{\mathcal{E}_{\mathrm{top}}(S)}$ (\path{many_distinct_nondegenerate_classes}).
+\end{proof}
+
+\begin{prop}[Lattice-window amplification and proof of Theorem~\ref{thm:clipped-repair}\textup{(2)}]\label{prop:lattice-amp}
+Let $S$ satisfy~\eqref{eq:strict-entropy} and admit an integral adapted basis $v_1,\dots,v_d\in\ZZ^k$ ($d=\dim(V_r/V_0)$). Then every $c\in(0,c_{r+1})$ is $k$-achievable, so $c_{r+1}\le\beta_k$.
+\end{prop}
+
+\begin{proof}
+If $c_{r+1}=0$ the bound $0\le\beta_k$ is trivial. Otherwise fix any $c\in(0,c_{r+1})$ and any $\eta_0>0$; we show $\PP_{\FGK}(E_{k,W_{c,D}})\ge 1-\eta_0$ for all sufficiently large $D$. By Proposition~\ref{prop:gap-mixing}, we may replace $S$ by a full-support mixed system $S'$ with the same subspaces, thresholds, and integral adapted basis $v_1,\dots,v_d\in\ZZ^k$. Choose a small buffer $\gamma>0$ so that $c < c_{r+1}-2\gamma$, rescale the base stages of $S'$ to operate below $D^{1-\gamma}$, and reserve $m$ disjoint fresh windows $I_1,\dots,I_m\subseteq (D^{1-\gamma}, D]$ at the top of $[D^c,D]$.
+
+Every Boolean vector $b\in V_j\cap\{0,1\}^k$ writes uniquely as $b \equiv \sum_{i=1}^{d_j} \alpha_i(b) v_i \pmod{\langle\mathbf 1\rangle}$ with bounded integer coordinates $\alpha_i(b)\in\ZZ$. Hence the sum-difference class of any retained word $\theta$ modulo $\langle\mathbf 1\rangle$ embeds injectively into the integer lattice $\ZZ^d$, inside a coordinate box $\mathcal{B}_0 = \prod_{i=1}^d [-R_i, R_i]$ whose volume satisfies $\vol(\mathcal{B}_0) \ll D^{\sum_{j=1}^r c_j\dim(V_j/V_{j-1})} = D^{\mathcal{E}_{\mathrm{top}}(S')}$ (\path{topEnergy_eq_sum_stage}). By Proposition~\ref{prop:moment-sum}(2), on an event of probability $\ge 1-\eta_0/3$, the base sample produces a set $E_0\subseteq\mathcal{B}_0$ of at least $c_{\mathrm{low}} D^{\mathcal{E}_{\mathrm{top}}(S')}$ distinct nondegenerate integer lattice points---a positive density subset of $\mathcal{B}_0$ (up to $D^{O(\gamma)}$ from the thin top buffer).
+
+In each fresh window $I_\nu\subseteq(D^{1-\gamma},D]$, a single fresh integer $a\in\AAset\cap I_\nu$ with nonconstant difference label $\Delta b\in (V_r\cap\{0,1\}^k)-(V_r\cap\{0,1\}^k)$ translates differences by $a\cdot\alpha(\Delta b)$. By the slab-removal covering lemma (\path{slab_removal_card_ge} in \path{LatticeCoords.lean}), removing any coordinate slab of small relative thickness leaves a constant fraction of $E_{\nu-1}$, and a fresh hit in $I_\nu$ produces a new set $E_\nu$ inside a strictly contracted coordinate box with probability $\ge 1 - \eta_0/(3m)$ (\path{fgkMeasure_fresh_hit_ge}, \path{one_step_contraction} in \path{LatticeAmplification.lean}). Iterating across $m$ disjoint fresh windows drives the contracted box to $\{0\}\subseteq\ZZ^d$ with probability $\ge 1-\eta_0$ (\path{zero_mem_stepLattice_of_fresh_hit}). A lattice point at $0\in\ZZ^d$ coming from a nondegenerate word gives $k$ pairwise distinct finite subsets of $\AAset\cap[D^c,D]$ with identical integer sum (\path{hasKEqualSums_of_zero_coords}). Letting $\eta_0\to 0$ proves $\lim_{D\to\infty}\PP_{\FGK}(E_{k,W_{c,D}})=1$, so $c\le\beta_k$. Taking $c\uparrow c_{r+1}$ yields $c_{r+1}\le\beta_k$ (\path{strict_entropy_implies_le_beta}).
+\end{proof}
 
 \section{Lower bounds via renewal paths and renewal forests}\label{sec:lower}
 
 \subsection{General subflag elimination}
 
-Let $S$ be a flag system with unit dimension jumps $\dim(V_j/V_{j-1})=1$ for all $1\le j\le r$. Checking~\eqref{eq:strict-entropy} directly over the infinite set of all rational subflags $W_0\subseteq\cdots\subseteq W_r$ (including arbitrary oblique subspaces) is reduced to a finite one-dimensional check by the following lemma.
+Checking~\eqref{eq:strict-entropy} directly over the infinite set of all rational subflags $W_0\subseteq\cdots\subseteq W_r$ (including arbitrary oblique subspaces) is reduced to a one-dimensional renewal budget on each coordinate direction by the following lemma.
 
 \begin{lem}[Subflag elimination]\label{lem:subflag-elim}
-For any subflag $W_0=V_0\subseteq W_1\subseteq\cdots\subseteq W_r$ ($W_j\subseteq V_j$) of a unit-step flag, define
+Let $S=(V_0,\dots,V_r; c_1,\dots,c_{r+1}; \mu_1,\dots,\mu_r)$ be a flag system with $\dim(V_j/V_{j-1})=1$ for every $1\le j\le r$, and let $f_1,\dots,f_r\in\QQ^k$ be basis vectors such that $V_j=\mathrm{span}_{\QQ}(\mathbf 1, f_1,\dots,f_j)$ for all $j$. For any rational subflag $U=(W_0,\dots,W_r)$ ($W_0=V_0$, $W_{j-1}\subseteq W_j\subseteq V_j$), define
 \[
   d_{j,i} := \dim(W_j\cap V_i) - \dim(W_j\cap V_{i-1}) \in \{0,1\}\qquad (1\le i\le j\le r).
 \]
 Then:
 \begin{enumerate}
-\item For each $i$, the indicator $d_{j,i}$ is nondecreasing in $j\in\{i,\dots,r\}$.
-\item For each $j$, $\sum_{i=1}^j (1-d_{j,i}) = \dim(V_j/W_j)$.
-\item Let $R_j:=\{i\le j : d_{j,i}=0\}$ be the set of indices not yet captured by $W_j$. Suppose that the law $\mu_j$ is generated by coordinates $X_1,\dots,X_j$ adapted to $V_1,\dots,V_j$ such that the conditional entropy of $X_i$ given $(X_{i+1},\dots,X_j)$ is at least $h_{j,i}$. Then
+\item For each $i\in\{1,\dots,r\}$, $d_{j,i}$ is nondecreasing in $j\in\{i,\dots,r\}$.
+\item For each $j\in\{1,\dots,r\}$, letting $R_j:=\{i\in\{1,\dots,j\}: d_{j,i}=0\}$ be the set of retained indices at level $j$, one has $|R_j| = \dim(V_j/W_j)$.
+\item Express a random vector $X\sim\mu_j$ uniquely modulo $V_0$ as $X\equiv\sum_{i=1}^j A_i f_i\pmod{V_0}$. Suppose that for each $i\in\{1,\dots,j\}$, the conditional Shannon entropy of $A_i$ given $(A_{i+1},\dots,A_j)$ satisfies $H(A_i\mid A_{i+1},\dots,A_j)\ge h_{j,i}$. Then
 \[
   H_{\mu_j}(W_j) \ge \sum_{i\in R_j} h_{j,i}.
 \]
-\item Consequently, writing $i\in[1,r]$ for each coordinate direction and letting $L_i\in\{i,\dots,r+1\}$ be the first index with $d_{L_i,i}=1$ (or $r+1$ if $d_{r,i}=0$), summation by parts shows that~\eqref{eq:strict-entropy} holds for \emph{every} proper rational subflag provided that for every $1\le i\le r$ and every $L\in\{i,\dots,r\}$,
-\[
-  \sum_{j=i}^{L-1} (c_j-c_{j+1}) h_{j,i} > c_i - c_L \quad (L\le r),
+\item Consequently, if $c_1>\cdots>c_{r+1}>0$ and for every $i\in\{1,\dots,r\}$ and every $L\in\{i+1,\dots,r\}$ both
+\begin{equation}\label{eq:interval-budget}
+  \sum_{j=i}^{L-1} (c_j-c_{j+1}) h_{j,i} > c_i - c_L
   \qquad\text{and}\qquad
-  \sum_{j=i}^{r} (c_j-c_{j+1}) h_{j,i} > c_i.
-\]
+  \sum_{j=i}^{r} (c_j-c_{j+1}) h_{j,i} > c_i
+\end{equation}
+hold, then $S$ satisfies the strict entropy condition~\eqref{eq:strict-entropy} for \emph{every} proper rational subflag $U$ of $S$.
 \end{enumerate}
 \end{lem}
+
+\begin{proof}
+\emph{Part~(1).} For $i\le j$, the natural linear map $(W_j\cap V_i)/(W_j\cap V_{i-1}) \to V_i/V_{i-1}$ is injective, so $d_{j,i}\in\{0,1\}$. Since $W_j\subseteq W_{j+1}$, the map $(W_j\cap V_i)/(W_j\cap V_{i-1})\to (W_{j+1}\cap V_i)/(W_{j+1}\cap V_{i-1})$ is also injective, so $d_{j,i}\le d_{j+1,i}$.
+
+\emph{Part~(2).} Telescoping over $i=1,\dots,j$ gives $\sum_{i=1}^j d_{j,i} = \dim(W_j\cap V_j) - \dim(W_j\cap V_0) = \dim(W_j/V_0)$, while $\dim(V_j/V_0)=j$. Hence $|R_j|=\sum_{i=1}^j (1-d_{j,i}) = j - \dim(W_j/V_0) = \dim(V_j/W_j)$ (\path{card_isRetained_eq_codim}).
+
+\emph{Part~(3).} Let $X\equiv\sum_{i=1}^j A_i f_i\pmod{V_0}$ and consider its quotient class $[X]\in V_j/W_j$. Because $\dim(V_i/V_{i-1})=1$, whenever $d_{j,i}=0$ we have $W_j\cap V_i = W_j\cap V_{i-1}$, so $f_i\notin W_j + V_{i-1}$; conversely, whenever $d_{j,i}=1$ there exists a vector $f_i + \sum_{t<i}\alpha_{i,t} f_t \in W_j$. Eliminating the $d_{j,i}=1$ coordinates top-down shows that there is a deterministic linear map $\pi: V_j/W_j \to \QQ^{|R_j|}$ whose $i$-th coordinate (for $i\in R_j$) equals $A_i + \varphi_i(A_{i+1},\dots,A_j)$ for a fixed linear functional $\varphi_i$. By the data-processing inequality (\path{quotientEntropy_ge_image_entropy}) and the chain rule of Shannon entropy (enumerating $i\in R_j$ in descending order),
+\begin{align*}
+  H_{\mu_j}(W_j)
+  &\ge H\bigl((A_i + \varphi_i(A_{i+1},\dots,A_j))_{i\in R_j}\bigr) \\
+  &= \sum_{i\in R_j} H\bigl(A_i + \varphi_i(A_{i+1},\dots,A_j) \bigm| (A_t + \varphi_t(\cdots))_{t\in R_j,\, t>i}\bigr) \\
+  &\ge \sum_{i\in R_j} H(A_i \mid A_{i+1},\dots,A_j)
+  \ge \sum_{i\in R_j} h_{j,i},
+\end{align*}
+where the second inequality uses that conditioning on $(A_{i+1},\dots,A_j)$ can only decrease entropy and makes $\varphi_i(A_{i+1},\dots,A_j)$ deterministic (\path{quotientEntropy_ge_sum_retained}).
+
+\emph{Part~(4).} For each $i\in\{1,\dots,r\}$, let $L_i\in\{i,\dots,r+1\}$ be the least index $j\ge i$ with $d_{j,i}=1$ (setting $L_i=r+1$ if $d_{r,i}=0$). By part~(1), $i\in R_j \iff i\le j < L_i$. Applying part~(3) and exchanging sums over $j$ and $i$ gives
+\[
+  \sum_{j=1}^r (c_j-c_{j+1}) H_{\mu_j}(W_j)
+  \ge \sum_{i=1}^r \sum_{j=i}^{L_i-1} (c_j-c_{j+1}) h_{j,i}.
+\]
+On the right-hand side of~\eqref{eq:strict-entropy}, Abel summation and part~(2) yield
+\begin{align*}
+  \sum_{j=1}^r c_j\bigl(\dim(V_j/V_{j-1})-\dim(W_j/W_{j-1})\bigr)
+  &= \sum_{j=1}^r (c_j-c_{j+1})\dim(V_j/W_j) + c_{r+1}\dim(V_r/W_r) \\
+  &= \sum_{i : L_i \le r} (c_i - c_{L_i}) + \sum_{i : L_i = r+1} c_i.
+\end{align*}
+Since $U$ is proper, there exists some $j\in\{1,\dots,r\}$ with $W_j\subsetneq V_j$, hence $R_j\neq\emptyset$, so at least one index $i$ satisfies $L_i > i$. Every index with $L_i=i$ contributes $0$ to both sides, while every index with $L_i>i$ satisfies a strict inequality by~\eqref{eq:interval-budget}. Summing over $i=1,\dots,r$ establishes~\eqref{eq:strict-entropy} (\path{strictEntropyCondition_of_interval_budget}).
+\end{proof}
 
 \subsection{The four-state renewal path construction}
 
 \begin{cons}[Four-state renewal path]\label{cons:four-state}
-Fix integers $1\le a < b$; for the four-state disproof we set $(a,b)=(3,4)$. Consider the $b$-state directed graph on $\{0,1,\dots,b-1\}$ with $0$-transitions $s\to s+1\pmod b$ and a single $1$-transition $(b-1)\to (b-a)$ (so for $a=3,b=4$: $0\to 1\to 2\to 3\to 0$ with label $0$ and $3\to 1$ with label $1$). Let $k_n$ be the number of length-$n$ directed paths $(z,x_1,\dots,x_n)$ starting at any state $z\in\{0,\dots,b-1\}$. Its adjacency matrix has Perron root $\lambda>1$ solving $\lambda^b=\lambda^{b-a}+1$ ($\lambda^4=\lambda+1$), and
-\[
-  k_n \ge \lambda^{-(b-1)}\lambda^n\qquad (n\ge 1).
-\]
-Order the coordinate basis of $\QQ^{k_n}$ by $\mathbf 1$, the $b-1$ initial-state indicators $f_1,\dots,f_{b-1}$, and the step labels $x_1,\dots,x_n$, forming a unit-step flag of length $r=n+b-1$ with an integral adapted basis.
+Fix integers $1\le a < b$; for our direct refutation of Conjecture~\ref{conj:fgk}, take $(a,b)=(3,4)$. Consider the $b$-state directed graph on $\{0,1,\dots,b-1\}$ with $0$-transitions $s\to s+1\pmod b$ and a single $1$-transition $(b-1)\to(b-a)$ (for $(3,4)$: $0\to 1\to 2\to 3\to 0$ with label $0$ and $3\to 1$ with label $1$). Let $\Pcal_n$ be the set of all length-$n$ directed paths $\gamma=(z,x_1,\dots,x_n)$ starting at any state $z\in\{0,\dots,b-1\}$, and put $k_n:=|\Pcal_n|$.
 
-For $1\le j\le b-1$, let $\mu_j$ take $0, f_j, 1-f_j$ each with probability $1/3$. For $j=b-1+s$ ($1\le s\le n$), generate a Boolean function $b_z + \sum_{i=1}^s a_i x_i\in V_j\cap\{0,1\}^{k_n}$ backward from $i=s$ down to $1$ as follows: initialize $S_0=\cdots=S_{b-1}=\{0,1\}$, and at each step choose $a_i\in S_{b-a}-S_0$ and update
-\[
+Order the basis of $\QQ^{k_n}$ by $\mathbf 1$, the $b-1$ initial-state indicators $f_1,\dots,f_{b-1}$ (where $f_m(\gamma)=\mathbf{1}_{z=m}$), and the step-label indicators $f_{b-1+i}(\gamma)=x_i$ ($1\le i\le n$), setting $V_j:=\mathrm{span}_{\QQ}(\mathbf 1,f_1,\dots,f_j)$ for $0\le j\le r:=n+b-1$.
+
+Define the stage distributions $\mu_j$ on $V_j\cap\{0,1\}^{k_n}$ as follows:
+\begin{itemize}
+\item For $1\le j\le b-1$, let $\mu_j$ take $0, f_j, 1-f_j$ each with probability $1/3$ (so its coefficient on $f_j$ is $0,+1,-1$ with probabilities $1/3,1/3,1/3$ and entropy $\log 3$).
+\item For $j=b-1+s$ ($1\le s\le n$), generate a Boolean function $g(\gamma)=b_z+\sum_{i=1}^s a_i x_i\in V_j\cap\{0,1\}^{k_n}$ backward from $i=s$ down to $1$. Maintain a $b$-tuple of nonempty subsets $(S_0,\dots,S_{b-1})$ of $\{0,1\}$, initialized to $S_0=\cdots=S_{b-1}=\{0,1\}$. At step $i$, draw $a_i\in S_{b-a}-S_0$ and update
+\begin{equation}\label{eq:four-state-update}
   (S_0, S_1, \dots, S_{b-2}, S_{b-1}) \longmapsto \bigl(S_1, S_2, \dots, S_{b-1}, S_0\cap(S_{b-a}-a_i)\bigr).
-\]
-After generating $a_s,\dots,a_1$, set $b_z:=\min S_z$. Every set $S_h$ remains nonempty at every step, and tracking cumulative sums along any valid path verifies that the output lies in $\{0,1\}^{k_n}$. The coefficient $a_i$ is drawn conditionally on the suffix by: deterministic choice when $|S_{b-a}-S_0|=1$, uniform $\{0,1\}$ (or $\{-1,0\}$) when $|S_{b-a}-S_0|=2$, and ternary law $(p,\frac{1-p}{2},\frac{1-p}{2})$ on $\{0,+1,-1\}$ when $|S_{b-a}-S_0|=3$.
+\end{equation}
+After drawing $a_s,\dots,a_1$, set $b_z:=\min S_z$ for each $z\in\{0,\dots,b-1\}$. Conditioned on $(S_0,\dots,S_{b-1})$, $a_i$ is drawn deterministically when $|S_{b-a}-S_0|=1$, uniformly from the two allowed values when $|S_{b-a}-S_0|=2$, and from $\{0,+1,-1\}$ with weights $(p,\frac{1-p}{2},\frac{1-p}{2})$ when $|S_{b-a}-S_0|=3$.
+\end{itemize}
 \end{cons}
 
 \begin{proof}[Proof of Theorem~\ref{thm:lower-constructions}\textup{(1)}]
-For $(a,b)=(3,4)$, choose $p=37/100$, geometric decay $\tau=57/100$, terminal reserve $\delta=1/50$, and stage thresholds $c_j=16^{1-j}$ for $1\le j\le 3$, $c_{3+s}=16^{-3}\tau^{s-1}$ for $1\le s\le n$, and $c_{n+4}=16^{-3}\delta\tau^{n-1}$. Because the first three layers have entropy $\log 3$ with $\frac{15}{16}\log 3 > 1$, every initial-state direction satisfies the strict budget immediately. For step coordinates $x_i$, the conditional entropy $h(\ell)$ at lag $\ell=s-i\ge 0$ is an exact function of the additive semigroup generated by $\{3,4\}$ (specifically, $h(\ell)$ depends on the count of feasible suffixes). A finite certified arithmetic loop up to horizon $L_0=11$ checks:
-\begin{itemize}
-\item $S_{L_0}:=\sum_{\ell=0}^{L_0-1}(1-\tau)\tau^\ell h(\ell) > 1$,
-\item $1-\tau^L < S_L$ for all $1\le L\le L_0$,
-\item $1 < S_{L-1} + (1-\delta)\tau^{L-1} h(L-1)$ for all $1\le L\le L_0$.
-\end{itemize}
-By Lemma~\ref{lem:subflag-elim} and Theorem~\ref{thm:clipped-repair}(2), this establishes $\beta_{k_n}\ge 16^{-3}\cdot\frac{1}{50}\cdot(57/100)^{n-1}$ for every $n\ge 1$. Moreover, $\lambda_0=122074/10^5$ satisfies $\lambda_0^4\le 1+\lambda_0$, and certified rational logarithm enclosures verify
+\emph{Step 1: Flag validity, integral adapted basis, and Perron growth.}
+For every $1\le i\le n$, choose the unique initial state $z$ such that $i-1$ consecutive $0$-steps land at state $b-1$. Taking step $i$ to be $0$ or $1$ and completing the remaining $n-i$ steps with $0$'s produces two valid paths agreeing on $z,x_1,\dots,x_{i-1}$ and differing on $x_i$; similarly, all-zero paths starting at $0,1,\dots,b-1$ distinguish $f_1,\dots,f_{b-1}$. Hence $\dim(V_j/V_{j-1})=1$ for every $1\le j\le r$, $V_r$ separates all $k_n$ paths, and $(f_1,\dots,f_r)$ is a $\{0,1\}$-valued integral adapted basis.
+
+In the backward recursion~\eqref{eq:four-state-update}, since $a_i\in S_{b-a}-S_0$, there exist $u\in S_{b-a}$ and $v\in S_0$ with $u-v=a_i$, so $v\in S_0\cap(S_{b-a}-a_i)\neq\emptyset$; hence all $S_h$ remain nonempty subsets of $\{0,1\}$. By backward induction, if a path reaches state $h$ after $i-1$ steps with cumulative sum $\sigma\in S_h$, then taking a $0$-step moves to $h+1\pmod b$ with sum $\sigma\in S'_{h+1}$ (if $h<b-1$, $S_h$ was shifted from $S'_{h+1}$; if $h=b-1$, $\sigma\in S_0'$), while taking a $1$-step from $h=b-1$ adds $a_i$ and moves to state $b-a$ with sum $\sigma+a_i\in S'_{b-a}$. Starting from $b_z=\min S_z\in S_z$ guarantees $g(\gamma)\in\{0,1\}$ for every $\gamma\in\Pcal_n$.
+
+For the path count $k_n$, let $v_h(n)$ be the number of length-$n$ paths starting at state $h$. Then $v_h(0)=1$, $v_h(n+1)=v_{h+1}(n)$ ($h<b-1$), and $v_{b-1}(n+1)=v_0(n)+v_{b-a}(n)$. For any $\lambda>1$ with $\lambda^b\le\lambda^{b-a}+1$, induction shows $v_h(n)\ge \lambda^{h-(b-1)}\lambda^n$, whence $k_n=\sum_{h=0}^{b-1} v_h(n)\ge \lambda^{-(b-1)}\lambda^n$ (\path{rpPathCard_ge_pow}).
+
+\emph{Step 2: 16-state conditional entropy chain and finite certificate for $(a,b)=(3,4)$.}
+For $(a,b)=(3,4)$, track which of the four sets $S_0,S_1,S_2,S_3$ equal $\{0,1\}$ (as opposed to a singleton) via the $4$-bit integer $s\in\{0,\dots,15\}$ whose $h$-th bit indicates $|S_h|=2$, starting from $s=15$ at lag $\ell=0$. Notice that $|S_1-S_0|\in\{1,2,3\}$ equals $1$ plus the number of $1$-bits in the lowest two bits of $s$, giving instantaneous conditional entropies
+\[
+  0,\qquad \log 2,\qquad H_{\mathrm{tern}}(p):=p\log\frac{1}{p}+(1-p)\log\frac{2}{1-p}
+\]
+respectively. Under~\eqref{eq:four-state-update}, $S_0\cap(S_1-a)$ has size $2$ if and only if both $S_0=S_1=\{0,1\}$ and $a=0$ (which occurs with probability $p$). Thus the $4$-bit state transitions deterministically to $\lfloor s/2\rfloor$ unless $s\equiv 3\pmod 4$, in which case it jumps to $\lfloor s/2\rfloor+8$ with probability $p$ and $\lfloor s/2\rfloor$ with probability $1-p$. Propagating the point mass at $s=15$ yields the exact lag-$\ell$ conditional entropy $h(\ell)$ (\path{rpBackCoeff_condEntropy}).
+
+Set $p=37/100$, $\tau=57/100$, $\delta=1/50$, and thresholds $c_j=16^{1-j}$ ($1\le j\le 3$), $c_{3+s}=16^{-3}\tau^{s-1}$ ($1\le s\le n$), and $c_{n+4}=16^{-3}\delta\tau^{n-1}$. For the three initial-state layers $1\le j\le 3$, each has entropy $\log 3$ and weight ratio $\frac{15}{16}$, and $\frac{15}{16}\log 3 > 1$ (\path{fifteen_sixteenths_log_three_gt_one}) verifies~\eqref{eq:interval-budget} immediately. For the step layers $i=3+t$, dividing~\eqref{eq:interval-budget} by $c_i$ reduces the interior and terminal budgets for lag $L\ge 1$ to
+\[
+  S_L := \sum_{\ell=0}^{L-1}(1-\tau)\tau^\ell h(\ell) > 1-\tau^L,\qquad
+  S_{L-1} + (1-\delta)\tau^{L-1} h(L-1) > 1.
+\]
+Using the $\operatorname{artanh}$ series lower bounds $\log 2 \ge 6931471799/10^{10}$ and $H_{\mathrm{tern}}(37/100)\ge 10956383978/10^{10}$, Table~\ref{tab:four-state} displays the certified rational lower bounds for $1\le L\le 11$ (verified by the Lean kernel in \path{cert34_ok} and \path{fourState_beta_lower_bound}).
+
+\begin{table}[ht]
+\centering
+\caption{Certified $10^8$-scaled lower bounds for the four-state renewal path ($p=37/100$, $\tau=57/100$, $\delta=1/50$). Additionally $S_{11} > 1 + 273\cdot 10^{-8}$, which implies both inequalities for all $L>11$ by nonnegativity of $h(\ell)$.}\label{tab:four-state}
+\begin{tabular}{rrrr}
+\toprule
+$L$ & $10^8 h(L-1)$ & $10^8(S_L - 1 + \tau^L)$ & $10^8\bigl(S_{L-1}+(1-\delta)\tau^{L-1}h(L-1)-1\bigr)$ \\
+\midrule
+1  & 109\,563\,840 & 4\,112\,451 & 7\,372\,563 \\
+2  & 109\,563\,840 & 6\,456\,548 & 8\,314\,812 \\
+3  & 109\,563\,840 & 7\,792\,684 & 8\,851\,894 \\
+4  &  84\,206\,893 & 6\,535\,031 & 4\,556\,020 \\
+5  &  47\,313\,811 & 4\,143\,563 &    873\,588 \\
+6  &  47\,313\,811 & 2\,780\,426 &    916\,540 \\
+7  &  33\,663\,370 & 1\,802\,128 &    482\,224 \\
+8  &  12\,455\,447 & 1\,066\,224 &     85\,852 \\
+9  &   6\,820\,444 &    619\,758 &     26\,412 \\
+10 &   4\,735\,493 &    359\,578 &     14\,088 \\
+11 &   1\,752\,132 &    206\,632 &      3\,761 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Since $S_{11}>1$, for every $L>11$ both $S_L\ge S_{11}>1>1-\tau^L$ and $S_{L-1}+(1-\delta)\tau^{L-1}h(L-1)\ge S_{11}>1$ hold automatically. Lemma~\ref{lem:subflag-elim} and Theorem~\ref{thm:clipped-repair}(2) therefore yield $\beta_{k_n}\ge c_{n+4} = 16^{-3}\cdot\frac{1}{50}\cdot(57/100)^{n-1}$ for every $n\ge 1$.
+
+Finally, $\lambda_0=122074/10^5$ satisfies $\lambda_0^4\le 1+\lambda_0$, and certified rational logarithm bounds (\path{fourState_exponent_separation}) verify
 \[
   \eta < \frac{3534}{10000} < \frac{3548}{10000} < \frac{\log(122074/10^5)}{\log(100/57)}.
 \]
-Together with $\beta_k<1$ for $k\ge 2$ (proved in Section~\ref{sec:pivot}) and Theorem~\ref{thm:limit-exists}, this implies $\zetaRatio(k)>\eta$ for all sufficiently large $k$.
+Combined with $\beta_k<1$ for $k\ge 2$ (Theorem~\ref{thm:beta-upper}) and Theorem~\ref{thm:limit-exists}, this implies $\zetaRatio(k)>\eta$ for all sufficiently large $k$, independently refuting Conjecture~\ref{conj:fgk}.
 \end{proof}
 
 \subsection{The \texorpdfstring{$(28,23)$}{(28,23)} renewal forest construction}
 
-To push the lower bound substantially further, we replace one-dimensional renewal paths with branching renewal forests whose sibling branches use correlated gate policies.
+\begin{cons}[$(n,m)$ rooted binary renewal forest]\label{cons:forest}
+Fix integers $1\le m < n < 2m$ (for our sharpest lower bound, $(n,m)=(28,23)$) and a horizon $T\ge 1$. Consider a forest of $n$ binary renewal trees rooted at decision times $0,1,\dots,n-1$. A decision vertex at remaining budget $u=T-t\ge 1$ branches into a \emph{long child} (role $A$) at budget $\max(u-n,0)$ (decision time $t+n$) and a \emph{short child} (role $B$) at budget $\max(u-m,0)$ (decision time $t+m$), stopping at a leaf when budget reaches $0$ ($t\ge T$). Let $K_T$ be the total number of leaves across the $n$ trees. The leaf count $K(u)$ of a single tree satisfies $K(0)=1$ and $K(u)=K(\max(u-n,0))+K(\max(u-m,0))$ for $u\ge 1$, so for any $\lambda>1$ with $\lambda^n\le\lambda^{n-m}+1$ we have $K_T\ge \lambda^{-(n-1)}\lambda^T$ (\path{forestLeafCard_ge_pow}). Ordering the $n-1$ root indicators followed by internal decision vertices in increasing decision time produces a unit-step flag with an integral adapted basis (\path{RenewalForestCore.lean}).
 
-\begin{cons}[$(n,m)$ renewal forest]\label{cons:forest}
-Fix integers $1\le m < n < 2m$ (for our sharpest bound, $(n,m)=(28,23)$). Consider the rooted renewal forest of depth $T\ge 1$ in which every node branches into two sibling subtrees (roles $A$ and $B$) with renewal delays $n$ and $n-m$ ($28$ and $5$), yielding leaf count $K_T\ge \lambda_{\mathrm{for}}^{-(n-1)}\lambda_{\mathrm{for}}^T$ where $\lambda_{\mathrm{for}}>1$ solves $\lambda_{\mathrm{for}}^n=\lambda_{\mathrm{for}}^{n-m}+1$ (for $(28,23)$, $\lambda_{\mathrm{for}}^{28}=\lambda_{\mathrm{for}}^5+1$).
+A \emph{gate policy} assigns to each lag $h\ge 0$ probabilities $a_o(h), a_t(h), b_o(h), b_t(h)\in(0,1)$ and a negative covariance parameter $e(h)\le 0$ satisfying valid joint-distribution inequalities on $\{0,1\}^2$. At each decision vertex $v$ at lag $h=s-t$ inside stage $s$, we track whether its long subtree and short subtree are ``free'' (both $\{0,1\}$ remain available at the subtree root). Define the exact readiness probabilities $(L_h, S_h, F_h)$ (probabilities that the long child is free, the short child is free, and both children are simultaneously free) recursively by:
+\begin{itemize}
+\item For $0\le h < m$: $(L_h, S_h, F_h)=(1,1,1)$.
+\item For $m\le h < n$: $L_h=1$ and $S_h=F_h=F_{h-m} b_o(h-m)$.
+\item For $h\ge n$, writing $\ell:=F_{h-n}$ and $r:=F_{h-m}$:
+\begin{align*}
+  L_h &= \ell\bigl((1-r)a_o(h-n) + r\,a_t(h-n)\bigr),\\
+  S_h &= r\bigl((1-\ell)b_o(h-m) + \ell\,b_t(h-m)\bigr),\\
+  F_h &= \ell r\bigl(a_t(h-n)b_t(h-m) + e(h-m)\bigr).
+\end{align*}
+\end{itemize}
+Setting $d:=n-m$, the coupled sibling ternary conditional entropies are
+\begin{align*}
+  \mathrm{Tern}_A(h) &= \bigl(1-F_{h+d}\bigr) H_{\mathrm{tern}}(a_o(h)) + F_{h+d}\, H_{\mathrm{tern}}(a_t(h)),\\
+  \mathrm{Tern}_B(h) &= \begin{cases}
+    H_{\mathrm{tern}}(b_o(h)) & \text{if } h < d,\\
+    (1-F_{h-d})H_{\mathrm{tern}}(b_o(h)) + F_{h-d}\,K(h) & \text{if } h\ge d,
+  \end{cases}
+\end{align*}
+where $K(h):=a_t(h-d)H_{\mathrm{tern}}(b_{t,1}) + (1-a_t(h-d))H_{\mathrm{tern}}(b_{t,0})$, with conditional probabilities $b_{t,1}:=b_t(h)+e(h)/a_t(h-d)$ and $b_{t,0}:=b_t(h)-e(h)/(1-a_t(h-d))$ for role $B$ given role $A$'s outcome. By exact tree-Fubini expectation (\path{treeNodeLocalEnt_expect_ge} in \path{RenewalForestRecurrence.lean}), the average conditional entropy at lag $h$ is at least
+\[
+  H_A(h) := (L_h+S_h-2F_h)\log 2 + F_h\,\mathrm{Tern}_A(h),\qquad
+  H_B(h) := (L_h+S_h-2F_h)\log 2 + F_h\,\mathrm{Tern}_B(h)
+\]
+for role $A$ (and root vertices) and role $B$, respectively.
 
-At each tree node at lag $h$, a \emph{gate policy} prescribes the joint ternary sampling probabilities $(a_o(h), a_t(h), b_o(h), b_t(h), e_{\mathrm{neg}}(h))$ governing whether role $A$ alone is ready, role $B$ alone is ready, or both siblings are simultaneously ready (in which case a negative covariance $e_{\mathrm{neg}}(h)$ couples their zero-coefficient events while maintaining Boolean validity on every leaf). We use a $6$-bucket piecewise-constant gate policy with cutpoints $(5,18,23,28,51)$ and exact rational parameters scaled by $10^8$ (stored as \path{forest28Data} in \path{RenewalForestCerts.lean}).
+For $(n,m)=(28,23)$, we choose the $6$-bucket piecewise-constant gate policy (\path{forest28Data} in \path{RenewalForestCerts.lean}) with bucket cutpoints $(5,18,23,28,51)$ and $10^8$-scaled rational entries given in Table~\ref{tab:forest28}.
 \end{cons}
 
+\begin{table}[ht]
+\centering
+\caption{Exact $10^8$-scaled gate policy parameters (\texttt{forest28Data}) for the $(28,23)$ renewal forest across the six lag buckets determined by cutpoints $(5,18,23,28,51)$.}\label{tab:forest28}
+\begin{tabular}{crrrrr}
+\toprule
+Bucket (lag range) & $10^8 a_o$ & $10^8 a_t$ & $10^8 b_o$ & $10^8 b_t$ & $-10^8 e$ \\
+\midrule
+0 ($0\le h < 5$)   & 37\,160\,000 & 37\,163\,531 & 36\,518\,683 & 36\,520\,000 &        0 \\
+1 ($5\le h < 18$)  & 37\,160\,000 & 37\,166\,577 & 37\,500\,000 & 37\,501\,361 & 355\,221 \\
+2 ($18\le h < 23$) & 37\,688\,995 & 37\,167\,416 & 37\,500\,000 & 37\,503\,659 & 353\,767 \\
+3 ($23\le h < 28$) & 37\,689\,003 & 37\,168\,436 & 37\,500\,000 & 37\,504\,033 & 353\,525 \\
+4 ($28\le h < 51$) & 37\,688\,990 & 37\,169\,095 & 38\,066\,684 & 37\,505\,407 & 352\,666 \\
+5 ($h \ge 51$)     & 37\,679\,547 & 37\,735\,943 & 38\,057\,697 & 37\,882\,864 & 391\,784 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
 \begin{proof}[Proof of Theorem~\ref{thm:lower-constructions}\textup{(2)}]
-For $(n,m)=(28,23)$, set $\tau=926149646268/10^{12}$ and $\delta=1/100$. Using coupled interval-arithmetic recurrences for the readiness probabilities $(L_h,S_h)$ and sibling conditional entropies $(H_A(h), H_B(h))$ up to horizon $H_0=112$, the finite Lean certificate \path{forest28_beta_lower_bound} verifies the ordering, terminal, and tail inequalities simultaneously for both sibling roles $A$ and $B$, establishing
+Set $\tau:=926149646268/10^{12}$, $\delta:=1/100$, and $H_0:=112$. Assign thresholds $c_j=16^{1-j}$ to the $27$ initial root indicators (each having entropy $\log 3$ with $\frac{15}{16}\log 3>1$), $c_{27+s}=16^{-27}\tau^{s-1}$ to decision stages $1\le s\le T$, and $c_{T+28}=16^{-27}\delta\tau^{T-1}$. Using rational interval arithmetic scaled by $10^{12}$, the Lean kernel certificate \path{forest28_beta_lower_bound} verifies for both roles $X\in\{A,B\}$ that the partial sums $P_h^X:=\sum_{u=0}^{h-1}(1-\tau)\tau^u H_X(u)$ satisfy
 \[
-  \beta_{K_T} \ge \frac{1}{16^{27}}\cdot\frac{1}{100}\cdot\tau^{T-1}\qquad (T\ge 1)
+  P_{h+1}^X + \tau^{h+1} > 1,\qquad
+  P_h^X + (1-\delta)\tau^h H_X(h) > 1\quad (0\le h < 112),\qquad
+  P_{112}^X > 1.
 \]
-via Lemma~\ref{lem:subflag-elim} and Theorem~\ref{thm:clipped-repair}(2). Setting $\lambda_1=10276486495415/10^{13}$, direct rational arithmetic checks $\lambda_1^{28}\le 1+\lambda_1^5$ and
-\[
-  \frac{3554943}{10^7} < \frac{\log\lambda_1}{\log(1/\tau)}.
-\]
-By Theorem~\ref{thm:limit-exists}, $\zeta > 3554943/10^7$.
+Nonnegativity of $H_X(h)$ extends both inequalities to all $h\ge 112$. By Lemma~\ref{lem:subflag-elim} and Theorem~\ref{thm:clipped-repair}(2) (\path{forest_beta_lower_bound}), we obtain $\beta_{K_T}\ge 16^{-27}\cdot\frac{1}{100}\cdot\tau^{T-1}$ for every $T\ge 1$. Finally, $\lambda_1:=10276486495415/10^{13}$ satisfies $\lambda_1^{28}\le 1+\lambda_1^5$, and rational $\operatorname{artanh}$ enclosures (\path{forest28_exponent_gt}) prove $\frac{3554943}{10^7}<\frac{\log\lambda_1}{\log(1/\tau)}$. By Theorem~\ref{thm:limit-exists}, $\zeta > 3554943/10^7$.
 \end{proof}
 
 \begin{rem}\label{rem:intermediate-lower}
-Our formalization also certifies two intermediate lower bounds along the same hierarchy: the $(14,17)$ renewal path (\path{rp1417_beta_lower_bound}) and the $(17,14)$ renewal forest (\path{forest17_beta_lower_bound}), before reaching the $(28,23)$ forest bound $0.3554943$.
+Our Lean development also certifies two intermediate lower bounds along the same hierarchy: the $(14,17)$ renewal path (\path{rp1417_beta_lower_bound}) and the $(17,14)$ renewal forest (\path{forest17_beta_lower_bound}), before reaching the $(28,23)$ forest bound $0.3554943$.
 \end{rem}
 
 \section{Depth-\texorpdfstring{$6$}{6} prefix-tree inequalities and the \texorpdfstring{$193/500$}{193/500} transfer contraction}\label{sec:upper-cert}
 
-We now turn to the upper bound $\sigma=193/500=0.386$. All components of this section are deterministic combinatorial and variational inequalities verified inside the Lean kernel.
+All results in this section are deterministic combinatorial and variational inequalities verified inside the Lean kernel.
 
-\subsection{Binary scalar products and Boolean affine forms}
+\subsection{Binary scalar products, Boolean affine forms, and variational entropy bounds}
 
-For a finite set $X\subseteq\{0,1\}^r$, let $\mathrm{Aff}_{\{0,1\}}(X)$ denote the set of all functions $f:X\to\{0,1\}$ that extend to an affine functional on $\RR^r$, and let $d=\mathrm{affrank}(X)$ denote the affine dimension of $X$. By \cite{KW22}, the cardinality of $\mathrm{Aff}_{\{0,1\}}(X)$ is tightly constrained by $d$.
+For a finite nonempty subset $X\subseteq\{0,1\}^r$, let $\mathrm{Aff}_{\{0,1\}}(X)$ be the set of all functions $\varphi:X\to\{0,1\}$ admitting an affine extension to $\RR^r$ (i.e.\ $\varphi(x)=c_0+\sum_{i=1}^r c_i x_i$ for all $x\in X$), and let $d=\affrank(X)$ be the dimension of the affine span of $X$ over $\RR$ (equivalently over $\QQ$).
 
-\begin{thm}[Binary scalar products and stability {\cite{KW22}}]\label{thm:bsp}
-Let $X\subseteq\{0,1\}^r$ have affine dimension $d\ge 1$.
+\begin{prop}[Binary scalar products and variational log-sum-exp bound]\label{prop:bsp-var}
+\leavevmode
 \begin{enumerate}
-\item The number of distinct nonconstant Boolean affine forms on $X$ satisfies $|\mathrm{Aff}_{\{0,1\}}(X)|\le 2^{d+1}$ (with exact sharp bounds for every $d$ and $|X|$).
-\item In particular, if $|X|=d+1$ (a full simplex), then every Boolean function on $X$ is affine; for $|X|>d+1$, stability bounds restrict the number of nonconstant Boolean affine forms according to the fiber sizes under splitting coordinates.
-\end{enumerate}
-\end{thm}
-
-Quotienting $\mathrm{Aff}_{\{0,1\}}(X)$ by the two constant functions identifies $0$ and $1$ while keeping every nonconstant Boolean affine form distinct. By Gibbs' variational principle, for any distribution $\mu$ on $\mathrm{Aff}_{\{0,1\}}(X)/\langle\mathbf 1\rangle$ and any real weights $w_i\ge 0$ on nested sub-collections $X_i\subseteq X$,
+\item \textup{(Binary scalar products and stability \cite{KW22}.)} For every $X\subseteq\{0,1\}^r$ of affine dimension $d\ge 1$, $|\mathrm{Aff}_{\{0,1\}}(X)|\le 2^{d+1}$. Moreover, if $|X|=d+1$ (a full simplex), then every Boolean function on $X$ is affine (so $|\mathrm{Aff}_{\{0,1\}}(X)|=2^{d+1}$), whereas if $|X|>d+1$, stability bounds strictly restrict $|\mathrm{Aff}_{\{0,1\}}(X)|$ in terms of $d$ and $|X|$ (\path{binaryScalarProduct_le}, \path{binaryScalarProduct_stability}).
+\item \textup{(Affine cube isomorphism.)} Every $X\subseteq\{0,1\}^r$ with $\affrank(X)=d$ admits an affine injection into the $d$-cube $\{0,1\}^d$ preserving $\mathrm{Aff}_{\{0,1\}}(X)$ up to bijection (\path{exists_cube_iso_of_boolAffineRank}).
+\item \textup{(Gibbs variational inequality.)} Let $\mu$ be any probability distribution on a finite set $\Omega$, let $\pi_i:\Omega\to\Gamma_i$ ($i\in I$) be projections with nonnegative weights $w_i\ge 0$, and let $\psi_i:\Gamma_i\to\RR$ be arbitrary real potentials. Writing $H(\pi_i\mu)$ for the Shannon entropy of the pushforward $\pi_i\mu$, we have
 \begin{equation}\label{eq:variational-lse}
-  \sum_i w_i H(\pi_i(\mu)) \le \log\sum_{\varphi\in\mathrm{Aff}_{\{0,1\}}(X)/\langle\mathbf 1\rangle}
-  \exp\Bigl(\sum_i w_i\,\psi_i(\pi_i(\varphi))\Bigr)
+  \sum_{i\in I} w_i H(\pi_i\mu) \le \log\sum_{\omega\in\Omega}\exp\biggl(\sum_{i\in I} w_i\,\psi_i(\pi_i(\omega))\biggr)
+  \qquad\text{whenever}\quad \sum_{i\in I} w_i \sum_{y\in\Gamma_i}(\pi_i\mu)(y)\psi_i(y)\ge 0,
 \end{equation}
-for any zero-mean test potentials $\psi_i$ (equivalently, positive rational trial vectors $v_i$ on the image alphabets).
-
-\subsection{Low-rank and high-rank \texorpdfstring{$15$}{15}-projection entropy caps}
-
-Consider a binary prefix tree whose nodes are indexed by words $s\in\{0,1\}^{\le 6}$ of length at most $6$. At an internal node $u$, selecting one leaf representative from each active boundary component at depth $\le 6$ produces at most $M=128$ distinct rows $X\subseteq\{0,1\}^r$, along with $15$ nested subsets:
-\begin{itemize}
-\item the parent $X$ (weight $1$),
-\item its $2$ children $X_0,X_1$ (weight $1$ each),
-\item its $4$ grandchildren $X_{00},X_{01},X_{10},X_{11}$ (weight $1$ each),
-\item its $8$ great-grandchildren $X_{s}$ ($|s|=3$, weight $3/5$ each).
-\end{itemize}
-At any stage where $X$ has visible affine rank $d$ and the $15$ sub-collections have sizes $(m_s)$, we bound the weighted entropy sum
-\[
-  \mathcal{H}_{15}(\mu) := H(\mu|_X) + \sum_{|s|=1} H(\mu|_{X_s}) + \sum_{|s|=2} H(\mu|_{X_s}) + \frac{3}{5}\sum_{|s|=3} H(\mu|_{X_s})
-\]
-minus the weighted affine-dimension sum $\mathcal{D}_{15}$ by explicit rational caps indexed by the occupancy counts of the $15$ projections:
-
-\begin{thm}[Universal $15$-projection entropy cap]\label{thm:fifteen-cap}
-For every $r\ge 1$, every collection of at most $128$ Boolean rows partitioned into $8$ great-grandchild groups, and every probability distribution $\mu$ supported on $\mathrm{Aff}_{\{0,1\}}(X)/\langle\mathbf 1\rangle$, the weighted entropy-minus-rank functional satisfies the certified universal cap
-\[
-  \mathcal{H}_{15}(\mu) - \mathcal{D}_{15} \le \mathrm{Cap}_{15}\bigl(\text{occupancy profile}\bigr).
-\]
-\end{thm}
-
-\begin{proof}[Structure of the verified proof]
-The proof splits cleanly into low-rank ($d\le 4$) and high-rank ($d\ge 5$) regimes:
-\begin{enumerate}
-\item \emph{Low rank ($d\le 4$).} Every subset of $\{0,1\}^r$ of affine dimension $d\le 4$ is affinely isomorphic to a full-dimensional subset of the $d$-cube $\{0,1\}^d$. Up to hyperoctahedral symmetry (coordinate permutations and flips), all such cube subsets fall into finitely many canonical orbits ($1, 2, 3$, and $141$ full-dimensional orbits for $d=1,2,3,4$, plus degenerate orbits). For each orbit and each valid splitting structure, rational trial vectors verify the log-sum-exp bound~\eqref{eq:variational-lse} via exact integer arithmetic and Taylor lower bounds for $\exp$ across $32$ parallel verified certificate modules (\path{UpperCertLowRank/Chunk4_*} and \path{UpperCertLowRank/Master.lean}).
-\item \emph{High rank ($d\ge 5$).} For $d\ge 5$ and $|X|\le 128$, the bound follows from Theorem~\ref{thm:bsp}, full-simplex fiber entropy bounds, and the recursive decomposition $\frac{2}{5}J_7(\text{parent}) + \frac{3}{5}\bigl(S(\text{parent})+J_7(\text{left})+J_7(\text{right})\bigr)$, verified exhaustively across all admissible $(m,d)$ pairs up to $m=128$ (\path{UpperCertHighRank.lean}).\qedhere
+and in particular for any single distribution $\mu$ and any positive weights $v_\omega>0$, $H(\mu)\le \log\sum_{\omega\in\Omega} v_\omega - \sum_{\omega\in\Omega}\mu(\omega)\log v_\omega$.
 \end{enumerate}
+\end{prop}
+
+\begin{proof}
+Part~(1) is proved directly in \texttt{Binary\allowbreak Scalar\allowbreak Products\allowbreak Core.lean} and \texttt{Binary\allowbreak Scalar\allowbreak Products.lean} by induction on $d$ and splitting coordinates, following \cite{KW22}. Part~(2) follows by choosing $d$ coordinate projections that form an affine basis of $X$; since each coordinate takes values in $\{0,1\}$, restricting to those $d$ coordinates maps $X$ bijectively onto a full-dimensional subset of $\{0,1\}^d$ (\path{exists_cube_iso_of_boolAffineRank}). For part~(3), by concavity of $\log$ (Jensen's inequality) applied to the positive weights $q(\omega):=\exp(\sum_i w_i\psi_i(\pi_i(\omega)))/Z$ where $Z=\sum_{\omega}\exp(\sum_i w_i\psi_i(\pi_i(\omega)))$, for any probability measure $\mu$ on $\Omega$,
+\[
+  0 = \log 1 = \log\sum_{\omega:\mu(\omega)>0}\mu(\omega)\frac{q(\omega)}{\mu(\omega)}
+  \ge \sum_{\omega:\mu(\omega)>0}\mu(\omega)\log\frac{q(\omega)}{\mu(\omega)}
+  = H(\mu) + \sum_{i\in I} w_i\EE_\mu[\psi_i\circ\pi_i] - \log Z.
+\]
+Applying this argument to positive marginal trial potentials $v_i(\pi_i(\omega))>0$ yields the weighted multi-marginal bound~\eqref{eq:variational-lse} (\path{variational_entropy_le_log_sum}).
 \end{proof}
 
-\subsection{Active shapes and the \texorpdfstring{$16{,}384$}{16,384}-state transfer contraction}
+\subsection{Universal \texorpdfstring{$15$}{15}-projection entropy caps}
 
-Order the two children of every internal node of a prefix tree so that the left child splits at a larger or equal scale than the right child ($t_{u0}\ge t_{u1}$, so ``right active implies left active'' at every threshold $s$). Integrating the $15$ weak entropy inequalities over scale $s$ yields, at every internal node $u$, a linear price inequality
-\begin{equation}\label{eq:local-price}
-  \sum_{|s|\le 6} b_s\, t_{us} \le (1+\varepsilon)\, t_u
+Consider a finite set $X\subseteq\{0,1\}^r$ of cardinality $|X|\le 128$ partitioned into eight subsets $a_{11},a_{12},a_{21},a_{22},b_{11},b_{12},b_{21},b_{22}$ arranged as the leaves of a depth-$3$ binary tree:
+\begin{itemize}
+\item root $X = (a_{11}\cup a_{12}\cup a_{21}\cup a_{22})\cup(b_{11}\cup b_{12}\cup b_{21}\cup b_{22})$;
+\item $2$ children $X_0 = a_{11}\cup a_{12}\cup a_{21}\cup a_{22}$ and $X_1 = b_{11}\cup b_{12}\cup b_{21}\cup b_{22}$;
+\item $4$ grandchildren $X_{00}=a_{11}\cup a_{12}$, $X_{01}=a_{21}\cup a_{22}$, $X_{10}=b_{11}\cup b_{12}$, $X_{11}=b_{21}\cup b_{22}$;
+\item $8$ great-grandchildren $a_{11},\dots,b_{22}$.
+\end{itemize}
+Assume that every sibling pair at depths $0,1,2$ is coordinate-separated whenever both siblings are nonempty (meaning some coordinate in $\{1,\dots,r\}$ separates the left subset from the right subset). For any subset $Y\subseteq X$ and any probability distribution $p$ on $\mathrm{Aff}_{\{0,1\}}(X)/\langle\mathbf 1\rangle$ (which identifies the two constant functions $0,1$ and keeps every nonconstant Boolean affine form distinct), define the \emph{node deficit}
+\[
+  \delta(Y;p) := H\bigl(p|_Y\bigr) - \affrank(Y),
+\]
+where $p|_Y$ is the pushforward law of $\varphi\mapsto \varphi|_Y\pmod{\langle\mathbf 1\rangle}$. Form the weighted $15$-projection deficit functional (scaled by $5$ to clear denominators):
+\begin{equation}\label{eq:fifteen-functional}
+  \Phi_{15}(p) := 5\Bigl(\delta(X;p) + \sum_{|s|=1}\delta(X_s;p) + \sum_{|s|=2}\delta(X_s;p)\Bigr)
+  + 3\sum_{|s|=3}\delta(X_s;p).
 \end{equation}
-for fixed nonnegative rational coefficients $(b_s)$ (provided the uniform local slack is bounded by $\varepsilon t_u$). The dynamic program over all admissible depth-$6$ active occupancy shapes (\path{UpperCertShapes/ShapesMaster.lean}) verifies that every reachable configuration respects the certified price budget \path{active_shape_depth6_budget}.
 
-Iterating~\eqref{eq:local-price} along a binary tree defines multiplicative path weights $F(w)$ on words $w\in\{0,1\}^*$. Let $\sigma := 193/500 = 0.386$, so that $p := \frac{\sigma}{1-\sigma} = \frac{193}{307}$.
+\begin{thm}[Universal $15$-projection entropy cap]\label{thm:fifteen-cap}
+For every $r\ge 1$, every coordinate-split $8$-part partition of $X\subseteq\{0,1\}^r$ with $|X|\le 128$, and every probability distribution $p$ on $\mathrm{Aff}_{\{0,1\}}(X)/\langle\mathbf 1\rangle$,
+\[
+  \Phi_{15}(p) \le \frac{\mathrm{Cap}_{15}\bigl(|a_{11}|,|a_{12}|,|a_{21}|,|a_{22}|,|b_{11}|,|b_{12}|,|b_{21}|,|b_{22}|\bigr)}{U_{\mathrm{cap}}},
+\]
+where $\mathrm{Cap}_{15}$ is the explicit integer cap table in \path{UpperCertTables.lean} and $U_{\mathrm{cap}}=10^7$.
+\end{thm}
+
+\begin{proof}
+We divide into low-rank ($d:=\affrank(X)\le 4$) and high-rank ($d\ge 5$) cases.
+
+\emph{Case 1: Low rank ($d\le 4$).} By Proposition~\ref{prop:bsp-var}(2), $X$ is affinely isomorphic to a full-dimensional subset of the $d$-cube $\{0,1\}^d$. Acting by the hyperoctahedral symmetry group $(\ZZ/2)^d\rtimes S_d$ (coordinate reflections and permutations), every full-dimensional subset of $\{0,1\}^d$ is equivalent to one of finitely many canonical orbit representatives: $1$ orbit for $d=1$, $2$ for $d=2$, $3$ for $d=3$, and $141$ orbits for $d=4$ (plus degenerate lower-dimensional orbits). For each orbit and every valid coordinate-split partition of it, exact integer arithmetic (valid by Hadamard's determinant bound $\le 56$ for $5\times 5$ $\{0,1\}$-matrices) enumerates $\mathrm{Aff}_{\{0,1\}}(X)/\langle\mathbf 1\rangle$, and positive rational trial vectors verify~\eqref{eq:variational-lse} via finite Taylor lower bounds on $\exp$ across $32$ parallel Lean kernel modules (\path{UpperCertLowRank/Chunk4_*} and \path{universal_coord_fifteen_cap} in \path{UpperCertLowRank/Master.lean}).
+
+\emph{Case 2: High rank ($d\ge 5$).} Write $J_7(u)$ for the $7$-projection functional (parent + $2$ children + $4$ grandchildren). Expanding the weights in~\eqref{eq:fifteen-functional} gives the exact identity
+\[
+  \frac{1}{5}\Phi_{15}(p) = \frac{2}{5} J_7(X) + \frac{3}{5}\Bigl(\delta(X;p) + J_7(X_0) + J_7(X_1)\Bigr).
+\]
+At full simplex rank ($|X|=d+1$), quotienting by constants gives parent-to-child fiber sizes $3$, $2$, or $1$ according as both, one, or neither child restriction is constant, yielding the sharp simplex fiber entropy bound (\path{simplex_pair_entropy_bound}). Combining Proposition~\ref{prop:bsp-var}(1) with the recursive $7$-projection and $15$-projection bounds over all admissible $(|X|,d)$ pairs with $d\ge 5$ and $|X|\le 128$ (\path{highrank_fifteen_cap_of_d4} in \path{UpperCertHighRank.lean}) closes the high-rank case and establishes \path{universal_fifteen_cap_proved}.
+\end{proof}
+
+\subsection{Contracted depth-\texorpdfstring{$6$}{6} prefix trees and the \texorpdfstring{$193/500$}{193/500} transfer contraction}
+
+Let $S$ be a finite set of atoms equipped with strictly increasing scales $s(a)>0$, and let $B_1,\dots,B_k\subseteq S$ ($k\ge 2$) be $k$ pairwise distinct subsets. Ordering the atoms of $S$ in decreasing order of scale $a_1>a_2>\cdots>a_N$ represents each $B_i$ as a bit string of length $N$. Contracting every non-branching chain produces a full binary \emph{prefix tree} $T$ with $k$ leaves and $k-1$ internal vertices; each internal vertex $u$ is labeled by its split scale $t_u\ge 0$ (the scale of the largest atom where the left and right subtrees of $u$ disagree). At every internal vertex $u$, place the child with the larger split scale on the left ($t_{u0}\ge t_{u1}$, setting $t_v:=0$ at leaves), ensuring that ``right child active implies left child active'' at every threshold $s$.
+
+Fix any internal vertex $u$ of $T$. Truncate the subtree rooted at $u$ at edge distance $6$ below $u$ (stopping any branch early if it hits a leaf of $T$), and pick one leaf representative from each resulting boundary component. This yields a set $X_u$ of at most $2^7=128$ rows (organized into $8$ great-grandchild groups at depth $3$ below $u$). For every threshold $s\in(0,t_u)$, two representatives in $X_u$ differ above scale $s$ if and only if their lowest common ancestor $v$ in the retained depth-$6$ subtree satisfies $t_v>s$. Thus the visible row count above $s$ equals $1$ plus the number of active retained splits, and at every scale $s$ all active sibling pairs are separated by their split atom coordinate.
+
+\begin{prop}[Depth-$6$ active-shape local price inequality]\label{prop:local-price}
+Let $g:=986123/10^7$ be the fundamental two-row deficit constant (\path{gBudget}). Suppose that at an internal vertex $u$ of $T$, for every one of the $15$ sub-collections $Y\subseteq X_u$ (root, $2$ children, $4$ grandchildren, $8$ great-grandchildren), the integrated deficit over $(0,t_u)$ obeys the $\varepsilon$-slack lower bound
+\begin{equation}\label{eq:integrated-slack}
+  \int_0^{t_u} \delta\bigl(Y_{>s};\, \mu_s\bigr)\,ds \ge -\varepsilon\, g\, t_u
+\end{equation}
+for some probability laws $\mu_s$ supported on $\mathrm{Aff}_{\{0,1\}}(X_{u,>s})/\langle\mathbf 1\rangle$. Then there exist fixed nonnegative rational price coefficients $(b_w)_{1\le |w|\le 6}$ (depending only on the depth-$6$ table in \path{UpperCertShapes}) such that
+\begin{equation}\label{eq:local-price}
+  \sum_{1\le |w|\le 6} b_w\, t_{uw} \le (1 + C_{\mathrm{sl}}\varepsilon)\, t_u.
+\end{equation}
+\end{prop}
+
+\begin{proof}
+At every scale $s\in(0,t_u)$ (outside the measure-zero set of split times), Theorem~\ref{thm:fifteen-cap} upper-bounds $\Phi_{15}(\mu_s)$ in terms of the active occupancy counts of the $8$ great-grandchild groups at scale $s$. Because the left child is always active whenever the right child is active, the indicator vector of active retained splits at depth $\le 6$ traces an admissible active shape. The dynamic program in \path{UpperCertShapes/ShapesMaster.lean} (\path{active_shape_depth6_budget}) checks every admissible depth-$6$ active occupancy shape and verifies the pointwise inequality
+\[
+  \frac{\mathrm{Cap}_{15}(\text{shape}(s))}{U_{\mathrm{cap}}} + 5 g\sum_{1\le |w|\le 6} b_w\,\mathbf{1}_{s < t_{uw}} \le 5 g
+\]
+(noting that at scale $s$, the root split is active on all of $(0,t_u)$ while each descendant $uw$ is active on $(0,t_{uw})$). Combining this pointwise bound with Theorem~\ref{thm:fifteen-cap}, integrating over $s\in(0,t_u)$, and inserting~\eqref{eq:integrated-slack} for each of the $15$ projections (total slack at most $5(7)+3(8)=59$ times $\varepsilon g t_u$) cancels $5g$ and yields~\eqref{eq:local-price} (\path{pointwise_shape_budget}, \path{prefixTree_pointwise_budget}).
+\end{proof}
+
+Iterating~\eqref{eq:local-price} (with relaxed coefficients $b'_w := b_w/(1+\varepsilon_0)$ for $\varepsilon_0=10^{-6}$) along a binary tree defines multiplicative segmentation path weights $F_{\varepsilon_0}(w)$ on words $w\in\{0,1\}^*$ via the $6$-delay impulse recursion. Set $\sigma:=193/500=0.386$, so that $p:=\frac{\sigma}{1-\sigma}=\frac{193}{307}$.
 
 \begin{thm}[Transfer contraction and prefix-tree $\sigma$-power sum bound]\label{thm:prefix-tree-bound}
 \leavevmode
 \begin{enumerate}
-\item \textup{($14$-bit transfer contraction.)} There exist positive rational weights $W(v)$ on the $2^{14}=16{,}384$ trailing $14$-bit histories $v\in\{0,1\}^{14}$ such that for every word $w$ of length $\ge 14$, the weighted inverse-$p$-th-power step operator contracts strictly by a factor $< 1 - 5\cdot 10^{-5}$.
-\item \textup{(Geometric decay of inverse powers.)} Even after replacing each local price by $b_s/(1+\varepsilon)$ with $\varepsilon=10^{-6}$, there exist constants $C_0>0$ and $r\in(0,1)$ such that for every depth $j\ge 0$,
+\item \textup{($14$-bit transfer contraction.)} There exist positive rational weights on the $2^{14}=16{,}384$ trailing $14$-bit histories $v\in\{0,1\}^{14}$ and $4{,}841$ certified ratio ceilings (\path{UpperCertTransfer/Hist0..3}, \path{Ratios0..3}) such that every word $w$ of length $\ge 14$ contracts under the weighted inverse-$p$-th-power step operator by a factor $\le 99999/100000$ (\path{F_seg_step_contraction}).
+\item \textup{(Geometric decay of inverse powers.)} With $\varepsilon_0=10^{-6}$ and $\rho_{\mathrm{tr}}:=\frac{99999}{100000}\bigl(\frac{1000001}{1000000}\bigr)^{193/307}<1$, there exists a constant $C_{\mathrm{tr}}>0$ such that for every depth $j\ge 0$,
 \[
-  \sum_{|w|=j} F_\varepsilon(w)^{-\sigma/(1-\sigma)} \le C_0 r^j.
+  \sum_{|w|=j} F_{\varepsilon_0}(w)^{-\sigma/(1-\sigma)} \le C_{\mathrm{tr}}\,\rho_{\mathrm{tr}}^j.
 \]
-\item \textup{(Prefix-tree $\sigma$-power bound.)} Consequently, there exists a deterministic constant $C_{\mathrm{tree}}>0$ such that for every finite binary prefix tree with internal node labels $t_u\ge 0$ obeying the $\varepsilon$-relaxed depth-$6$ local price inequalities~\eqref{eq:local-price} at every internal node,
+\item \textup{(Prefix-tree $\sigma$-power bound.)} Consequently, there exists a deterministic constant $C_{\mathrm{tree}}>0$ such that for every finite binary prefix tree $T$ with internal vertex labels $t_u\ge 0$ obeying~\eqref{eq:local-price} with $C_{\mathrm{sl}}\varepsilon\le\varepsilon_0$ at every internal vertex,
 \[
   \sum_{u\text{ internal}} t_u^{\sigma} \le C_{\mathrm{tree}}\, t_{\mathrm{root}}^{\sigma}.
 \]
@@ -582,65 +872,143 @@ Iterating~\eqref{eq:local-price} along a binary tree defines multiplicative path
 \end{thm}
 
 \begin{proof}
-Part~(1) is verified directly on all $16{,}384$ states in \path{UpperCertTransfer/TransferMaster.lean} (\path{F_seg_step_contraction}), giving part~(2) (\path{F_seg_inv_rpow_sum_le}). For part~(3), telescoping~\eqref{eq:local-price} gives $\sum_{|w|=j} F_\varepsilon(w) t_w \le t_{\mathrm{root}}$ at every depth $j$. Applying H\"older's inequality with conjugate exponents $(1/\sigma,\, 1/(1-\sigma))$ at depth $j$ yields
+Part~(1) is verified directly on all $16{,}384$ states in \path{UpperCertTransfer/TransferMaster.lean} (\path{checkHistAll_ok}, \path{F_seg_step_contraction}), and multiplying by $(1+\varepsilon_0)^{p}$ per step gives part~(2) (\path{F_seg_inv_rpow_sum_le}), where $\rho_{\mathrm{tr}}<1$ since $(99999/100000)\cdot 1.000001 < 1$. For part~(3), telescoping~\eqref{eq:local-price} across generations (\path{telescoping_first_passage}) shows that $\sum_{|w|=j} F_{\varepsilon_0}(w)\,t_w \le t_{\mathrm{root}}$ for every depth $j\ge 0$ (assigning $t_w=0$ to absent nodes). Applying H\"older's inequality with conjugate exponents $1/\sigma$ and $1/(1-\sigma)$ at depth $j$ yields
 \[
   \sum_{|w|=j} t_w^\sigma
-  \le \biggl(\sum_{|w|=j} F_\varepsilon(w) t_w\biggr)^\sigma
-      \biggl(\sum_{|w|=j} F_\varepsilon(w)^{-\sigma/(1-\sigma)}\biggr)^{1-\sigma}
-  \le t_{\mathrm{root}}^\sigma\,(C_0 r^j)^{1-\sigma}.
+  \le \biggl(\sum_{|w|=j} F_{\varepsilon_0}(w)\,t_w\biggr)^\sigma
+      \biggl(\sum_{|w|=j} F_{\varepsilon_0}(w)^{-\sigma/(1-\sigma)}\biggr)^{1-\sigma}
+  \le t_{\mathrm{root}}^\sigma\,(C_{\mathrm{tr}}\,\rho_{\mathrm{tr}}^j)^{1-\sigma}.
 \]
-Summing the convergent geometric series over $j\ge 0$ gives $\sum_u t_u^\sigma \le C_{\mathrm{tree}} t_{\mathrm{root}}^\sigma$.
+Summing the convergent geometric series $\sum_{j=0}^\infty \rho_{\mathrm{tr}}^{(1-\sigma)j} = (1-\rho_{\mathrm{tr}}^{1-\sigma})^{-1}$ yields $\sum_u t_u^\sigma \le C_{\mathrm{tree}}\, t_{\mathrm{root}}^\sigma$ (\path{prefix_tree_sigma_sum_bound}).
 \end{proof}
 
 \section{Uniform empirical pivot lemma and proof of \texorpdfstring{Theorem~\ref{thm:main}}{Theorem 1.2}}\label{sec:pivot}
 
-\subsection{General Bernoulli atom models and the uniform empirical pivot lemma}
+\subsection{Bernoulli atom models and the uniform empirical pivot lemma}
 
-To treat the FGK integer model, typical integers, permutations, and finite-field polynomials simultaneously, we work with an abstract Bernoulli atom model.
+To treat the FGK integer model, typical integers, permutations, and finite-field polynomials in one unified framework, we use the following axiomatization (matching \path{AtomModel} in \path{EmpiricalPivotCore.lean} verbatim).
 
 \begin{defn}\label{defn:atom-model}
-An \emph{atom model} $\mathcal{M}$ consists of:
-\begin{itemize}
-\item for each scale index $J\in\NN$, a finite universe $U_J$ of atoms;
-\item a real scale function $s(a)\ge 0$ and selection probability $p(a)\in[0,1)$ for each atom $a$, with independent Bernoulli distribution $w_{\mathcal M}(S)=\prod_{a\in S} p(a)\prod_{a\in U_J\setminus S}(1-p(a))$ on $S\subseteq U_J$;
-\item uniform interval-odds control: $\sum_{a : s(a)\in[x,x+L]} \frac{p(a)}{1-p(a)} \le C_{\mathrm{odds}}(L)\,e^{-x}$ for $x\ge 0$;
-\item square-shell expectation control: partitioning scales into shells $S_j = \{a : j^2 \le s(a) < (j+1)^2\}$ of width $2j+1$, the expected shell size satisfies $\bigl|\sum_{a\in S_j} p(a) - (2j+1)\bigr| \le C_{\mathrm{sh}}$.
-\end{itemize}
-For any finite set $S$ of atoms, its \emph{unit-interval concentration} is
+An \emph{atom model} $\Mcal$ consists of functions $w:\NN\to\RR_{\ge 0}$ (weights), $p:\NN\to[0,1)$ (inclusion probabilities), finite square-shell sets $S_j\subseteq\NN$ ($j\in\NN$), and constants $C_{\mathrm{od}},C_{\mathrm{sh}}>0$ such that:
+\begin{enumerate}
+\item whenever $p(n)>0$, $w(n)>1$, and $w$ is strictly increasing on $\{n:p(n)>0\}$;
+\item $n\in S_j \iff p(n)>0\text{ and } j^2 < \log w(n) \le (j+1)^2$;
+\item \textup{(Interval-odds bound)} for all $T\in\NN$, $b\ge 1$, $y\ge e^b$, and $W>0$,
 \[
-  \Delta_{\mathcal M}(S) := \max_{u\in\RR}\#\biggl\{B\subseteq S : u < \sum_{a\in B} e^{s(a)} \le u+1\biggr\}.
+  \sum_{n\in\bigcup_{j=0}^T S_j} \mathbf{1}_{y\le w(n)\le y+W}\,\frac{p(n)}{1-p(n)} \le C_{\mathrm{od}}(W+1)e^{-b};
+\]
+\item \textup{(Square-shell mean bound)} for all $j\in\NN$, $\bigl|\sum_{n\in S_j} p(n) - (2j+1)\bigr| \le C_{\mathrm{sh}}$.
+\end{enumerate}
+For any horizon $J\in\NN$, let $U_J:=\bigcup_{j=0}^{J-1} S_j$ and equip $2^{U_J}$ with the independent Bernoulli distribution $w_{\Mcal}(S)=\prod_{n\in S}p(n)\prod_{n\in U_J\setminus S}(1-p(n))$. For any finite $S\subseteq\NN$, define its \emph{unit-interval concentration}
+\[
+  \Delta_{\Mcal}(S) := \max_{u\in\RR}\#\biggl\{B\subseteq S : u < \sum_{n\in B} w(n) \le u+1\biggr\}.
 \]
 \end{defn}
 
-The key probabilistic engine behind both the global bound $\beta_k\le k^{-500/193}$ and Theorem~\ref{thm:typical-objects} is the following uniform empirical pivot bound.
+We prove the uniform empirical pivot lemma through three elementary self-contained lemmas.
 
-\begin{thm}[Uniform empirical pivot lemma]\label{thm:empirical-pivot}
-Let $\mathcal{M}$ be an atom model (Definition~\ref{defn:atom-model}) and fix $M=128$ and $\varepsilon=10^{-6}$. For each integer root scale $b\ge 1$, let $\mathrm{Bad}_b$ be the event that either some square shell $S_j$ ($j\le\sqrt{b}+2$) deviates abnormally from its mean width $2j+1$, or there exists a tuple of $m\le M$ subsets $B_1,\dots,B_m\subseteq S\cap\{a : s(a)<b+1\}$ whose sums lie in a unit interval and whose empirical shell entropy falls short of the integrated affine dimension by more than $\varepsilon b$. Then there exist constants $C_1,c_1>0$ (depending only on the model parameters) such that for all $b\ge 1$,
+\begin{lem}[Bernstein square-shell concentration]\label{lem:shell-conc}
+In any atom model $\Mcal$, let $N_j(S):=|S\cap S_j|$ be the random occupancy of shell $S_j$. For every $\eta\in(0,1]$ and every $j\ge 0$,
 \[
-  \PP_{\mathcal M}(\mathrm{Bad}_b) \le C_1 e^{-c_1 b}.
+  \PP_{\Mcal}\Bigl(\bigl|N_j(S) - (2j+1)\bigr| > C_{\mathrm{sh}} + \eta(2j+1)\Bigr)
+  \le C_s\exp\bigl(-c_s\eta^2(2j+1)\bigr)
 \]
-Consequently, there exist constants $C_\Delta, c_\Delta>0$ such that for all integers $B\ge 1$ and all $t\ge 0$, letting $U_B$ be the universe covering scale $B$,
+for constants $C_s,c_s>0$ depending only on $C_{\mathrm{sh}}$ (\path{shell_concentration_exp_tail}).
+\end{lem}
+
+\begin{proof}
+For any $\lambda\in(0,1]$, independence of the Bernoulli indicators $\mathbf{1}_{n\in S}$ ($n\in S_j$) gives
+\[
+  \EE_{\Mcal}\bigl[e^{\lambda N_j(S)}\bigr]
+  = \prod_{n\in S_j}\bigl(1 + p(n)(e^\lambda-1)\bigr)
+  \le \exp\Bigl((e^\lambda-1)\sum_{n\in S_j} p(n)\Bigr).
+\]
+Using $e^\lambda - 1 \le \lambda + \lambda^2$ on $(0,1]$ and $\sum_{n\in S_j} p(n)\le (2j+1)+C_{\mathrm{sh}}$, Markov's inequality at $\lambda=\eta/2$ yields the upper tail; the same calculation with $e^{-\lambda}-1\le -\lambda+\lambda^2/2$ yields the lower tail.
+\end{proof}
+
+\begin{lem}[Multinomial entropy counting bound]\label{lem:multinomial-ent}
+Let $A$ be a finite set of size $N$ and $\Gamma$ a finite alphabet. For any tuple of nonnegative counts $(n_\alpha)_{\alpha\in\Gamma}$ with $\sum_{\alpha\in\Gamma} n_\alpha = N$, the number of functions $\theta:A\to\Gamma$ with $|\theta^{-1}(\alpha)|=n_\alpha$ for every $\alpha\in\Gamma$ satisfies
+\[
+  \#\bigl\{\theta:A\to\Gamma : |\theta^{-1}(\alpha)|=n_\alpha\ \forall\alpha\bigr\}
+  \le \exp\biggl(N\log N - \sum_{\alpha : n_\alpha > 0} n_\alpha\log n_\alpha\biggr).
+\]
+\end{lem}
+
+\begin{proof}
+Put $p_\alpha:=n_\alpha/N$ (with $0^0=1$ and $\sum_\alpha p_\alpha=1$). Expanding $1 = (\sum_\alpha p_\alpha)^N = \sum_{\theta:A\to\Gamma}\prod_{a\in A} p_{\theta(a)}$ and retaining only those $\theta$ with exact counts $(n_\alpha)$, each retained $\theta$ contributes $\prod_{\alpha} p_\alpha^{n_\alpha} = \exp\bigl(\sum_{\alpha:n_\alpha>0} n_\alpha\log(n_\alpha/N)\bigr)$. Dividing $1$ by this common value gives the claimed inequality (\path{card_assignments_le_exp_entropy}).
+\end{proof}
+
+\begin{lem}[Greedy pivots and invertible $\{-1,0,1\}$ minor]\label{lem:greedy-pivots}
+Let $S$ be a finite set of atoms ordered by strictly increasing scale $s(a)=\log w(a)$, and let $B_1,\dots,B_m\subseteq S$ ($2\le m\le M$) be distinct subsets whose weights $\sum_{a\in B_i} w(a)$ all lie in a common unit interval $(u,u+1]$. Encode each $a\in S$ by its difference vector $z(a)\in\{-1,0,1\}^{m-1}$ with $z_i(a)=\mathbf{1}_{a\in B_{i+1}}-\mathbf{1}_{a\in B_1}$. Traversing $S$ in decreasing order of scale, greedily select $a\in S$ as a \emph{pivot} whenever $z(a)$ does not lie in the $\QQ$-span of $\{z(a'): a'>a\}$. Let $P=\{a_1,\dots,a_r\}$ be the resulting set of pivots. Then:
+\begin{enumerate}
+\item $r\le m-1$, and for every threshold $s\ge 0$, the affine rank of the set of prefix vectors $\{B_i\cap\{a:s(a)>s\}\}_{i=1}^m$ equals $\#\{a\in P : s(a)>s\}$; consequently, integrating this rank over $s\in[0,b]$ gives $\sum_{i=1}^r \min(s(a_i),b)$.
+\item Every non-pivot $a\in S\setminus P$ has $z(a)$ expressible as an affine function of the prefix histories above $s(a)$ (so the empirical distribution of $z(a)$ on every shell without pivots is supported on $\mathrm{Aff}_{\{0,1\}}(Y_{>s})/\langle\mathbf 1\rangle$).
+\item There exist $r$ rows $i_1,\dots,i_r\in\{1,\dots,m-1\}$ such that the $r\times r$ submatrix $A=(z_{i_\ell}(a_q))_{1\le\ell,q\le r}\in\{-1,0,1\}^{r\times r}$ is invertible. Consequently, given the remainder set $S':=S\setminus P$ and the assignments $z|_{S'}$ and $z|_P$, each pivot weight $w(a_q)$ ($1\le q\le r$) is confined to a deterministic real interval of width at most $2\cdot r!$ determined solely by $S'$, $z|_{S'}$, and $z|_P$.
+\end{enumerate}
+\end{lem}
+
+\begin{proof}
+Parts~(1) and~(2) follow directly from linear independence of greedy pivots and rank-nullity: at scale $s$, the space spanned by $\{z(a):s(a)>s\}$ has dimension equal to the number of pivots above $s$, which equals the affine rank of the $m$ restricted indicator rows (\path{rank_projGe_bounds_and_nonpivot_affine}, \path{boolAffineRank_projGt_eq_card_pivots}). For part~(3), the $r$ pivot columns $z(a_1),\dots,z(a_r)\in\QQ^{m-1}$ are linearly independent, so $A$ has a nonsingular $r\times r$ submatrix with integer entries in $\{-1,0,1\}$ and hence $|\det A|\ge 1$. For each row $i_\ell$, the unit-interval assumption gives $\bigl|\sum_{a\in S} w(a) z_{i_\ell}(a)\bigr|\le 1$, so the pivot vector $\bm w_P=(w(a_1),\dots,w(a_r))^T$ satisfies
+\[
+  \bigl\|A\bm w_P + \bm c(S',z|_{S'})\bigr\|_\infty \le 1,
+\]
+where $\bm c(S',z|_{S'})$ is completely determined by $S'$ and $z|_{S'}$. Multiplying by $A^{-1} = (\det A)^{-1}\operatorname{adj}(A)$ and using that every cofactor of an $r\times r$ $\{-1,0,1\}$-matrix has absolute value at most $(r-1)!$ (by Leibniz's formula) gives $|(A^{-1})_{q,\ell}|\le (r-1)!$, whence
+\[
+  \bigl|w(a_q) + (A^{-1}\bm c)_q\bigr| \le \sum_{\ell=1}^r |(A^{-1})_{q,\ell}| \le r\cdot (r-1)! = r!,
+\]
+confining $w(a_q)$ to a deterministic interval of width $2\cdot r!$ (\path{exists_invertible_pivot_minor}).
+\end{proof}
+
+\begin{thm}[Uniform empirical pivot lemma and model concentration tail]\label{thm:empirical-pivot}
+Let $\Mcal$ be an atom model (Definition~\ref{defn:atom-model}), fix $M=128$, and fix any slack tolerance $\varepsilon>0$.
+\begin{enumerate}
+\item For each integer root scale $b\ge 1$, let $\mathrm{Bad}_b$ be the event on $U_{\lfloor\sqrt{b}\rfloor+2}$ that either some shell $S_j$ ($j\le\sqrt{b}+1$) violates $|N_j(S)-(2j+1)|\le \delta_{\mathrm{sh}}(2j+1)+C_{\mathrm{sh}}$, or there exists a tuple of $2\le m\le M$ distinct subsets of $S\cap\{a:s(a)<b+1\}$ whose weights lie in a unit interval and whose empirical shell entropy falls short of the integrated affine rank by more than $\varepsilon b$. Then there exist constants $C_1,c_1>0$ (depending only on $\Mcal, M, \varepsilon$) such that for every $b\ge 1$,
+\[
+  \PP_{\Mcal}(\mathrm{Bad}_b) \le C_1 e^{-c_1 b}.
+\]
+\item Consequently, taking $\sigma=193/500$, there exist constants $C_\Delta, c_\Delta>0$ (depending only on $\Mcal$) such that for every integer $B\ge 1$ and every $t\ge 0$, letting $U_B:=\bigcup_{j=0}^{\lfloor\sqrt{B}\rfloor+1} S_j$,
 \begin{equation}\label{eq:model-conc-tail}
-  \PP_{\mathcal M}\Bigl(\Delta_{\mathcal M}(S\cap U_B) > e^t (1+B)^{\sigma}\Bigr) \le C_\Delta e^{-c_\Delta t},
+  \PP_{\Mcal}\Bigl(\Delta_{\Mcal}(S\cap U_B) > e^t (1+B)^{\sigma}\Bigr) \le C_\Delta e^{-c_\Delta t}.
 \end{equation}
-where $\sigma=193/500$.
+\end{enumerate}
 \end{thm}
 
-\begin{proof}[Outline of the verified proof]
-Fix $m\le M$ subsets $B_1,\dots,B_m$ with sums in a unit interval, and encode each atom $a$ by its difference vector $z(a)\in\{-1,0,1\}^{m-1}$ relative to the first row $B_1$ (eliminating the unknown unit interval offset). Order the atoms by decreasing scale and greedily extract $r\le m-1$ linearly independent nonzero pivot columns $a_1,\dots,a_r$ at scales $s_1\ge\cdots\ge s_r$.
-\begin{enumerate}
-\item \emph{Invertible minor and odds product.} The $r\times r$ pivot submatrix has integer entries in $\{-1,0,1\}$ and nonzero determinant, so its inverse has entries bounded solely in terms of $M$. Given the remainder set $S'=S\setminus\{a_1,\dots,a_r\}$ and the assignment $z|_{S'}$, each missing pivot $e^{s_i}$ is confined to a prescribed real interval of length $O_M(1)$. Because atoms are independent Bernoulli variables, summing over feasible pivots multiplies $\PP_{\mathcal M}(S')$ by at most $\prod_{i=1}^r C_M e^{-\lfloor s_i\rfloor}$.
-\item \emph{Entropy counting and pivot deletion.} For a fixed empirical shell histogram on $S'$ across $O(\sqrt{b})$ shells, the number of compatible assignments $z|_{S'}$ is at most $\exp(\sum_j n_j H'_j)$. Deleting a single pivot decreases the unnormalized entropy $N\log N-\sum_\alpha n_\alpha\log n_\alpha$, so an entropy deficit of $\ge\varepsilon b$ on $S$ forces a deficit $\ge\varepsilon b - O_M(1)$ on $S'$. Summing over the $\exp(O_M(\sqrt{b}\log(2+b)))$ shell histograms and pivot scale floors yields $\PP_{\mathcal M}(\mathrm{Bad}_b)\le C_1 e^{-c_1 b}$ (\path{pivot_entropy_exp_tail} in \path{EmpiricalPivotCore.lean}).
-\item \emph{Tree bridging.} On the good event $\bigcap_{b\ge B_0}\mathrm{Bad}_b^c$, every prefix tree with internal labels $\ge B_0$ obeys the $\varepsilon$-relaxed depth-$6$ local price inequalities~\eqref{eq:local-price} (the $O_M(1)$ pivot shells contribute at most $O_M(\sqrt{b})$ error, absorbed into $\varepsilon b$ for $b\ge B_0$). Pruning at the random cutoff $B_0$ costs at most $2^{|S\cap\{s<B_0\}|}$ continuations, while Theorem~\ref{thm:prefix-tree-bound}(3) bounds the number of leaves above $B_0$ by $O((1+B)^\sigma)$. Combining the exponential tails of $B_0$ and $|S\cap\{s<B_0\}|$ gives~\eqref{eq:model-conc-tail} (\path{model_concentration_exp_tail} in \path{EmpiricalPivotBridge.lean}).\qedhere
-\end{enumerate}
+\begin{proof}
+\emph{Part~(1).} By Lemma~\ref{lem:shell-conc}, controlling the shell-deviation sum over $j\le\sqrt{b}+1$ yields an event of failure probability $O(e^{-c' b})$ on which $|S\cap U_{\lfloor\sqrt{b}\rfloor+2}|\le 3b$. Classify any violating $m$-tuple ($2\le m\le M$) by:
+\begin{itemize}
+\item the size $m\le M$ and pivot rank $r\le m-1$;
+\item the $r$ pivot difference vectors $z|_P\in\{-1,0,1\}^{(m-1)r}$ and the integer floors $f_q:=\lfloor s(a_q)\rfloor\in\{0,\dots,b\}$;
+\item the exact empirical histogram $(n_{j,\alpha})$ of $z|_{S'}$ on each of the $J\le\sqrt{b}+2$ shells $S_j$ after deleting the $r$ pivots $P$.
+\end{itemize}
+Because there are $O(\sqrt{b})$ shells, at most $3^M$ difference alphabets $\alpha$, and shell counts $\le 3b$, the total number of choices for all classification data is at most $\exp\bigl(O_M(\sqrt{b}\log(2+b))\bigr)$.
+
+Fix one choice of classification data, and fix a remainder configuration $S'$ compatible with the shell counts $n'_j=\sum_\alpha n_{j,\alpha}$. By Lemma~\ref{lem:multinomial-ent}, the number of compatible assignments $z|_{S'}$ is at most $\exp\bigl(\sum_j(n'_j\log n'_j - \sum_\alpha n_{j,\alpha}\log n_{j,\alpha})\bigr)$. For each fixed $S'$ and $z|_{S'}$, Lemma~\ref{lem:greedy-pivots}(3) confines each missing pivot $w(a_q)$ to a deterministic interval $[y_q, y_q+2\cdot r!]$ at scale $\ge f_q$. Since $S=S'\cup P$ is formed by independent Bernoulli draws,
+\[
+  w_{\Mcal}(S'\cup P) = w_{\Mcal}(S')\prod_{q=1}^r \frac{p(a_q)}{1-p(a_q)}.
+\]
+Summing over all feasible tuples of distinct pivots $P$ and applying the interval-odds axiom of Definition~\ref{defn:atom-model}(3) to each factor independently gives a probability factor at most
+\[
+  \prod_{q=1}^r C_{\mathrm{od}}(2\cdot r! + 1)\, e^{-f_q} \le C_M \exp\biggl(-\sum_{q=1}^r f_q\biggr).
+\]
+Now check the effect of deleting a pivot on unnormalized shell entropy $\Phi(n):=N\log N - \sum_\alpha n_\alpha\log n_\alpha$: increasing one coordinate $n_\beta$ by $1$ changes $\Phi$ by $(N+1)\log(N+1)-N\log N - ((n_\beta+1)\log(n_\beta+1)-n_\beta\log n_\beta)\ge 0$ (since $x\mapsto (x+1)\log(x+1)-x\log x$ is increasing for $x\ge 0$ and $N\ge n_\beta$). Hence deleting all $r$ pivots can only \emph{decrease} $\sum_j\Phi(n_j)$, while rounding $s(a_q)$ to $f_q=\lfloor s(a_q)\rfloor$ loses at most $r\le M$. Therefore, an empirical entropy deficit $\ge\varepsilon b$ on $S$ implies
+\[
+  \sum_{j}\Phi(n'_j) - \sum_{q=1}^r f_q \le -\varepsilon b + O_M(\sqrt{b}),
+\]
+where the $O_M(\sqrt{b})$ absorbs replacing shell counts $n_j$ by shell widths $2j+1$ on the good-shell event. Multiplying by $w_{\Mcal}(S')$, summing over all $S'$ (which totals $\le 1$), and summing over the $\exp(O_M(\sqrt{b}\log(2+b)))$ classification classes yields $\PP_{\Mcal}(\mathrm{Bad}_b)\le C_1 e^{-c_1 b}$ for all $b\ge 1$ (\path{pivot_entropy_exp_tail}).
+
+\emph{Part~(2).} Fix $\varepsilon$ small enough that $C_{\mathrm{sl}}\varepsilon\le 10^{-6}$ in Proposition~\ref{prop:local-price}. For any integer cutoff $B_0\ge 1$, the event $\mathcal{G}_{B_0}:=\bigcap_{b\ge B_0}\mathrm{Bad}_b^c$ has complement probability $\PP_{\Mcal}(\mathcal{G}_{B_0}^c)\le \sum_{b\ge B_0} C_1 e^{-c_1 b}\le C_2 e^{-c_1 B_0}$ (\path{allGoodBins_exp_tail}). On $\mathcal{G}_{B_0}$, let $B_1,\dots,B_k\subseteq S\cap U_B$ have sums in a unit interval, and form their contracted binary prefix tree $T$. Pruning $T$ by keeping only internal vertices with split scale $t_u\ge B_0$ partitions the $k$ leaves into subtrees below scale $B_0$, each containing at most $2^{|S\cap\{s<B_0\}|}$ leaves, while the pruned tree $T_{\ge B_0}$ satisfies~\eqref{eq:integrated-slack} and hence~\eqref{eq:local-price} at every internal vertex (\path{local_slack_of_good_bin}). By Theorem~\ref{thm:prefix-tree-bound}(3), the number of internal vertices $k'-1$ of $T_{\ge B_0}$ satisfies
+\[
+  (k'-1) B_0^\sigma \le \sum_{u\in T_{\ge B_0}} t_u^\sigma \le C_{\mathrm{tree}}\,(B+1)^\sigma,
+\]
+so $k\le (1 + C_{\mathrm{tree}}(B+1)^\sigma)\,2^{|S\cap\{s<B_0\}|}$. Choosing $B_0\asymp t$ and combining the exponential tail of $\mathcal{G}_{B_0}^c$ with the Chernoff upper tail on $|S\cap\{s<B_0\}|$ (which has mean $\le B_0 + O(\sqrt{B_0})$) yields~\eqref{eq:model-conc-tail} (\path{model_concentration_exp_tail}).
 \end{proof}
 
 \subsection{Proof of \texorpdfstring{Theorem~\ref{thm:main}}{Theorem 1.2}}
 
-Instantiate Definition~\ref{defn:atom-model} with the FGK integer atom model $\mathcal{M}_{\FGK}$: atoms $a\ge 2$ with scale $s(a)=\log a$ and probability $p(a)=1/a$ (for which the interval-odds and square-shell conditions follow immediately from elementary harmonic-sum bounds in \path{PrimeEstimates.lean}).
+Instantiate Definition~\ref{defn:atom-model} with the FGK integer atom model $\Mcal_{\FGK}$: weights $w(n)=n$, probabilities $p(n)=1/n$ for $n\ge 2$ (and $0$ for $n\le 1$), and shells $S_j=\{n\ge 2 : j^2 < \log n \le (j+1)^2\}$. Elementary harmonic-sum bounds (\path{sum_inv_Icc_ge_log}, \path{sum_inv_Icc_le_log_add_one}, \path{harmonic_shell_diff} in \path{PrimeEstimates.lean}) verify Definition~\ref{defn:atom-model}(3)--(4) directly.
 
 \begin{thm}[Global upper bound on $\beta_k$]\label{thm:beta-upper}
-There exists a constant $C>0$ such that $(k-1)\beta_k^\sigma\le C$ for every integer $k\ge 2$. Consequently, for every integer $k\ge 2$,
+There exists an absolute constant $C>0$ such that $(k-1)\beta_k^\sigma\le C$ for every integer $k\ge 2$ ($\sigma=193/500$). Consequently, for every integer $k\ge 2$,
 \[
   \beta_k \le k^{-1/\sigma} = k^{-500/193} < 1,
 \]
@@ -648,96 +1016,214 @@ and $\zeta_+ \le \sigma = 193/500 = 0.386$.
 \end{thm}
 
 \begin{proof}
-Suppose $c\in(0,1)$ is $k$-achievable. For any $D>1$, if $\AAset\cap[D^c,D]$ contains $k$ distinct subsets with equal sums, their contracted binary prefix tree has $k-1$ internal nodes, all with scale $t_u\in[c\log D,\log D]$ (and root label $t_{\mathrm{root}}\le\log D$). On the event that all bins $b\ge\lfloor c\log D\rfloor$ are good in Theorem~\ref{thm:empirical-pivot}, Theorem~\ref{thm:prefix-tree-bound}(3) gives
+Fix $k\ge 2$ and suppose $c\in(0,1)$ is $k$-achievable. For any $D>1$ with $D^c>2$, the window $W_{c,D}=\NN^+\cap[D^c,D]$ is contained in $\{n\ge 2 : c\log D \le \log n \le \log D\}$, and the restriction of $\PP_{\FGK}$ to $W_{c,D}$ coincides identically with $w_{\Mcal_{\FGK}}$ (\path{fgkMeasure_eq_bernoulliWeight_sum}). Whenever $\omega\in E_{k,W_{c,D}}$, the contracted binary prefix tree of the $k$ distinct equal-sum subsets has $k-1$ internal vertices, \emph{every} one of which has split scale $t_u\in[c\log D,\log D]$ (so no pruning below $c\log D$ is needed). On the event $\mathcal{G}_{\lfloor c\log D\rfloor}$ of Theorem~\ref{thm:empirical-pivot}, every internal vertex obeys~\eqref{eq:local-price}, so Theorem~\ref{thm:prefix-tree-bound}(3) yields
 \[
   (k-1)(c\log D)^\sigma \le \sum_{u\text{ internal}} t_u^\sigma \le C_{\mathrm{tree}}(\log D)^\sigma,
 \]
-and dividing by $(\log D)^\sigma$ yields $(k-1)c^\sigma\le C_{\mathrm{tree}}$. If instead $(k-1)c^\sigma > C_{\mathrm{tree}}$, then $\PP_{\FGK}(E_{k,W_{c,D}}) \le \sum_{b\ge\lfloor c\log D\rfloor} C_1 e^{-c_1 b}\to 0$ as $D\to\infty$, contradicting $k$-achievability. Passing to the supremum over $c<\beta_k$ yields $(k-1)\beta_k^\sigma\le C_{\mathrm{tree}}$ for all $k\ge 2$.
+whence $(k-1)c^\sigma \le C_{\mathrm{tree}}$. If $(k-1)c^\sigma > C_{\mathrm{tree}}$, then $E_{k,W_{c,D}}\subseteq\mathcal{G}_{\lfloor c\log D\rfloor}^c$, so $\PP_{\FGK}(E_{k,W_{c,D}})\le C_2 e^{-c_1\lfloor c\log D\rfloor}\to 0$ as $D\to\infty$, contradicting $k$-achievability. Passing to the supremum over $c<\beta_k$ gives $(k-1)\beta_k^\sigma \le C_{\mathrm{tree}}$ for every $k\ge 2$ (\path{beta_bound_C}).
 
-Now fix $k\ge 2$. For every integer $j\ge 1$, Proposition~\ref{prop:supermult}(2) gives $\beta_k^j\le\beta_{k^j}$, hence
+Now fix any $k\ge 2$. For every integer $j\ge 1$, Proposition~\ref{prop:supermult}(2) gives $\beta_k^j\le\beta_{k^j}$, hence
 \[
   (k^j-1)\beta_k^{j\sigma} \le (k^j-1)\beta_{k^j}^\sigma \le C_{\mathrm{tree}}.
 \]
-Taking $j$-th roots and letting $j\to\infty$ gives $k\beta_k^\sigma\le 1$, i.e.\ $\beta_k\le k^{-1/\sigma}=k^{-500/193}<1$.
+Taking $j$-th roots and letting $j\to\infty$ gives $k\beta_k^\sigma\le 1$, i.e.\ $\beta_k\le k^{-1/\sigma}=k^{-500/193}<1$ (\path{beta_le_pow_neg}, \path{beta_lt_one_of_ge_two}). Taking logarithms gives $\zetaRatio(k)=\frac{\log k}{\log(1/\beta_k)}\le\sigma$ for all $k\ge 2$.
 \end{proof}
 
-\begin{proof}[Proof of Theorem~\ref{thm:main}]
-For every $k\ge 2$, we have $\beta_k>0$ (from the explicit two-subset flag \path{beta_pos_of_ge_two}) and $\beta_k\le k^{-500/193}<1$ (Theorem~\ref{thm:beta-upper}). Therefore Theorem~\ref{thm:limit-exists} guarantees that the limit $\zeta=\lim_{k\to\infty}\frac{\log k}{\log(1/\beta_k)}$ exists. Theorem~\ref{thm:beta-upper} gives $\zeta\le 193/500=0.386$, Theorem~\ref{thm:lower-constructions}(2) gives $3554943/10^7 < \zeta$, and Proposition~\ref{prop:fgk-eta} gives $\eta < 3534/10000 < 3554943/10^7 < \zeta$.
+\begin{proof}[Proof of \texorpdfstring{Theorem~\ref{thm:main}}{Theorem 1.2}]
+For every $k\ge 2$, Theorem~\ref{thm:lower-constructions}(1) (together with monotonicity $\beta_k\ge\beta_{k_n}>0$ for $k_n\ge k$, \path{beta_pos_of_ge_two}) gives $\beta_k>0$, while Theorem~\ref{thm:beta-upper} gives $\beta_k\le k^{-500/193}<1$ and $\zetaRatio(k)\le 193/500$. Thus Theorem~\ref{thm:limit-exists} proves that $\zeta=\lim_{k\to\infty}\zetaRatio(k)$ exists in $\RR$ and satisfies $\zeta\le 193/500$. Theorem~\ref{thm:lower-constructions}(2) gives $3554943/10^7<\zeta$, and Proposition~\ref{prop:fgk-eta}(4) gives $\eta<3534/10000<3554943/10^7<\zeta$. Finally, since $\zeta_-=\zeta_+=\zeta>\eta$, we have $\neg(\zeta_-=\eta\wedge\zeta_+=\eta)$, refuting Conjecture~\ref{conj:fgk} (\path{main_not_FGK_conjecture1}).
 \end{proof}
 
 \section{Typical integers, uniform permutations, and finite-field polynomials}\label{sec:typical}
 
-In all three discrete families of Theorem~\ref{thm:typical-objects}, parts~(b) tightness, (c) small fractional moments, and (d) mean logarithm upper bound follow automatically from part~(a) exponential tail bound via three general finite-probability lemmas proved in \path{TypicalIntegers.lean} (\path{tight_of_exp_tail}, \path{moment_le_of_exp_tail}, and \path{log_expectation_le_of_exp_tail}). Thus it suffices to establish the exponential tail bound~(a) for each of the three families.
+\subsection{General tail-to-tightness, moment, and mean-logarithm deductions}
+
+\begin{lem}\label{lem:tail-deductions}
+Let $\Omega$ be a nonempty finite set, $Z:\Omega\to\NN^+$ a positive integer-valued statistic, and $L\ge 1$ a scale parameter. Suppose there exist constants $C,c>0$ such that for all $t\ge 0$,
+\begin{equation}\label{eq:abstract-tail}
+  \frac{1}{|\Omega|}\#\bigl\{\omega\in\Omega : Z(\omega) > e^t L\bigr\} \le C e^{-ct}.
+\end{equation}
+Then:
+\begin{enumerate}
+\item \textup{(Tightness.)} For every $\varepsilon>0$, taking $K:=\exp\bigl(\max(0, c^{-1}\log(C/\varepsilon))\bigr)$ gives $\frac{1}{|\Omega|}\#\{\omega: Z(\omega)>K L\}\le\varepsilon$.
+\item \textup{(Small fractional moments.)} For every $0<\theta\le c/2$,
+\[
+  \frac{1}{|\Omega|}\sum_{\omega\in\Omega}\left(\frac{Z(\omega)}{L}\right)^\theta \le 1 + \frac{C\,e^{c/2}}{1 - e^{-c/2}}.
+\]
+\item \textup{(Mean logarithm.)}
+\[
+  \frac{1}{|\Omega|}\sum_{\omega\in\Omega} \log Z(\omega) \le \log L + 1 + \frac{C}{1 - e^{-c}}.
+\]
+\end{enumerate}
+\end{lem}
+
+\begin{proof}
+Part~(1) is immediate by setting $t=\max(0,c^{-1}\log(C/\varepsilon))$ in~\eqref{eq:abstract-tail} (\path{tight_of_exp_tail}). For part~(2), partition $\Omega$ into $\{Z\le L\}$ (where $(Z/L)^\theta\le 1$) and the dyadic-exponential shells $\{e^j L < Z \le e^{j+1} L\}$ ($j\ge 0$), on each of which $(Z/L)^\theta\le e^{\theta(j+1)}$ while the shell proportion is at most $C e^{-cj}$. Summing over $j\ge 0$ for $\theta\le c/2$ gives at most $1 + C e^{c/2}\sum_{j=0}^\infty e^{-cj/2} = 1 + C e^{c/2}/(1-e^{-c/2})$ (\path{moment_le_of_exp_tail}). For part~(3), using $\log Z(\omega)\le\log L + \max(0,\log(Z(\omega)/L))$ and splitting $\max(0,\log(Z/L))\le 1 + \sum_{j=0}^\infty \mathbf{1}_{Z>e^{j+1}L}$ gives $\frac{1}{|\Omega|}\sum_\omega \log Z(\omega) \le \log L + 1 + \sum_{j=0}^\infty C e^{-c(j+1)} \le \log L + 1 + C/(1-e^{-c})$ (\path{log_expectation_le_of_exp_tail}).
+\end{proof}
+
+By Lemma~\ref{lem:tail-deductions}, parts~(b)--(d) of Theorem~\ref{thm:typical-objects}(1)--(3) follow immediately from the corresponding exponential tail bounds~(a).
 
 \subsection{Typical integers: Hooley's \texorpdfstring{$\DeltaH(n)$}{Delta(n)}}
 
-Rather than assuming Ford's Poisson-approximation theorem \cite[Theorem~A]{For25} as an external axiom, our formalization proves all prime and sieve inputs from scratch in \path{PrimeEstimates.lean}:
-\begin{itemize}
-\item Chebyshev and Mertens estimates (\path{mertens_first}, \path{mertens_second_abs}, \path{mertens_third_lower}, \path{mertens_prime_square_shell});
-\item an explicit Selberg-sieve upper bound on $y$-rough integers (\path{roughCount_le_selberg});
-\item an exponential-decay bound on $y$-smooth integers in $[1,X]$ (\path{smoothCount_le_exp});
-\item domination of the smooth-part law of a uniform integer $n\in[1,X]$ by an independent geometric prime-power box (\path{uniform_int_smooth_domination}).
-\end{itemize}
-
-\begin{proof}[Proof of Theorem~\ref{thm:typical-objects}\textup{(1)}]
-For $X\ge 3$ and $t\ge 0$ (in the nontrivial regime $T_0\le t<\log X$), set cutoff $y:=X^{1/u}$ with $u\asymp t$ and $B:=\lceil\log\log X\rceil+1$. Factor each $n\in[1,X]$ into its $y$-smooth part $g$ and $y$-rough part $h$, and split $g$ into its squarefree radical $g_{\mathrm{rad}}$ and smooth excess $g_{\mathrm{exc}}=g/g_{\mathrm{rad}}$. Every divisor $d\mid n$ factors as $d=d_1 d_2 d_3$ with $d_1\mid g_{\mathrm{exc}}$, $d_2\mid h$, and $d_3\mid g_{\mathrm{rad}}$, yielding the deterministic factorization
+\begin{lem}\label{lem:hooley-equiv}
+For every integer $n\ge 1$ and every $u\in\RR$,
 \[
-  \DeltaH(n) \le \tau(g_{\mathrm{exc}})\cdot 2^{\Omega(h)}\cdot \Delta_{\mathcal M_{\mathrm{prime}}}\bigl(\{p\mid g\}\bigr),
+  \#\bigl\{d\mid n : e^u < d \le e^{u+1}\bigr\} \le \DeltaH(n) := \max_{d_0\mid n}\#\bigl\{d\mid n : d_0\le d\le e\,d_0\bigr\},
 \]
-where $\mathcal{M}_{\mathrm{prime}}$ is the prime-logarithm atom model (atoms $p$ prime, scale $s(p)=\log\log p$, probability $1/p$). Since $h$ has at most $u$ prime factors, $2^{\Omega(h)}\le 2^u$. Decompose the tail event $\{\DeltaH(n)>e^t(1+\log\log X)^\sigma\}$ into three bad sets:
+and equality holds upon taking the maximum over $u\in\RR$.
+\end{lem}
+
+\begin{proof}
+Let $D_u:=\{d\mid n : u < \log d \le u+1\}$. If $D_u$ is empty the bound is trivial; otherwise let $d_0:=\min D_u$. Then $d_0\mid n$ and every $d\in D_u$ satisfies $d_0\le d$ and $\log d\le u+1 < \log d_0 + 1$, so $d\le e\,d_0$, proving $|D_u|\le\DeltaH(n)$ (\path{card_divisors_log_interval_le_hooleyDelta}). Conversely, for any $d_0\mid n$, since $e$ is irrational no integer divisor equals $e\,d_0$, so choosing $u=\log d_0-\delta$ with sufficiently small $\delta>0$ yields $\{d\mid n: d_0\le d\le e\,d_0\}\subseteq D_u$.
+\end{proof}
+
+Rather than assuming Ford's Poisson-approximation theorem \cite[Theorem~A]{For25} as an external premise, our formalization proves all prime and sieve estimates directly from Mathlib in \path{PrimeEstimates.lean}.
+
+\begin{prop}[Self-contained prime, sieve, and smooth-number bounds]\label{prop:prime-estimates}
+There exist absolute constants $C_M, c_M, C_{\mathrm{sel}}, C_{\mathrm{sm}}, C_{\mathrm{dom}}>0$ such that:
 \begin{enumerate}
-\item $\mathrm{Bad}_1$: $n$ is $y$-smooth ($h=1$), bounded by $O(e^{-c_0 t})$ via \path{smoothCount_le_exp};
-\item $\mathrm{Bad}_2$: $h>1$ and $\tau(g_{\mathrm{exc}})>e^{t/4-1}$, bounded by Markov's inequality using the convergent Euler-product excess moment $\prod_{p\le y}(1+O(1/p^2))=O(1)$ after passing to independent geometric prime exponents via \path{uniform_int_smooth_domination};
-\item $\mathrm{Bad}_3$: $h>1$ and $\Delta_{\mathcal M_{\mathrm{prime}}}(\{p\mid g\})>e^{t/2-1}(1+B)^\sigma$, bounded via geometric-to-Bernoulli marginalization and Theorem~\ref{thm:empirical-pivot} applied to the prime-logarithm atom model.
-\end{enumerate}
-Summing the three bounds gives $\PP_{n\le X}(\DeltaH(n)>e^t(1+\log\log X)^\sigma)\le C e^{-ct}$.
-\end{proof}
-
-\begin{proof}[Proof of Corollary~\ref{cor:hooley-lower}]
-By Theorem~\ref{thm:main}, $\lim_{k\to\infty}\zetaRatio(k)=\zeta > 3554943/10^7$. Fix $\delta := \frac{1}{2}(\zeta - 3554943/10^7)>0$ and choose $k\ge 2$ such that $\zetaRatio(k)-\delta > 3554943/10^7$. For all $X\ge 27$ we have $\log\log X\ge 1$, so $(\log\log X)^{3554943/10^7}\le (\log\log X)^{\zetaRatio(k)-\delta}$. Applying the hypothesis \cite[Theorem~3]{FGK23} with parameters $(k,\delta)$ and squeezing against $1$ completes the proof.
-\end{proof}
-
-\subsection{Uniform permutations: \texorpdfstring{$\DeltaCyc(\pi)$}{Delta_cyc(pi)}}
-
-Our formalization proves all combinatorial identities for $S_N$ directly from first principles in \path{TypicalPerms.lean} without invoking \cite{AT94}:
-\begin{itemize}
-\item the exact $y$-rough permutation bound $\PP(\text{all cycles}>y)\le 1/(y+1)$ and $y$-smooth permutation exponential decay $\PP(\text{all cycles}\le y)\le 8 e^{-N/(4y)}$ (\path{permRoughProb_le}, \path{permSmoothProb_le});
-\item Cauchy's cycle-type formula and the exact marginal cycle-count probability for cycle lengths $1,\dots,y$ (\path{perm_cauchy_formula}, \path{perm_marginal_cycleCount_prob}).
-\end{itemize}
-
-\begin{proof}[Proof of Theorem~\ref{thm:typical-objects}\textup{(2)}]
-For $N\ge 2$ and $T_0\le t<N$, pick cutoff $y\asymp N/t$ and $B\approx\log N$. For any permutation $\pi\in S_N$, let $c_j(\pi)$ be the number of $j$-cycles of $\pi$. Separate the cycles of length $>y$ (at most $\lfloor N/y\rfloor$ of them), keep one representative cycle of each active length $j\in[2,y]$ (forming the support $S(\pi)=\{2\le j\le y : c_j(\pi)\ge 1\}$), and place all remaining repeated smooth cycles plus all $1$-cycles into the smooth excess. Since $\pi$-invariant subsets correspond bijectively to sub-collections of cycles,
+\item \textup{(Mertens' theorems and prime square shells.)} For all $x\ge 2$, $\bigl|\sum_{p\le x}\frac{\log p}{p}-\log x\bigr|\le C_M$, $\bigl|\sum_{p\le x}\frac{1}{p}-\log\log x - M_0\bigr|\le C_M/\log x$, and $\prod_{p\le x}(1-1/p)\ge c_M/\log x$. Consequently, the prime-logarithm model $\Mcal_{\mathrm{prime}}$ (atoms $p\ge 3$ prime, weight $w(p)=\log p$, probability $p(n)=1/p$) satisfies all axioms of Definition~\ref{defn:atom-model} (\path{mertens_first}, \path{mertens_second_abs}, \path{mertens_third_lower}, \path{mertens_prime_square_shell}, \path{primeAtomModel}).
+\item \textup{(Selberg rough-integer sieve.)} For all $N\ge 1$ and $y\ge 2$, the count $R(N,y)$ of integers $1\le m\le N$ with all prime factors $>y$ satisfies
 \[
-  \DeltaCyc(\pi) \le 2^{c_1(\pi)}\Bigl(\prod_{j=2}^y 2^{\max(c_j(\pi)-1,0)}\Bigr)\cdot 2^{\lfloor N/y\rfloor}\cdot \Delta_{\mathcal M_{\FGK}}(S(\pi)).
+  R(N,y) \le C_{\mathrm{sel}}\left(\frac{N}{\log y} + y^2\right)
 \]
-On the event that $\pi$ has at least one cycle $>y$, the marginal law of $(c_1(\pi),\dots,c_y(\pi))$ is dominated by $e^3$ times independent Poisson$(1/j)$ (or geometric) variables via Cauchy's formula and \path{permRoughProb_le}. Bounding the smooth-permutation set $\mathrm{Bad}_1$ via \path{permSmoothProb_le}, the smooth-excess set $\mathrm{Bad}_2$ via Markov's inequality on the convergent product $\prod_{j=2}^y (1+O(1/j^2))$, and the support-concentration set $\mathrm{Bad}_3$ via the Bernoulli domination $1-e^{-1/j}\le 1/j$ and Theorem~\ref{thm:empirical-pivot} applied directly to $\mathcal{M}_{\FGK}$ gives the exponential tail bound uniformly in $N\ge 2$.
+(\path{roughCount_le_selberg}, \path{roughCount_le_geom_prob}).
+\item \textup{(Smooth-number exponential decay.)} For all $N\ge 1$ and $y\ge 2$, the count $\Psi(N,y)$ of $y$-smooth integers in $[1,N]$ satisfies
+\[
+  \Psi(N,y) \le C_{\mathrm{sm}}\, N \exp\left(-\frac{\log N}{4\log y}\right)
+\]
+(\path{smoothCount_le_exp}).
+\item \textup{(Smooth-part geometric domination.)} Factor each $n\in[1,X]$ uniquely as $n=g_y(n) h_y(n)$, where $g_y(n)$ is $y$-smooth and $h_y(n)$ is $y$-rough. For any predicate $Q$ on $y$-smooth integers, summing $R(\lfloor X/g\rfloor, y)$ via~(2) dominates $\frac{1}{X}\#\{n\le X : h_y(n)\ge y^2,\ Q(g_y(n))\}$ by $C_{\mathrm{dom}}$ times the independent geometric prime-power expectation $\sum_{e} \mathbf{1}_{Q(\prod_{p\le y} p^{e_p})}\prod_{p\le y}(1-1/p)p^{-e_p}$ (\path{uniform_int_smooth_domination}).
+\end{enumerate}
+\end{prop}
+
+\begin{proof}
+Part~(1) follows from Chebyshev's bounds $\psi(x)\asymp x$ in Mathlib via partial summation and Stirling's factorial estimate (\path{log_factorial_bounds}). Part~(2) applies Mathlib's \texttt{SelbergSieve} with sifting set $\{p\le y\}$ and level $z=y$, using Mertens' third theorem from~(1) to lower-bound the Selberg $G$-sum by $\gg\log y$. Part~(3) follows from Rankin's trick at $\alpha:=1-1/(2\log y)$: $\Psi(N,y)\le N^\alpha\prod_{p\le y}(1-p^{-\alpha})^{-1}$, where comparing $\log\prod_{p\le y}(1-p^{-\alpha})^{-1}$ to $\sum_{p\le y} p^{-1} e^{\frac{\log p}{2\log y}}$ via Mertens' estimates yields $\exp(-\frac{\log N}{4\log y})$. Part~(4) follows immediately from~(2) and~(1): whenever $g\le X/y^2$, $R(\lfloor X/g\rfloor, y)\le 2 C_{\mathrm{sel}}(X/g)/\log y \le C_{\mathrm{dom}}(X/g)\prod_{p\le y}(1-1/p)$.
 \end{proof}
 
-\subsection{Monic polynomials over finite fields: \texorpdfstring{$\DeltaQ(f)$}{Delta_q(f)}}
+\begin{proof}[Proof of \texorpdfstring{Theorem~\ref{thm:typical-objects}}{Theorem 1.5}\textup{(1)} and \texorpdfstring{Corollary~\ref{cor:hooley-lower}}{Corollary 1.6}]
+Let $X\ge 3$ and $t\ge 0$. For $t<T_0$ (a fixed absolute threshold) the bound $C e^{-ct}$ is trivial once $C\ge e^{c T_0}$, while for $t\ge\log X$ we have $e^t(1+\log\log X)^\sigma \ge X \ge \DeltaH(n)$ for every $1\le n\le X$, so the tail event is empty. Assume $T_0\le t < \log X$, set $y:=\exp\bigl(\frac{\log X}{c_1 t}\bigr)$ (so $\frac{\log X}{\log y}\asymp t$ and $y\ge 2$), and $B:=\lceil\log\log X\rceil+1$.
 
-The finite-field polynomial case requires all constants $C,c,\theta_0,C_\theta,C_{\log}$ to be completely uniform over \emph{all} finite fields $\FF_q$ ($q\ge 2$) and all degrees $N\ge 2$. We prove all polynomial counting identities internally in \path{TypicalPolys.lean} using unique factorization in $\FF_q[X]$:
-\begin{itemize}
-\item the exact degree-sum identity $\sum_{d\mid M} d\,I_q(d) = q^M$ for the number $I_q(d)$ of monic irreducibles of degree $d$ over $\FF_q$ (\path{sum_dvd_irredCount_eq}), giving the uniform bound $d\,I_q(d)\le q^d$;
-\item uniform $y$-rough and $y$-smooth polynomial bounds $\PP(\text{all irreducibles}>y)\le 2/(y+1)$ and $\PP(\text{all irreducibles}\le y)\le 8 e^{-N/(4y)}$, completely independent of $q$ (\path{polyRoughProb_le}, \path{polySmoothProb_le});
-\item uniform Euler-product control of both the normalization factor $\prod_{1\le d\le y}(1-q^{-d})^{-I_q(d)}\le e^3(y+1)$ and the excess divisor moment $\le 6 e^{15}$ for every $q\ge 2$.
-\end{itemize}
-
-\begin{proof}[Proof of Theorem~\ref{thm:typical-objects}\textup{(3)}]
-Fix any finite field $\FF_q$ ($q=|\FF_q|\ge 2$), $N\ge 2$, and $T_0\le t<N$, and set $y\asymp N/t$ and $B\approx\log N$. Factor each monic degree-$N$ polynomial $f\in\FF_q[X]$ into its $y$-smooth part $g$ and $y$-rough part $h$. Choose one monic irreducible factor of $g$ of each active degree $d\in S(g):=\{2\le d\le y : \exists P\mid g\text{ irred.},\ \deg P=d\}$, and let $g_{\mathrm{exc}}$ be the quotient of $g$ by their product. Counting monic divisors of $f$ of a fixed degree yields
+For any $n\in[1,X]$, factor $n=g h$ into its $y$-smooth part $g$ and $y$-rough part $h$, and write $g = g_{\mathrm{rad}} g_{\mathrm{exc}}$ where $g_{\mathrm{rad}}=\prod_{p\mid g} p$ is the squarefree radical of $g$. Every divisor $d\mid n$ factors as $d=d_1 d_2 d_3$ with $d_1\mid g_{\mathrm{exc}}$, $d_2\mid h$, and $d_3\mid g_{\mathrm{rad}}$, yielding the deterministic inequality
 \[
-  \DeltaQ(f) \le \tau_q(g_{\mathrm{exc}})\cdot 2^{\lfloor N/y\rfloor}\cdot \Delta_{\mathcal M_{\FGK}}(S(g)),
+  \DeltaH(n) \le \tau(g_{\mathrm{exc}})\cdot 2^{\Omega(h)}\cdot \Delta_{\Mcal_{\mathrm{prime}}}\bigl(\{p\mid g : p\ge 3\}\bigr)
+\]
+(absorbing the single prime $p=2$ into a factor of $2$ in the excess). Because every prime factor of $h$ exceeds $y$, $\Omega(h)\le \log X/\log y \le t/4$. Therefore the event $\{\DeltaH(n)>e^t(1+\log\log X)^\sigma\}$ is covered by $\mathrm{Bad}_1\cup\mathrm{Bad}_2\cup\mathrm{Bad}_3$:
+\begin{enumerate}
+\item $\mathrm{Bad}_1 := \{n\le X : h < y^2\}$: removing the at most one prime factor $>y$ leaves a $y$-smooth integer $\ge X/y^2$, so Proposition~\ref{prop:prime-estimates}(3) bounds $|\mathrm{Bad}_1|/X\le C_1 e^{-c_0 t}$.
+\item $\mathrm{Bad}_2 := \{n\le X : h\ge y^2,\ \tau(g_{\mathrm{exc}})>e^{t/4-1}\}$: by Proposition~\ref{prop:prime-estimates}(4) and Markov's inequality, $|\mathrm{Bad}_2|/X$ is bounded by $C_{\mathrm{dom}} e^{-(t/4-1)}$ times the geometric-model expectation of $\tau(g_{\mathrm{exc}})$, which factors over primes $p\le y$ as
+\[
+  \prod_{p\le y}\biggl((1-1/p)\Bigl(1 + \frac{1}{p} + \sum_{e\ge 2}\frac{e}{p^e}\Bigr)\biggr)
+  = \prod_{p\le y}\biggl(1 + O\Bigl(\frac{1}{p^2}\Bigr)\biggr) = O(1).
+\]
+\item $\mathrm{Bad}_3 := \{n\le X : h\ge y^2,\ \Delta_{\Mcal_{\mathrm{prime}}}(\{p\mid g: p\ge 3\}) > e^{t/2-1}(1+B)^\sigma\}$: under Proposition~\ref{prop:prime-estimates}(4), the indicators $\{p\mid g\}$ are independent Bernoulli$(1/p)$ variables, so Theorem~\ref{thm:empirical-pivot}(2) applied to $\Mcal_{\mathrm{prime}}$ bounds $|\mathrm{Bad}_3|/X\le C_{\mathrm{dom}} C_\Delta e^{-c_\Delta(t/2-1)}$.
+\end{enumerate}
+Summing the three bounds proves Theorem~\ref{thm:typical-objects}(1)(a) (\path{hooleyDelta_exp_tail}), and Lemma~\ref{lem:tail-deductions} gives (b)--(d).
+
+For Corollary~\ref{cor:hooley-lower}, Theorem~\ref{thm:main} gives $\lim_{k\to\infty}\zetaRatio(k)=\zeta>3554943/10^7$. Put $\delta:=\frac{1}{2}(\zeta-3554943/10^7)>0$ and choose $k\ge 2$ with $\zetaRatio(k)-\delta>3554943/10^7$. For all $X\ge 27$, $\log\log X\ge 1$, so $(\log\log X)^{3554943/10^7}\le(\log\log X)^{\zetaRatio(k)-\delta}$. Applying \cite[Theorem~3]{FGK23} at $(k,\delta)$ and squeezing against $1$ gives the conclusion (\path{hooleyDelta_lower_of_FGKTheorem3}).
+\end{proof}
+
+\subsection{Uniform permutations: \texorpdfstring{$\DeltaCyc(\pi)$}{Delta\_cyc(pi)}}
+
+Rather than assuming \cite{AT94}, we prove all permutation counting identities directly from Mathlib in \path{TypicalPerms.lean}.
+
+\begin{prop}[Self-contained permutation cycle estimates]\label{prop:perm-estimates}
+For every integer $N\ge 1$ and $y\ge 1$:
+\begin{enumerate}
+\item \textup{($y$-rough permutations.)} Let $R_{\mathrm{perm}}(N,y)$ be the number of $\pi\in S_N$ whose cycles all have length $>y$. Then
+\[
+  \frac{R_{\mathrm{perm}}(N,y)}{N!} \le \frac{1}{y+1}\qquad (\text{for } N\ge 1)
+\]
+(\path{permRoughProb_le}).
+\item \textup{($y$-smooth permutations.)} Let $\Psi_{\mathrm{perm}}(N,y)$ be the number of $\pi\in S_N$ whose cycles all have length $\le y$. Then
+\[
+  \frac{\Psi_{\mathrm{perm}}(N,y)}{N!} \le 8\, e^{-N/(4y)}
+\]
+(\path{permSmoothProb_le}).
+\item \textup{(Cauchy's formula and marginal cycle-count law.)} For any tuple of nonnegative integers $c_1,\dots,c_y$ with $m:=\sum_{j=1}^y j c_j \le N$, the exact probability that a uniform $\pi\in S_N$ has exactly $c_j$ cycles of length $j$ for every $1\le j\le y$ is
+\[
+  \PP_{S_N}\bigl(c_j(\pi)=c_j\ \forall j\le y\bigr)
+  = \left(\prod_{j=1}^y \frac{1}{j^{c_j}\, c_j!}\right)\cdot \frac{R_{\mathrm{perm}}(N-m, y)}{(N-m)!}
+\]
+(\path{perm_cauchy_formula}, \path{perm_marginal_cycleCount_prob}).
+\end{enumerate}
+\end{prop}
+
+\begin{proof}
+\emph{Part~(1).} Conditioning on the length $k\in[1,N]$ of the cycle containing element $1$ gives the exact recurrence $N\, p_R(N,y) = \sum_{k=y+1}^N p_R(N-k,y)$ for $p_R(N,y):=R_{\mathrm{perm}}(N,y)/N!$, with $p_R(0,y)=1$ and $p_R(N,y)=0$ for $1\le N\le y$. Induction on $N$ gives $p_R(N,y)\le 1/(y+1)$ for all $N\ge 1$: for $N\le y$ it is $0$, while for $N\ge y+1$, $N\, p_R(N,y) \le 1 + \frac{N-y-1}{y+1} = \frac{N}{y+1}$.
+
+\emph{Part~(2).} Similarly, $N\, p_\Psi(N,y) = \sum_{k=1}^{\min(N,y)} p_\Psi(N-k,y)$. Setting $x:=e^{1/(4y)}$, induction on $N$ shows $p_\Psi(N,y)\le 8 x^{-N}$: for $N\le 8y$ we have $8 e^{-N/(4y)}\ge 8 e^{-2}>1$, while for $N>8y$, $\sum_{k=1}^y x^k = x\frac{x^y-1}{x-1} \le 4y\cdot e^{1/4}(e^{1/4}-1)\le N$.
+
+\emph{Part~(3).} Choosing the $m$ elements belonging to cycles of length $\le y$ in $\binom{N}{m}$ ways, partitioning them into $c_j$ cycles of length $j$ in $m!/\prod_{j=1}^y (j^{c_j} c_j!)$ ways (Cauchy's cycle formula), and placing an arbitrary $y$-rough permutation on the remaining $N-m$ elements in $R_{\mathrm{perm}}(N-m,y)$ ways yields the exact formula upon dividing by $N!$.
+\end{proof}
+
+\begin{proof}[Proof of \texorpdfstring{Theorem~\ref{thm:typical-objects}}{Theorem 1.5}\textup{(2)}]
+For $N\ge 2$ and $T_0\le t < N$ (outside which the bound is trivial since $\DeltaCyc(\pi)\le 2^N$), pick $y\asymp N/t\ge 2$ and $B:=\lceil\log N\rceil+1$. Since $\pi$-invariant subsets correspond bijectively to sub-collections of disjoint cycles of $\pi$, separating the cycles of length $>y$ (at most $\lfloor N/y\rfloor$ of them), keeping one representative cycle of each active length $j\in S(\pi):=\{2\le j\le y : c_j(\pi)\ge 1\}$, and placing all remaining repeated smooth cycles and all $1$-cycles into the smooth excess gives
+\[
+  \DeltaCyc(\pi) \le 2^{c_1(\pi)}\biggl(\prod_{j=2}^y 2^{\max(c_j(\pi)-1,0)}\biggr)\cdot 2^{\lfloor N/y\rfloor}\cdot \Delta_{\Mcal_{\FGK}}(S(\pi)).
+\]
+Cover $\{\DeltaCyc(\pi)>e^t(1+\log N)^\sigma\}$ by $\mathrm{Bad}_1\cup\mathrm{Bad}_2\cup\mathrm{Bad}_3$, where $\mathrm{Bad}_1$ is the $y$-smooth set ($m=N$), bounded by $8 e^{-N/(4y)}\le 8 e^{-c_0 t}$ via Proposition~\ref{prop:perm-estimates}(2). On $m<N$, Proposition~\ref{prop:perm-estimates}(1) and~(3) together with $e^{\sum_{j=1}^y 1/j}\le e^2(y+1)$ dominate the joint law of $(c_1(\pi),\dots,c_y(\pi))$ by $e^2$ times independent $\mathrm{Poisson}(1/j)$ variables:
+\begin{itemize}
+\item On $\mathrm{Bad}_2$ ($m<N$ and excess $>e^{t/4-1}$), Markov's inequality bounds the excess expectation by $\EE[2^{\mathrm{Pois}(1)}]\prod_{j=2}^y \bigl(e^{-1/j}(1 + \frac{1}{j} + \sum_{c\ge 2}\frac{2^{c-1}}{j^c c!})\bigr) \le e\prod_{j=2}^y e^{2/j^2}\le e^3$.
+\item On $\mathrm{Bad}_3$ ($m<N$ and $\Delta_{\Mcal_{\FGK}}(S(\pi))>e^{t/2-1}(1+B)^\sigma$), the independent indicators $\{c_j\ge 1\}$ have probabilities $1-e^{-1/j}\le 1/j$, so monotone Bernoulli domination (\path{bernoulliWeight_mono_prob}) and Theorem~\ref{thm:empirical-pivot}(2) applied to $\Mcal_{\FGK}$ bound $\PP(\mathrm{Bad}_3)\le e^2 C_\Delta e^{-c_\Delta(t/2-1)}$.
+\end{itemize}
+Summing the three bounds proves Theorem~\ref{thm:typical-objects}(2)(a) (\path{permCycleDelta_exp_tail}), and Lemma~\ref{lem:tail-deductions} gives (b)--(d).
+\end{proof}
+
+\subsection{Monic polynomials over finite fields: \texorpdfstring{$\DeltaQ(f)$}{Delta\_q(f)}}
+
+Fix an arbitrary finite field $\FF_q$ of cardinality $q=|\FF_q|\ge 2$. Let $\mathcal{M}_q(N)$ be the set of all $q^N$ monic polynomials of degree $N$ in $\FF_q[X]$, and let $I_q(d)$ be the number of monic irreducible polynomials of degree $d$ over $\FF_q$. All constants in the following proposition and proof are strictly independent of both $q$ and $N$.
+
+\begin{prop}[Self-contained $q$-uniform polynomial estimates]\label{prop:poly-estimates}
+For every finite field $\FF_q$ ($q\ge 2$) and all integers $M,N\ge 1$:
+\begin{enumerate}
+\item \textup{(Degree-sum identity.)} $\sum_{d\mid M} d\,I_q(d) = q^M$; in particular, $d\,I_q(d)\le q^d$ for every $d\ge 1$ (\path{sum_dvd_irredCount_eq}).
+\item \textup{($y$-rough polynomials.)} Let $R_q(N,y)$ be the number of $f\in\mathcal{M}_q(N)$ whose irreducible factors all have degree $>y$. For every $y\ge 1$ and $N\ge 1$,
+\[
+  \frac{R_q(N,y)}{q^N} \le \frac{2}{y+1}
+\]
+(\path{polyRoughProb_le}).
+\item \textup{($y$-smooth polynomials.)} Let $\Psi_q(N,y)$ be the number of $f\in\mathcal{M}_q(N)$ whose irreducible factors all have degree $\le y$. For every $y\ge 2$ and $N\ge 1$,
+\[
+  \frac{\Psi_q(N,y)}{q^N} \le 8\, e^{-N/(4y)}
+\]
+(\path{polySmoothProb_le}).
+\item \textup{(Uniform Euler-product and excess-divisor bounds.)} For every $y\ge 1$, $\prod_{d=1}^y (1-q^{-d})^{-I_q(d)}\le e^3(y+1)/2$. Moreover, for every $d\ge 2$,
+\[
+  (1-q^{-d})^{-I_q(d)} - I_q(d)\,q^{-d}(1-q^{-d})^{I_q(d)} \le \exp\Bigl(\frac{15}{d^2}\Bigr),
+\]
+while for $d=1$, $(1-q^{-1})^{-q}\le 6$ (since $q\ge 2$).
+\end{enumerate}
+\end{prop}
+
+\begin{proof}
+\emph{Part~(1).} By unique factorization into monic irreducibles in $\FF_q[X]$, double counting pairs $(f, P^k)$ with $f\in\mathcal{M}_q(M)$, $P$ monic irreducible, and $P^k\mid f$ weighted by $\deg P$ (\path{sum_deg_subPolys_eq}) yields $M q^M = \sum_{j=1}^M q^{M-j}\sum_{d\mid j} d\,I_q(d)$. Subtracting $q$ times the identity for $M-1$ gives $\sum_{d\mid M} d\,I_q(d)=q^M$ (\path{sum_dvd_irredCount_eq}).
+
+\emph{Parts~(2) and~(3).} Applying the exact same degree-weighted double counting to the subset of $y$-rough polynomials gives $N R_q(N,y) = \sum_{j=1}^N R_q(N-j,y)\sum_{d\mid j,\, d>y} d\,I_q(d)$. By~(1), the inner sum is $\le q^j$ for all $j>y$ and equals $0$ for $1\le j\le y$. Dividing by $q^N$ yields $N\,p_{R,q}(N,y)\le\sum_{j=y+1}^N p_{R,q}(N-j,y)$, whence the exact same induction as in Proposition~\ref{prop:perm-estimates}(1) yields $p_{R,q}(N,y)\le 2/(y+1)$ (\path{polyRoughProb_le}). Similarly, for $y$-smooth polynomials, $N\,p_{\Psi,q}(N,y) \le \sum_{j=1}^N p_{\Psi,q}(N-j,y)\cdot q^{-j}\sum_{d\mid j,\, d\le y} d\,I_q(d)$. Splitting $j\le y$ (inner sum $\le q^j$) and $j>y$ (each $d\le y$ dividing $j$ satisfies $d\le j/2$, so $\sum_{d\mid j,\, d\le y} d\,I_q(d)\le \sum_{d\le j/2} q^d \le 2 q^{j/2}$), induction with $x=e^{1/(4y)}$ gives $p_{\Psi,q}(N,y)\le 8 e^{-N/(4y)}$ uniformly in $q\ge 2$ (\path{polySmoothProb_le}).
+
+\emph{Part~(4).} Write $x:=q^{-d}$ and $n:=I_q(d)$, so $n x \le 1/d$ by~(1). For $d=1$, $I_q(1)=q$, so $(1-1/q)^{-q} \le 4 < 6$ for $q=2$ and decreases monotonically toward $e<6$ for $q\ge 2$. For $d\ge 2$, $x\le 1/4$ and $nx\le 1/d$. Using $(1-x)^{-n} = \exp(-n\log(1-x)) \le \exp(nx + 2nx^2) \le 1 + nx + 3(nx)^2 + 3nx^2$ and $(1-x)^n \ge 1 - nx$, we obtain
+\[
+  (1-x)^{-n} - nx(1-x)^n \le 1 + nx + \frac{6}{d^2} - nx(1-nx) \le 1 + \frac{15}{d^2} \le \exp\Bigl(\frac{15}{d^2}\Bigr)
+\]
+uniformly for all $q\ge 2$ and $d\ge 2$ (\path{degree_d_excess_factor_le}). Similarly, $\prod_{d=1}^y (1-q^{-d})^{-I_q(d)}\le e^3(y+1)/2$ follows from $-\log(1-x)\le x + x^2$ and $\sum_{d=1}^y (1/d + 1/d^2)\le \log(y+1)+2$.
+\end{proof}
+
+\begin{proof}[Proof of \texorpdfstring{Theorem~\ref{thm:typical-objects}}{Theorem 1.5}\textup{(3)}]
+Fix any finite field $\FF_q$, $N\ge 2$, and $T_0\le t < N$, and choose $y\asymp N/t\ge 2$ and $B:=\lceil\log N\rceil+1$. Factor each $f\in\mathcal{M}_q(N)$ uniquely as $f=g h$, where $g$ is $y$-smooth and $h$ is $y$-rough. For each active degree $d\in S(g):=\{2\le d\le y : \exists P\mid g\text{ monic irred.},\ \deg P=d\}$, pick one monic irreducible factor $P_d\mid g$ of degree $d$, and set $g_{\mathrm{exc}}:=g/\prod_{d\in S(g)} P_d$. Every monic divisor $u\mid f$ splits uniquely as $u=u_1 u_2 u_3$ with $u_1\mid g_{\mathrm{exc}}$, $u_2\mid h$, and $u_3\mid \prod_{d\in S(g)} P_d$. Since $h$ has at most $\lfloor N/y\rfloor$ irreducible factors and $\deg u_3 = \sum_{P_d\mid u_3} d$, we obtain
+\[
+  \DeltaQ(f) \le \tau_q(g_{\mathrm{exc}})\cdot 2^{\lfloor N/y\rfloor}\cdot \Delta_{\Mcal_{\FGK}}(S(g)),
 \]
 where $\tau_q(g_{\mathrm{exc}})$ is the total number of monic divisors of $g_{\mathrm{exc}}$.
 
-On the complement of the $y$-smooth set $\mathrm{Bad}_1$ (bounded uniformly in $q$ by \path{polySmoothProb_le}), conditioning on $g$ leaves $h$ as a $y$-rough monic polynomial of degree $N-\deg g\ge 1$, so \path{polyRoughProb_le} dominates the law of the irreducible multiplicities $(e_P)_{\deg P\le y}$ by $e^3$ times independent geometric random variables $\mathrm{Geom}(1-q^{-\deg P})$. For the smooth excess $\mathrm{Bad}_2$, the expected divisor count at each degree $d\ge 2$ satisfies
+Cover $\{\DeltaQ(f)>e^t(1+\log N)^\sigma\}$ by $\mathrm{Bad}_1\cup\mathrm{Bad}_2\cup\mathrm{Bad}_3$, where $\mathrm{Bad}_1$ is the $y$-smooth set ($\deg g=N$), bounded uniformly in $q$ by $8 e^{-N/(4y)}\le 8 e^{-c_0 t}$ via Proposition~\ref{prop:poly-estimates}(3). On $\deg g<N$, conditioning on $g$ leaves $h\in\mathcal{M}_q(N-\deg g)$ $y$-rough, so Proposition~\ref{prop:poly-estimates}(2) and~(4) dominate the joint law of irreducible multiplicities $(e_P)_{\deg P\le y}$ by $e^3$ times independent geometric variables $\mathrm{Geom}(1-q^{-\deg P})$:
+\begin{itemize}
+\item On $\mathrm{Bad}_2$ ($\deg g<N$ and $\tau_q(g_{\mathrm{exc}})>e^{t/4-1}$), notice that at each degree $d\ge 2$, when $\sum_{\deg P=d} e_P = 1$ the sole irreducible of degree $d$ is absorbed into $\prod P_d$ so it contributes factor $1$ rather than $2$ to $\tau_q(g_{\mathrm{exc}})$, while $\sum_{k\ge 0}(1-x)(k+1)x^k = (1-x)^{-1}$. Thus the geometric-box expectation of the degree-$d$ factor is at most $(1-q^{-d})^{-I_q(d)} - I_q(d)q^{-d}(1-q^{-d})^{I_q(d)}\le \exp(15/d^2)$ for $d\ge 2$ and $\le 6$ for $d=1$ by Proposition~\ref{prop:poly-estimates}(4). Multiplying over $1\le d\le y$ and using $\sum_{d\ge 2} 1/d^2\le 1$ gives total expectation $\le 6 e^{15}$ uniformly in $q$ and $y$, so Markov's inequality yields $|\mathrm{Bad}_2|/q^N \le e^3\cdot 6 e^{15}\cdot e^{-(t/4-1)}$.
+\item On $\mathrm{Bad}_3$ ($\deg g<N$ and $\Delta_{\Mcal_{\FGK}}(S(g))>e^{t/2-1}(1+B)^\sigma$), the event $\{d\in S(g)\}$ occurs independently across degrees $d\in[2,y]$ with probability
 \[
-  (1-q^{-d})^{-I_q(d)} - I_q(d)\,q^{-d}(1-q^{-d})^{I_q(d)} \le \exp\Bigl(\frac{15}{d^2}\Bigr)
+  p_{\deg}(d) = 1 - \bigl(1-q^{-d}\bigr)^{I_q(d)} \le I_q(d)\,q^{-d} \le \frac{1}{d}
 \]
-uniformly for all $q\ge 2$ (using $I_q(d)\,q^{-d}\le 1/d$ and $q^{-d}\le 1/4$), while degree $d=1$ contributes at most $(1-q^{-1})^{-q}\le 6$, yielding a uniform total moment bound $6 e^{15}$ independent of $q$ and $y$. For the degree-support event $\mathrm{Bad}_3$, the probability that degree $d\in[2,y]$ appears in $S(g)$ under the geometric box is
-\[
-  p_{\deg}(d) = 1 - \bigl(1-q^{-d}\bigr)^{I_q(d)} \le I_q(d)\,q^{-d} \le \frac{1}{d},
-\]
-so monotone Bernoulli domination transfers the event directly to the FGK atom model $\mathcal{M}_{\FGK}$ and Theorem~\ref{thm:empirical-pivot}. Combining $\mathrm{Bad}_1$, $\mathrm{Bad}_2$, and $\mathrm{Bad}_3$ completes the proof with constants independent of $q$ and $N$.
+by Bernoulli's inequality and Proposition~\ref{prop:poly-estimates}(1). Monotone Bernoulli domination (\path{bernoulliWeight_mono_prob}) and Theorem~\ref{thm:empirical-pivot}(2) applied to $\Mcal_{\FGK}$ give $|\mathrm{Bad}_3|/q^N \le e^3 C_\Delta e^{-c_\Delta(t/2-1)}$.
+\end{itemize}
+Combining the three bounds yields Theorem~\ref{thm:typical-objects}(3)(a) (\path{polyDivisorDelta_exp_tail}) with constants strictly independent of $q$ and $N$, and Lemma~\ref{lem:tail-deductions} yields (b)--(d).
 \end{proof}
 
 \appendix
@@ -748,137 +1234,136 @@ so monotone Bernoulli domination transfers the event directly to the FGK atom mo
 Every Lean declaration listed below belongs to the namespace \texttt{EqualSumsRandomSets} in \cite{ESRS26} and is verified under Lean~4.33.1 with \texttt{-DwarningAsError=true} and strictly the three standard axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}.
 
 \medskip
-\noindent\begin{tabular}{p{0.14\textwidth}p{0.48\textwidth}p{0.30\textwidth}}
-\multicolumn{3}{l}{Section~\ref{sec:intro} (Headline theorems in \path{EqualSumsRandomSets.lean})}\tabularnewline
+\noindent\begin{tabular}{p{0.15\textwidth}p{0.49\textwidth}p{0.28\textwidth}}
+\multicolumn{3}{l}{Section~\ref{sec:intro} (23 closed headline theorems in \path{EqualSumsRandomSets.lean})}\tabularnewline
 \hline
 \raggedright Statement & \raggedright Lean declarations & \raggedright Relation\tabularnewline
 \hline
 \end{tabular}\par\nointerlineskip\nopagebreak
-\noindent\begin{tabular}{p{0.14\textwidth}p{0.48\textwidth}p{0.30\textwidth}}
-\raggedright Thm.~\ref{thm:main} & \raggedright \texttt{main\_\allowbreak disproof\_\allowbreak FGK\_\allowbreak conjecture1}, \texttt{main\_\allowbreak beta\_\allowbreak upper\_\allowbreak bound} & \raggedright closed exact type\tabularnewline
+\noindent\begin{tabular}{p{0.15\textwidth}p{0.49\textwidth}p{0.28\textwidth}}
+\raggedright Conj.~\ref{conj:fgk}, Thm.~\ref{thm:main} & \raggedright \path{FGKConjecture1}, \path{main_not_FGK_conjecture1}, \path{main_disproof_FGK_conjecture1}, \path{main_beta_upper_bound} & \raggedright closed exact type (literal negation \& bounds)\tabularnewline
 \end{tabular}\par\nointerlineskip
-\noindent\begin{tabular}{p{0.14\textwidth}p{0.48\textwidth}p{0.30\textwidth}}
-\raggedright Thm.~\ref{thm:clipped-repair} & \raggedright \texttt{main\_\allowbreak clipped\_\allowbreak bin\_\allowbreak counterexample}, \texttt{main\_\allowbreak complete\_\allowbreak bin\_\allowbreak strict\_\allowbreak entropy} & \raggedright closed exact type\tabularnewline
+\noindent\begin{tabular}{p{0.15\textwidth}p{0.49\textwidth}p{0.28\textwidth}}
+\raggedright Thm.~\ref{thm:clipped-repair} & \raggedright \path{main_clipped_bin_counterexample}, \path{main_complete_bin_strict_entropy} & \raggedright closed exact type\tabularnewline
 \end{tabular}\par\nointerlineskip
-\noindent\begin{tabular}{p{0.14\textwidth}p{0.48\textwidth}p{0.30\textwidth}}
-\raggedright Thm.~\ref{thm:lower-constructions} & \raggedright \path{main_fourState_disproof}, \texttt{main\_\allowbreak fourState\_\allowbreak beta\_\allowbreak lower\_\allowbreak bound}, \texttt{main\_\allowbreak fourState\_\allowbreak exponent\_\allowbreak separation}, \texttt{main\_\allowbreak forest28\_\allowbreak beta\_\allowbreak lower\_\allowbreak bound}, \texttt{main\_\allowbreak forest28\_\allowbreak exponent\_\allowbreak separation} & \raggedright closed exact type\tabularnewline
+\noindent\begin{tabular}{p{0.15\textwidth}p{0.49\textwidth}p{0.28\textwidth}}
+\raggedright Thm.~\ref{thm:lower-constructions} & \raggedright \path{main_fourState_disproof}, \path{main_fourState_beta_lower_bound}, \path{main_fourState_exponent_separation}, \path{main_forest28_beta_lower_bound}, \path{main_forest28_exponent_separation} & \raggedright closed exact type\tabularnewline
 \end{tabular}\par\nointerlineskip
-\noindent\begin{tabular}{p{0.14\textwidth}p{0.48\textwidth}p{0.30\textwidth}}
+\noindent\begin{tabular}{p{0.15\textwidth}p{0.49\textwidth}p{0.28\textwidth}}
 \raggedright Thm.~\ref{thm:typical-objects}(1) & \raggedright \path{main_hooleyDelta_exp_tail}, \path{main_hooleyDelta_tight}, \path{main_hooleyDelta_small_moments}, \path{main_hooleyDelta_log_expectation} & \raggedright closed exact type\tabularnewline
 \end{tabular}\par\nointerlineskip
-\noindent\begin{tabular}{p{0.14\textwidth}p{0.48\textwidth}p{0.30\textwidth}}
+\noindent\begin{tabular}{p{0.15\textwidth}p{0.49\textwidth}p{0.28\textwidth}}
 \raggedright Thm.~\ref{thm:typical-objects}(2) & \raggedright \path{main_permCycleDelta_exp_tail}, \path{main_permCycleDelta_tight}, \path{main_permCycleDelta_small_moments}, \path{main_permCycleDelta_log_expectation} & \raggedright closed exact type\tabularnewline
 \end{tabular}\par\nointerlineskip
-\noindent\begin{tabular}{p{0.14\textwidth}p{0.48\textwidth}p{0.30\textwidth}}
+\noindent\begin{tabular}{p{0.15\textwidth}p{0.49\textwidth}p{0.28\textwidth}}
 \raggedright Thm.~\ref{thm:typical-objects}(3) & \raggedright \path{main_polyDivisorDelta_exp_tail}, \path{main_polyDivisorDelta_tight}, \path{main_polyDivisorDelta_small_moments}, \path{main_polyDivisorDelta_log_expectation} & \raggedright closed exact type (universe-polymorphic)\tabularnewline
 \end{tabular}\par\nointerlineskip
-\noindent\begin{tabular}{p{0.14\textwidth}p{0.48\textwidth}p{0.30\textwidth}}
-\raggedright Cor.~\ref{cor:hooley-lower} & \raggedright \texttt{main\_\allowbreak hooleyDelta\_\allowbreak lower\_\allowbreak conditional}, \path{FGKTheorem3Hyp} & \raggedright explicitly conditional (with negative control)\tabularnewline
+\noindent\begin{tabular}{p{0.15\textwidth}p{0.49\textwidth}p{0.28\textwidth}}
+\raggedright Cor.~\ref{cor:hooley-lower} & \raggedright \path{main_hooleyDelta_lower_conditional}, \path{FGKTheorem3Hyp} & \raggedright explicitly conditional (with negative control)\tabularnewline
 \hline
 \end{tabular}
 
 \medskip
-\noindent\begin{tabular}{p{0.14\textwidth}p{0.48\textwidth}p{0.30\textwidth}}
+\noindent\begin{tabular}{p{0.15\textwidth}p{0.49\textwidth}p{0.28\textwidth}}
 \multicolumn{3}{l}{Section~\ref{sec:model} (Random model, $\eta$, and limit existence)}\tabularnewline
 \hline
 \raggedright Statement & \raggedright Lean declarations & \raggedright Module\tabularnewline
 \hline
 \end{tabular}\par\nointerlineskip\nopagebreak
-\noindent\begin{tabular}{p{0.14\textwidth}p{0.48\textwidth}p{0.30\textwidth}}
-\raggedright Def.~\ref{defn:beta} & \raggedright \path{fgkMeasure}, \path{HasKEqualSums}, \path{eqSumEventOn}, \path{beta}, \path{zetaRatio} & \raggedright \path{RandomModel}, \path{LimitExistence}\tabularnewline
+\noindent\begin{tabular}{p{0.15\textwidth}p{0.49\textwidth}p{0.28\textwidth}}
+\raggedright Def.~\ref{defn:beta}, Lem.~\ref{lem:window-equiv} & \raggedright \path{fgkMeasure}, \path{HasKEqualSums}, \path{eqSumEventOn}, \path{tendsto_eqSumProb_iff_halfOpen}, \path{beta}, \path{zetaRatio}, \path{zetaLower}, \path{zetaUpper} & \raggedright \path{RandomModel}\tabularnewline
 \end{tabular}\par\nointerlineskip
-\noindent\begin{tabular}{p{0.14\textwidth}p{0.48\textwidth}p{0.30\textwidth}}
-\raggedright Def.~\ref{defn:fgk-const}, Prop.~\ref{prop:fgk-eta} & \raggedright \path{fgkA}, \path{fgkL}, \path{fgkW}, \path{existsUnique_fgkRho}, \path{fgkEta}, \path{fgkEta_lt} & \raggedright \path{FGKConstant}\tabularnewline
+\noindent\begin{tabular}{p{0.15\textwidth}p{0.49\textwidth}p{0.28\textwidth}}
+\raggedright Def.~\ref{defn:fgk-const}, Prop.~\ref{prop:fgk-eta} & \raggedright \path{fgkA}, \path{fgkL}, \path{fgkW}, \path{fgkW_zero_neg}, \path{fgkW_nine_thirty_seconds_gt}, \path{existsUnique_fgkRho}, \path{fgkEta}, \path{fgkEta_lt} & \raggedright \path{FGKConstant}\tabularnewline
 \end{tabular}\par\nointerlineskip
-\noindent\begin{tabular}{p{0.14\textwidth}p{0.48\textwidth}p{0.30\textwidth}}
-\raggedright Prop.~\ref{prop:supermult} & \raggedright \path{beta_antitone}, \path{beta_supermultiplicative} & \raggedright \path{LimitExistence}\tabularnewline
-\end{tabular}\par\nointerlineskip
-\noindent\begin{tabular}{p{0.14\textwidth}p{0.48\textwidth}p{0.30\textwidth}}
-\raggedright Thm.~\ref{thm:limit-exists} & \raggedright \path{zeta_limit_exists}, \path{le_zetaLower_of_seq} & \raggedright \path{LimitExistence}\tabularnewline
+\noindent\begin{tabular}{p{0.15\textwidth}p{0.49\textwidth}p{0.28\textwidth}}
+\raggedright Prop.~\ref{prop:supermult}, Thm.~\ref{thm:limit-exists} & \raggedright \path{beta_antitone}, \path{beta_supermultiplicative}, \path{zeta_limit_exists}, \path{le_zetaLower_of_seq} & \raggedright \path{LimitExistence}\tabularnewline
 \hline
 \end{tabular}
 
 \medskip
-\noindent\begin{tabular}{p{0.14\textwidth}p{0.48\textwidth}p{0.30\textwidth}}
+\noindent\begin{tabular}{p{0.15\textwidth}p{0.49\textwidth}p{0.28\textwidth}}
 \multicolumn{3}{l}{Section~\ref{sec:complete-bin} (Clipped-bin counterexample and complete-bin repair)}\tabularnewline
 \hline
 \raggedright Statement & \raggedright Lean declarations & \raggedright Module\tabularnewline
 \hline
 \end{tabular}\par\nointerlineskip\nopagebreak
-\noindent\begin{tabular}{p{0.14\textwidth}p{0.48\textwidth}p{0.30\textwidth}}
+\noindent\begin{tabular}{p{0.15\textwidth}p{0.49\textwidth}p{0.28\textwidth}}
 \raggedright Thm.~\ref{thm:clipped-repair}(1) & \raggedright \path{exists_clipped_bin_scale}, \path{clipped_bin_four_points}, \path{clipped_bin_conditional_prob_eq_half} & \raggedright \path{ClippedBinCounterexample}\tabularnewline
 \end{tabular}\par\nointerlineskip
-\noindent\begin{tabular}{p{0.14\textwidth}p{0.48\textwidth}p{0.30\textwidth}}
+\noindent\begin{tabular}{p{0.15\textwidth}p{0.49\textwidth}p{0.28\textwidth}}
 \raggedright Def.~\ref{defn:flag-system} & \raggedright \path{FlagSystem}, \path{Subflag}, \path{StrictEntropyCondition}, \path{IntegralAdaptedBasis} & \raggedright \path{FlagDefs}, \path{LatticeCoords}\tabularnewline
 \end{tabular}\par\nointerlineskip
-\noindent\begin{tabular}{p{0.14\textwidth}p{0.48\textwidth}p{0.30\textwidth}}
+\noindent\begin{tabular}{p{0.15\textwidth}p{0.49\textwidth}p{0.28\textwidth}}
 \raggedright Prop.~\ref{prop:complete-bin-moment} & \raggedright \path{cond_moment_bound}, \path{complete_bin_moment_estimate} & \raggedright \path{CompleteBinCondMoment}, \path{CompleteBinMoment}\tabularnewline
 \end{tabular}\par\nointerlineskip
-\noindent\begin{tabular}{p{0.14\textwidth}p{0.48\textwidth}p{0.30\textwidth}}
-\raggedright Thm.~\ref{thm:repair-pipeline} & \raggedright \path{exists_strict_entropy_gap}, \path{exists_fullSupport_strictEntropy}, \path{strict_entropy_moment_bound}, \path{many_distinct_nondegenerate_classes}, \path{strict_entropy_implies_le_beta} & \raggedright \path{StrictEntropyGap}, \path{StrictEntropySummation}, \path{LatticeAmplification}\tabularnewline
+\noindent\begin{tabular}{p{0.15\textwidth}p{0.49\textwidth}p{0.28\textwidth}}
+\raggedright Prop.~\ref{prop:gap-mixing}, Prop.~\ref{prop:moment-sum} & \raggedright \path{exists_strict_entropy_gap}, \path{exists_fullSupport_strictEntropy}, \path{strict_entropy_moment_bound}, \path{many_distinct_nondegenerate_classes} & \raggedright \path{StrictEntropyGap}, \path{StrictEntropySummation}\tabularnewline
+\end{tabular}\par\nointerlineskip
+\noindent\begin{tabular}{p{0.15\textwidth}p{0.49\textwidth}p{0.28\textwidth}}
+\raggedright Prop.~\ref{prop:lattice-amp} & \raggedright \path{slab_removal_card_ge}, \path{fgkMeasure_fresh_hit_ge}, \path{one_step_contraction}, \path{strict_entropy_implies_le_beta} & \raggedright \path{LatticeCoords}, \path{LatticeWindows}, \path{LatticeAmplification}\tabularnewline
 \hline
 \end{tabular}
 
 \medskip
-\noindent\begin{tabular}{p{0.14\textwidth}p{0.48\textwidth}p{0.30\textwidth}}
+\noindent\begin{tabular}{p{0.15\textwidth}p{0.49\textwidth}p{0.28\textwidth}}
 \multicolumn{3}{l}{Section~\ref{sec:lower} (Subflag elimination and renewal lower bounds)}\tabularnewline
 \hline
 \raggedright Statement & \raggedright Lean declarations & \raggedright Module\tabularnewline
 \hline
 \end{tabular}\par\nointerlineskip\nopagebreak
-\noindent\begin{tabular}{p{0.14\textwidth}p{0.48\textwidth}p{0.30\textwidth}}
+\noindent\begin{tabular}{p{0.15\textwidth}p{0.49\textwidth}p{0.28\textwidth}}
 \raggedright Lem.~\ref{lem:subflag-elim} & \raggedright \path{card_isRetained_eq_codim}, \path{quotientEntropy_ge_sum_retained}, \path{strictEntropyCondition_of_interval_budget} & \raggedright \path{SubflagElimination}\tabularnewline
 \end{tabular}\par\nointerlineskip
-\noindent\begin{tabular}{p{0.14\textwidth}p{0.48\textwidth}p{0.30\textwidth}}
+\noindent\begin{tabular}{p{0.15\textwidth}p{0.49\textwidth}p{0.28\textwidth}}
 \raggedright Cons.~\ref{cons:four-state}, Thm.~\ref{thm:lower-constructions}(1) & \raggedright \path{rpPathCard_ge_pow}, \path{rpBackCoeff_condEntropy}, \path{rp_beta_lower_bound}, \path{fourState_beta_lower_bound}, \path{fourState_exponent_separation}, \path{fourState_eventually_gt_fgkEta} & \raggedright \path{RenewalPathCore}, \path{RenewalPathFlag}, \path{RenewalPathCerts}\tabularnewline
 \end{tabular}\par\nointerlineskip
-\noindent\begin{tabular}{p{0.14\textwidth}p{0.48\textwidth}p{0.30\textwidth}}
-\raggedright Cons.~\ref{cons:forest}, Thm.~\ref{thm:lower-constructions}(2) & \raggedright \path{forestLeafCard_ge_pow}, \path{treeNodeLocalEnt_expect_ge}, \path{forest_beta_lower_bound}, \path{forest28Data}, \path{forest28_beta_lower_bound}, \path{forest28_exponent_gt}, \path{forest28_eventually_gt} & \raggedright \path{RenewalForestCore}, \path{RenewalForestRecurrence}, \path{RenewalForestFlag}, \path{RenewalForestCerts}\tabularnewline
+\noindent\begin{tabular}{p{0.15\textwidth}p{0.49\textwidth}p{0.28\textwidth}}
+\raggedright Cons.~\ref{cons:forest}, Thm.~\ref{thm:lower-constructions}(2) & \raggedright \path{forestLeafCard_ge_pow}, \path{forestLSF}, \path{treeNodeLocalEnt_expect_ge}, \path{forest_beta_lower_bound}, \path{forest28Data}, \path{forest28_beta_lower_bound}, \path{forest28_exponent_gt} & \raggedright \path{RenewalForestCore}, \path{RenewalForestRecurrence}, \path{RenewalForestFlag}, \path{RenewalForestCerts}\tabularnewline
 \hline
 \end{tabular}
 
 \medskip
-\noindent\begin{tabular}{p{0.14\textwidth}p{0.48\textwidth}p{0.30\textwidth}}
+\noindent\begin{tabular}{p{0.15\textwidth}p{0.49\textwidth}p{0.28\textwidth}}
 \multicolumn{3}{l}{Section~\ref{sec:upper-cert} (Depth-$6$ entropy certificates and $193/500$ transfer contraction)}\tabularnewline
 \hline
 \raggedright Statement & \raggedright Lean declarations & \raggedright Module\tabularnewline
 \hline
 \end{tabular}\par\nointerlineskip\nopagebreak
-\noindent\begin{tabular}{p{0.14\textwidth}p{0.48\textwidth}p{0.30\textwidth}}
-\raggedright Thm.~\ref{thm:bsp} & \raggedright \path{binaryScalarProduct_le}, \path{binaryScalarProduct_stability}, \path{boolAffineForms_card_bounds}, \path{variational_entropy_le_log_sum} & \raggedright \path{BinaryScalarProducts}, \path{BooleanAffineForms}\tabularnewline
+\noindent\begin{tabular}{p{0.15\textwidth}p{0.49\textwidth}p{0.28\textwidth}}
+\raggedright Prop.~\ref{prop:bsp-var} & \raggedright \path{binaryScalarProduct_le}, \path{binaryScalarProduct_stability}, \path{exists_cube_iso_of_boolAffineRank}, \path{variational_entropy_le_log_sum} & \raggedright \path{BinaryScalarProducts}, \path{BooleanAffineForms}\tabularnewline
 \end{tabular}\par\nointerlineskip
-\noindent\begin{tabular}{p{0.14\textwidth}p{0.48\textwidth}p{0.30\textwidth}}
+\noindent\begin{tabular}{p{0.15\textwidth}p{0.49\textwidth}p{0.28\textwidth}}
 \raggedright Thm.~\ref{thm:fifteen-cap} & \raggedright \path{universal_coord_fifteen_cap}, \path{highrank_fifteen_cap_of_d4}, \path{universal_fifteen_cap_proved} & \raggedright \path{UpperCertLowRank.Master}, \path{UpperCertHighRank}, \path{PrefixTreeBounds}\tabularnewline
 \end{tabular}\par\nointerlineskip
-\noindent\begin{tabular}{p{0.14\textwidth}p{0.48\textwidth}p{0.30\textwidth}}
-\raggedright Thm.~\ref{thm:prefix-tree-bound} & \raggedright \path{active_shape_depth6_budget}, \path{F_seg_step_contraction}, \path{F_seg_inv_rpow_sum_le}, \path{prefix_tree_sigma_sum_bound}, \path{prefixTree_pointwise_budget} & \raggedright \path{UpperCertShapes.ShapesMaster}, \path{UpperCertTransfer.TransferMaster}, \path{PrefixTreeCore}, \path{PrefixTreeBounds}\tabularnewline
+\noindent\begin{tabular}{p{0.15\textwidth}p{0.49\textwidth}p{0.28\textwidth}}
+\raggedright Prop.~\ref{prop:local-price}, Thm.~\ref{thm:prefix-tree-bound} & \raggedright \path{active_shape_depth6_budget}, \path{checkHistAll_ok}, \path{F_seg_step_contraction}, \path{F_seg_inv_rpow_sum_le}, \path{prefix_tree_sigma_sum_bound}, \path{prefixTree_pointwise_budget} & \raggedright \path{UpperCertShapes.ShapesMaster}, \path{UpperCertTransfer.TransferMaster}, \path{PrefixTreeCore}, \path{PrefixTreeBounds}\tabularnewline
 \hline
 \end{tabular}
 
 \medskip
-\noindent\begin{tabular}{p{0.14\textwidth}p{0.48\textwidth}p{0.30\textwidth}}
+\noindent\begin{tabular}{p{0.15\textwidth}p{0.49\textwidth}p{0.28\textwidth}}
 \multicolumn{3}{l}{Sections~\ref{sec:pivot}--\ref{sec:typical} (Empirical pivot lemma and typical-object transfers)}\tabularnewline
 \hline
 \raggedright Statement & \raggedright Lean declarations & \raggedright Module\tabularnewline
 \hline
 \end{tabular}\par\nointerlineskip\nopagebreak
-\noindent\begin{tabular}{p{0.14\textwidth}p{0.48\textwidth}p{0.30\textwidth}}
-\raggedright Def.~\ref{defn:atom-model}, Thm.~\ref{thm:empirical-pivot} & \raggedright \path{AtomModel}, \path{shell_concentration_exp_tail}, \path{exists_invertible_pivot_minor}, \path{pivot_entropy_exp_tail}, \path{goodBin_exp_tail}, \path{model_concentration_exp_tail} & \raggedright \path{EmpiricalPivotCore}, \path{EmpiricalPivotBridge}\tabularnewline
+\noindent\begin{tabular}{p{0.15\textwidth}p{0.49\textwidth}p{0.28\textwidth}}
+\raggedright Def.~\ref{defn:atom-model}, Lem.~\ref{lem:shell-conc}--\ref{lem:greedy-pivots}, Thm.~\ref{thm:empirical-pivot} & \raggedright \path{AtomModel}, \path{shell_concentration_exp_tail}, \path{card_assignments_le_exp_entropy}, \path{exists_invertible_pivot_minor}, \path{pivot_entropy_exp_tail}, \path{allGoodBins_exp_tail}, \path{model_concentration_exp_tail} & \raggedright \path{EmpiricalPivotCore}, \path{EmpiricalPivotBridge}\tabularnewline
 \end{tabular}\par\nointerlineskip
-\noindent\begin{tabular}{p{0.14\textwidth}p{0.48\textwidth}p{0.30\textwidth}}
+\noindent\begin{tabular}{p{0.15\textwidth}p{0.49\textwidth}p{0.28\textwidth}}
 \raggedright Thm.~\ref{thm:beta-upper} & \raggedright \path{beta_bound_C}, \path{beta_le_pow_neg}, \path{beta_lt_one_of_ge_two}, \path{zeta_exists_and_disproves_FGK_conjecture1} & \raggedright \path{EmpiricalPivotLemma}\tabularnewline
 \end{tabular}\par\nointerlineskip
-\noindent\begin{tabular}{p{0.14\textwidth}p{0.48\textwidth}p{0.30\textwidth}}
-\raggedright Thm.~\ref{thm:typical-objects}(1), Cor.~\ref{cor:hooley-lower} & \raggedright \path{mertens_first}, \path{roughCount_le_selberg}, \path{smoothCount_le_exp}, \path{uniform_int_smooth_domination}, \path{hooleyDelta_exp_tail}, \path{hooleyDelta_tight}, \path{hooleyDelta_small_moments}, \path{hooleyDelta_log_expectation}, \path{hooleyDelta_lower_of_FGKTheorem3} & \raggedright \path{PrimeEstimates}, \path{TypicalIntegers}\tabularnewline
+\noindent\begin{tabular}{p{0.15\textwidth}p{0.49\textwidth}p{0.28\textwidth}}
+\raggedright Lem.~\ref{lem:tail-deductions}, Lem.~\ref{lem:hooley-equiv}, Prop.~\ref{prop:prime-estimates}, Thm.~\ref{thm:typical-objects}(1) & \raggedright \path{tight_of_exp_tail}, \path{moment_le_of_exp_tail}, \path{log_expectation_le_of_exp_tail}, \path{card_divisors_log_interval_le_hooleyDelta}, \path{mertens_first}, \path{roughCount_le_selberg}, \path{smoothCount_le_exp}, \path{uniform_int_smooth_domination}, \path{hooleyDelta_exp_tail} & \raggedright \path{PrimeEstimates}, \path{TypicalIntegers}\tabularnewline
 \end{tabular}\par\nointerlineskip
-\noindent\begin{tabular}{p{0.14\textwidth}p{0.48\textwidth}p{0.30\textwidth}}
-\raggedright Thm.~\ref{thm:typical-objects}(2) & \raggedright \path{permRoughProb_le}, \path{permSmoothProb_le}, \path{perm_cauchy_formula}, \path{permCycleDelta_exp_tail}, \path{permCycleDelta_tight}, \path{permCycleDelta_small_moments}, \path{permCycleDelta_log_expectation} & \raggedright \path{TypicalPerms}\tabularnewline
+\noindent\begin{tabular}{p{0.15\textwidth}p{0.49\textwidth}p{0.28\textwidth}}
+\raggedright Prop.~\ref{prop:perm-estimates}, Thm.~\ref{thm:typical-objects}(2) & \raggedright \path{permRoughProb_le}, \path{permSmoothProb_le}, \path{perm_cauchy_formula}, \path{perm_marginal_cycleCount_prob}, \path{permCycleDelta_exp_tail} & \raggedright \path{TypicalPerms}\tabularnewline
 \end{tabular}\par\nointerlineskip
-\noindent\begin{tabular}{p{0.14\textwidth}p{0.48\textwidth}p{0.30\textwidth}}
-\raggedright Thm.~\ref{thm:typical-objects}(3) & \raggedright \path{sum_dvd_irredCount_eq}, \path{polyRoughProb_le}, \path{polySmoothProb_le}, \path{polyDivisorDelta_exp_tail}, \path{polyDivisorDelta_tight}, \path{polyDivisorDelta_small_moments}, \path{polyDivisorDelta_log_expectation} & \raggedright \path{TypicalPolys}\tabularnewline
+\noindent\begin{tabular}{p{0.15\textwidth}p{0.49\textwidth}p{0.28\textwidth}}
+\raggedright Prop.~\ref{prop:poly-estimates}, Thm.~\ref{thm:typical-objects}(3) & \raggedright \path{sum_dvd_irredCount_eq}, \path{polyRoughProb_le}, \path{polySmoothProb_le}, \path{degree_d_excess_factor_le}, \path{polyDivisorDelta_exp_tail} & \raggedright \path{TypicalPolys}\tabularnewline
 \hline
 \end{tabular}
-
 }
 
 \begin{thebibliography}{ESRS26}

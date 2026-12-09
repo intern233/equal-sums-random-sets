@@ -3,14 +3,14 @@
   "toolchain": "leanprover/lean4:v4.33.1",
   "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
   "module_count": 101,
-  "total_source_bytes": 35226322,
-  "total_source_lines": 59933,
+  "total_source_bytes": 35226890,
+  "total_source_lines": 59947,
   "source_files": {
     "EqualSumsRandomSets.lean": {
       "module": "EqualSumsRandomSets",
-      "bytes": 13339,
-      "lines": 271,
-      "sha256": "83679bf8cf8004567c4ca14223ee6fca5a64fee69133231005f9665b1692c15e",
+      "bytes": 13907,
+      "lines": 285,
+      "sha256": "96d3653ac2a71309058835d87d01249563cbcaeeae312f3df53eb536c4c9f63d",
       "project_imports": [
         "EqualSumsRandomSets.ClippedBinCounterexample",
         "EqualSumsRandomSets.LatticeAmplification",

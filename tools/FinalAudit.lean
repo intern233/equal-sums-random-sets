@@ -10,7 +10,7 @@ Verifies three independent properties directly inside the Lean 4 kernel:
 1. **Negative control**: `EqualSumsRandomSets.main_hooleyDelta_lower_conditional`
    (which explicitly requires `FGKTheorem3Hyp`) is NOT accepted as the unconditional
    statement `EqualSumsRandomSets.MainHooleyDeltaLowerUnconditional`.
-2. **Exact closed-type and 3-axiom checks** for all 22 headline theorems exported by
+2. **Exact closed-type and 3-axiom checks** for all 23 headline theorems exported by
    `EqualSumsRandomSets.lean`, enforcing `!cinfo.isUnsafe`, exact closed expression
    identity (preserving universe polymorphism where applicable), and transitive axioms
    strictly contained in `#[`propext, `Classical.choice, `Quot.sound]`.
@@ -146,9 +146,10 @@ run_cmd do
     throwError "FINAL_AUDIT_CONTROL_FAILED: conditional {condProof} passed as unconditional"
   logInfo m!"FINAL_AUDIT_NEGATIVE_CONTROL_PASSED: {condProof} is not unconditional MainHooleyDeltaLowerUnconditional"
 
-  -- 2. Exact closed-type and 3-axiom checks for all 22 headline theorems.
+  -- 2. Exact closed-type and 3-axiom checks for all 23 headline theorems.
   let checks : Array (Name × Name) := #[
     (`EqualSumsRandomSets.main_disproof_FGK_conjecture1, `EqualSumsRandomSets.MainDisproofFGKConjecture1),
+    (`EqualSumsRandomSets.main_not_FGK_conjecture1, `EqualSumsRandomSets.MainNotFGKConjecture1),
     (`EqualSumsRandomSets.main_fourState_disproof, `EqualSumsRandomSets.MainFourStateDisproof),
     (`EqualSumsRandomSets.main_beta_upper_bound, `EqualSumsRandomSets.MainBetaUpperBound),
     (`EqualSumsRandomSets.main_clipped_bin_counterexample, `EqualSumsRandomSets.MainClippedBinCounterexample),

@@ -11,7 +11,7 @@ Checks:
      `unsafe`, `opaque`, `partial`, `implemented_by`, and `extern`.
   4. Strict Lean build (`lake --wfail build EqualSumsRandomSets`) unless `--skip-build`.
   5. Independent kernel gate (`lake env lean -DwarningAsError=true tools/FinalAudit.lean`)
-     verifying the negative control, all 22 closed headline theorem types, and 100%
+     verifying the negative control, all 23 closed headline theorem types, and 100%
      module-ownership axiom auditing restricted strictly to
      `[propext, Classical.choice, Quot.sound]`.
 """
