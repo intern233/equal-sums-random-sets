@@ -61,7 +61,7 @@
 \begin{document}
 
 \begin{abstract}
-Let $\AAset\subseteq\NN^+$ be the random set in which each positive integer $a\ge 1$ is included independently with probability $1/a$. For each integer $k\ge 2$, let $\beta_k\in[0,1]$ be the supremum of all $c\in(0,1)$ such that, with probability tending to $1$ as $D\to\infty$, the set $\AAset\cap[D^c,D]$ contains $k$ pairwise distinct finite subsets with equal sums. Ford, Green, and Koukoulopoulos proved in \textit{Invent. Math.} \textbf{232} (2023) that $\zeta_-:=\liminf_{k\to\infty}\frac{\log k}{\log(1/\beta_k)}\ge\eta=0.3533227727\ldots$ and conjectured that $\zeta_+:=\limsup_{k\to\infty}\frac{\log k}{\log(1/\beta_k)}=\zeta_-=\eta$.
+Let $\AAset\subseteq\NN^+$ be the random set in which each positive integer $a\ge 1$ is included independently with probability $1/a$. For each integer $k\ge 2$, let $\beta_k\in[0,1]$ be the supremum of all $c\in(0,1)$ such that, with probability tending to $1$ as $D\to\infty$, the set $\AAset\cap[D^c,D]$ contains $k$ pairwise distinct finite subsets with equal sums. Ford, Green, and Koukoulopoulos proved in \textit{Invent. Math.} \textbf{232} (2023) that $\zeta_-:=\liminf_{k\to\infty}\frac{\log k}{\log(1/\beta_k)}\ge\eta=0.3533227727\ldots$ and conjectured (\textit{Conjecture~1}, p.~1032) that $\zeta_+:=\limsup_{k\to\infty}\frac{\log k}{\log(1/\beta_k)}=\zeta_-=\eta$.
 
 We disprove this conjecture. First, we prove that the limit $\zeta=\lim_{k\to\infty}\frac{\log k}{\log(1/\beta_k)}$ exists and satisfies
 \[
@@ -220,6 +220,21 @@ Assume \cite[Theorem~3]{FGK23} in the form that for every integer $k\ge 2$ and e
   \lim_{X\to\infty}\frac{1}{X}\#\Bigl\{1\le n\le X : \DeltaH(n) \ge (\log\log X)^{3554943/10^7}\Bigr\} = 1.
 \]
 \end{cor}
+
+\subsection*{Related literature and disambiguation}
+
+Recent preprints also refer to another problem from \cite{FGK23} as ``the Ford--Green--Koukoulopoulos conjecture''. To prevent any ambiguity, we clarify the exact relationship between our results and adjacent literature.
+
+\begin{enumerate}
+\item \emph{Conjecture~1 (large-$k$ asymptotics) versus the fixed-$k$ close-divisor conjecture.}
+In addition to Conjecture~\ref{conj:fgk} (\cite[Conjecture~1, p.~1032]{FGK23}), which concerns the large-$k$ asymptotic exponent $\zeta_+=\zeta_-=\eta$ of $\beta_k$ and is refuted by Theorem~\ref{thm:main}, Ford, Green, and Koukoulopoulos \cite{FGK23} posed a separate conjecture for each fixed integer $k\ge 2$: namely, $\alpha_k = \frac{\beta_k}{1-\beta_k}$, where $\alpha_k$ is the supremum of exponents $a$ such that almost all integers $n$ have $k$ distinct divisors $d_1<\dots<d_k\mid n$ satisfying $d_k \le d_1\bigl(1+(\log n)^{-a}\bigr)$. That fixed-$k$ conjecture---together with the equivalence of weak and strict entropy thresholds for fixed $k$---was recently proved in the affirmative independently by Mao and Song \cite{MS26} and by Hou and Zhao \cite{HZ26}. Neither \cite{MS26} nor \cite{HZ26} addresses Conjecture~\ref{conj:fgk} ($\zeta_+=\zeta_-=\eta$), the existence of the limit $\zeta$, or asymptotic lower and upper bounds on $\zeta$ as $k\to\infty$.
+
+\item \emph{Distinct technical repairs to \cite{FGK23}.}
+In the course of proving $\alpha_k=\beta_k/(1-\beta_k)$, Mao and Song \cite[\S 2.3]{MS26} noted a counterexample to residual-sum counting in \cite{FGK23} when the top prescribed scale $c_1<1$ leaves higher-scale labels unconstrained, together with local corrections to finite-subflag reductions, moment estimates, and lattice adjustments. Theorem~\ref{thm:clipped-repair}(1) identifies a different local failure in \cite[(5.24), p.~1075]{FGK23} caused by logarithmic bins clipped from below by stage endpoints (where the exact conditional collision probability is $1/2$ rather than $o(1)$), and Theorem~\ref{thm:clipped-repair}(2) repairs it unconditionally by working on complete bins (Section~\ref{sec:complete-bin}). Separately, our upper-bound proof via the uniform empirical pivot lemma (Section~\ref{sec:pivot}) sets the root scale $t$ to the highest nonconstant difference column and explicitly zeros out all higher-scale columns, avoiding the residual-counting obstruction of \cite[\S 2.3]{MS26} while bypassing the weak variational inequality of \cite{FGK23} altogether.
+
+\item \emph{Normal order versus average order of Hooley's $\DeltaH(n)$.}
+For the \emph{normal order} of $\DeltaH(n)$, Maier and Tenenbaum \cite{MT84,MT09} (see also \cite{HT88}) established the foundational lower bound $(\log\log n)^{c_0+o(1)}$ with $c_0=\frac{\log 2}{|\log(1-1/\log 3)|}\approx 0.33827$---subsequently surpassed by $\eta=0.35332277\ldots$ in \cite{FGK23} and conditionally surpassed by $0.3554943$ in Corollary~\ref{cor:hooley-lower}---alongside the classical normal-order upper bound $(\log\log n)^{\log 2+o(1)}$ ($\log 2\approx 0.6931$). Theorem~\ref{thm:typical-objects} lowers the unconditional normal-order, exponential-tail, tightness, small-moment, and mean-logarithm upper-bound exponent to $\sigma=193/500=0.386$, uniformly across integers, permutations, and finite-field polynomials. By contrast, recent advances on the \emph{average order} and higher real moments of $\DeltaH(n)$---including the upper bound $\sum_{n\le x}\DeltaH(n)\ll x(\log\log x)^{11/4}$ of Koukoulopoulos and Tao \cite{KT23}, the lower bound $\sum_{n\le x}\DeltaH(n)\gg_\varepsilon x(\log\log x)^{1+\eta-\varepsilon}$ of Ford, Koukoulopoulos, and Tao \cite{FKT24}, and the moment bounds of de~la~Bret\`eche and Tenenbaum \cite{BT25}---govern rare large-deviation regimes and mean values rather than the normal-order exponent $\zeta$.
+\end{enumerate}
 
 \subsection*{Formal verification}
 
@@ -1370,9 +1385,13 @@ Every Lean declaration listed below belongs to the namespace \texttt{EqualSumsRa
 
 \bibitem[AT94]{AT94} R.~Arratia and S.~Tavar\'e, \textit{Independent process approximations for random combinatorial structures}, Adv. Math. \textbf{104} (1994), no.~1, 90--154.
 
+\bibitem[BT25]{BT25} R.~de~la~Bret\`eche and G.~Tenenbaum, \textit{On moments of the Erd\H{o}s--Hooley Delta-function}, preprint (2025), arXiv:2512.05652.
+
 \bibitem[ESRS26]{ESRS26} {\itshape equal-sums-random-sets}, Lean~4 formalization, branch \path{main},\newline \url{https://github.com/intern233/equal-sums-random-sets}.
 
 \bibitem[FGK23]{FGK23} K.~Ford, B.~Green, and D.~Koukoulopoulos, \textit{Equal sums in random sets and the concentration of divisors}, Invent. Math. \textbf{232} (2023), no.~3, 1027--1160.
+
+\bibitem[FKT24]{FKT24} K.~Ford, D.~Koukoulopoulos, and T.~Tao, \textit{A lower bound on the mean value of the Erd\H{o}s--Hooley Delta function}, Proc. Lond. Math. Soc. (3) \textbf{129} (2024), no.~1, e12618.
 
 \bibitem[For25]{For25} K.~Ford, \textit{Poisson approximation of prime divisors of shifted primes}, Int. Math. Res. Not. IMRN (2025), rnaf079, arXiv:2408.03803.
 
@@ -1380,7 +1399,17 @@ Every Lean declaration listed below belongs to the namespace \texttt{EqualSumsRa
 
 \bibitem[HT88]{HT88} R.~R.~Hall and G.~Tenenbaum, \textit{Divisors}, Cambridge Tracts in Mathematics \textbf{90}, Cambridge University Press, Cambridge, 1988.
 
+\bibitem[HZ26]{HZ26} J.~Hou and H.~Zhao, \textit{Equal subset sums and close divisors}, preprint (2026), arXiv:2609.26014.
+
+\bibitem[KT23]{KT23} D.~Koukoulopoulos and T.~Tao, \textit{An upper bound on the mean value of the Erd\H{o}s--Hooley Delta function}, Proc. Lond. Math. Soc. (3) \textbf{127} (2023), no.~6, 1865--1885.
+
 \bibitem[KW22]{KW22} A.~Kupavskii and S.~Weltge, \textit{Binary scalar products}, J. Combin. Theory Ser. B \textbf{156} (2022), 18--30.
+
+\bibitem[MS26]{MS26} Y.~Mao and Y.~Song, \textit{Close divisors of typical integers: The Ford--Green--Koukoulopoulos conjecture}, preprint (2026), arXiv:2609.22296.
+
+\bibitem[MT84]{MT84} H.~Maier and G.~Tenenbaum, \textit{On the set of divisors of an integer}, Invent. Math. \textbf{76} (1984), no.~1, 121--128.
+
+\bibitem[MT09]{MT09} H.~Maier and G.~Tenenbaum, \textit{On the normal concentration of divisors, 2}, Math. Proc. Cambridge Philos. Soc. \textbf{147} (2009), no.~3, 593--614.
 
 \bibitem[TMC20]{TMC20} The mathlib Community, \textit{The Lean mathematical library}, Proceedings of the 9th ACM SIGPLAN International Conference on Certified Programs and Proofs (CPP 2020), ACM, New York, 2020, pp.~367--381.
 

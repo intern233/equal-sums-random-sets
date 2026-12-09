@@ -12,7 +12,7 @@ Ford, Green, and Koukoulopoulos (*Equal sums in random sets and the concentratio
 
 | File | Contents |
 | --- | --- |
-| [Paper PDF](paper/equal-sums-random-sets.pdf) | Complete English manuscript with proofs and Appendix A Lean 4 alignment (32 pages) |
+| [Paper PDF](paper/equal-sums-random-sets.pdf) | Complete English manuscript with proofs and Appendix A Lean 4 alignment (33 pages) |
 | [LaTeX source](paper/equal-sums-random-sets.tex) | Source of the English manuscript |
 
 ## Main statements and scope

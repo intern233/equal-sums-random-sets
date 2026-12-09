@@ -12,7 +12,7 @@ Ford、Green 与 Koukoulopoulos（*Equal sums in random sets and the concentrati
 
 | 文件 | 内容 |
 | --- | --- |
-| [论文 PDF](paper/equal-sums-random-sets.pdf) | 完整英文论文终稿及附录 A 的 Lean 4 逐项对应表（32 页） |
+| [论文 PDF](paper/equal-sums-random-sets.pdf) | 完整英文论文终稿及附录 A 的 Lean 4 逐项对应表（33 页） |
 | [LaTeX 源码](paper/equal-sums-random-sets.tex) | 英文论文排版源码 |
 
 ## 主要命题与范围
